@@ -1004,6 +1004,13 @@
       transform: scale(1.04);
     }
 
+    .bet-spot.hover-target {
+      transform: scale(1.06);
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.25);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.55), inset 0 0 16px rgba(255, 240, 184, 0.25);
+    }
+
     .bet-spot-hint {
       font-size: 7px;
       letter-spacing: 0.04em;
@@ -1151,6 +1158,23 @@
     .chip-1000000 { background: radial-gradient(circle at 35% 30%, #fde047, #a16207); color: #161004; border-color: #ffffff; font-size: 10px; }
     .chip-5000000 { background: radial-gradient(circle at 35% 30%, #e2e8f0, #475569); color: #0f172a; border-color: #fff3c4; font-size: 10px; }
     .chip-10000000 { background: radial-gradient(circle at 35% 30%, #27272a, #000000); color: #fde047; border-color: #fde047; font-size: 9px; }
+
+    .flying-chip {
+      position: fixed;
+      z-index: 105;
+      pointer-events: none;
+      margin: 0;
+      will-change: transform, opacity;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease;
+    }
+
+    .dragging-chip {
+      position: fixed;
+      z-index: 115;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.14);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 240, 184, 0.55);
+    }
 
     .btn-row {
       display: flex;
@@ -1528,13 +1552,11 @@
               <button type="button" class="casino-chip chip-10000000 hidden" data-chip="10000000">$10M</button>
             </div>
             <div class="btn-row">
-              <button id="btn-toggle-left-seat" type="button" class="btn-action">+ Left</button>
               <button id="btn-clear-bet" type="button" class="btn-action" disabled>Clear</button>
               <button id="btn-rebet" type="button" class="btn-action" disabled>Rebet</button>
               <button id="btn-double-bet" type="button" class="btn-action" disabled>2× Bet</button>
               <button id="btn-max-bet" type="button" class="btn-action" disabled>Max Bet</button>
               <button id="btn-deal" type="button" class="btn-gold" disabled>Deal Cards</button>
-              <button id="btn-toggle-right-seat" type="button" class="btn-action">+ Right</button>
             </div>
             <div id="broke-banner" class="hidden" style="text-align:center;margin-top:6px;">
               <span style="font-size:11px;color:#fca5a5;margin-right:8px;">Bankroll depleted!</span>
@@ -1731,7 +1753,7 @@
         <div class="setting-name" style="color:#ffe89e;margin-bottom:4px;">House Rules</div>
         <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:#cbd5e1;">
           <li>1–6 deck shoe, reshuffled automatically at 75% penetration.</li>
-          <li>Open up to 3 seats (Left, Center, Right) during betting. Max Bet divides evenly across all 3 when all are open.</li>
+          <li>Tap or drag chips to bet; tap Open Left / Open Right circles on the felt to toggle extra seats. Max Bet divides evenly across all 3 when all are open.</li>
           <li>Blackjack pays 3:2. Insurance pays 2:1.</li>
           <li>Double Down on any initial 2-card hand; Split pairs up to 4 hands per seat.</li>
           <li>If short on chips to Double or Split, watch a quick ad for a free micro chip loan to cover it.</li>
@@ -2127,6 +2149,12 @@
       if (lst > 0) state.stats.lost += lst;
     }
 
+    function formatChipLabel(amount) {
+      if (amount >= 1000000) return `$${amount / 1000000}M`;
+      if (amount >= 1000) return `$${amount / 1000}K`;
+      return `$${amount}`;
+    }
+
     function showToast(message, duration = 2400) {
       const toast = document.getElementById('shuffle-toast');
       if (!toast) return;
@@ -2138,6 +2166,37 @@
         toast.textContent = `Shuffling new ${NUM_DECKS}-deck shoe...`;
         toastTimer = null;
       }, duration);
+    }
+
+    /**
+     * Chip Sliding & Drag-and-Drop Helpers
+     */
+    function animateChipToSeat(amount, seatId, sourceEl = null) {
+      const targetSpot = document.querySelector(`.bet-spot[data-seat-id="${seatId}"]`);
+      const src = sourceEl || document.querySelector(`.casino-chip[data-chip="${amount}"]`);
+      if (!targetSpot || !src) return;
+
+      const sRect = src.getBoundingClientRect();
+      const tRect = targetSpot.getBoundingClientRect();
+      const flyer = document.createElement('div');
+      flyer.className = `casino-chip chip-${amount} flying-chip`;
+      flyer.textContent = formatChipLabel(amount);
+      flyer.style.left = `${sRect.left}px`;
+      flyer.style.top = `${sRect.top}px`;
+      flyer.style.width = `${sRect.width}px`;
+      flyer.style.height = `${sRect.height}px`;
+      flyer.style.transform = 'translate(0, 0) scale(1)';
+      document.body.appendChild(flyer);
+
+      const dx = (tRect.left + tRect.width / 2) - (sRect.left + sRect.width / 2);
+      const dy = (tRect.top + tRect.height / 2) - (sRect.top + sRect.height / 2);
+
+      flyer.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.76)`;
+        flyer.style.opacity = '0.2';
+      });
+      setTimeout(() => flyer.remove(), 360);
     }
 
     /**
@@ -2780,9 +2839,6 @@
       ccBtn.className = state.cardCounting ? 'btn-gold' : 'btn-action';
       updateCountHUD();
 
-      document.getElementById('btn-toggle-left-seat').textContent = state.seats[0].open ? '− Left' : '+ Left';
-      document.getElementById('btn-toggle-right-seat').textContent = state.seats[2].open ? '− Right' : '+ Right';
-
       document.querySelectorAll('.casino-chip').forEach((btn) => {
         const v = Number(btn.dataset.chip);
         const canAfford = v <= state.balance;
@@ -2858,7 +2914,7 @@
       updateHUD();
     }
 
-    function addChip(amount, seatId = state.selectedSeatId) {
+    function addChip(amount, seatId = state.selectedSeatId, sourceEl = null) {
       if (state.phase !== 'betting' || state.isBusy || amount > state.balance) return;
       const seat = state.seats[seatId] && state.seats[seatId].open ? state.seats[seatId] : getSelectedSeat();
       state.selectedSeatId = seat.id;
@@ -2867,6 +2923,7 @@
       seat.bet += amount;
       seat.betChips.push(amount);
       renderPlayer();
+      animateChipToSeat(amount, seat.id, sourceEl);
       updateHUD();
     }
 
@@ -2906,6 +2963,7 @@
           state.balance -= seat.lastBet;
           seat.bet = seat.lastBet;
           seat.betChips = buildChipBreakdown(seat.lastBet);
+          animateChipToSeat(seat.lastBet >= 100 ? 100 : 5, seat.id);
         }
       });
       renderPlayer();
@@ -2930,6 +2988,7 @@
         seat.betChips = buildChipBreakdown(seat.bet);
       }
       renderPlayer();
+      animateChipToSeat(100, seat.id);
       updateHUD();
     }
 
@@ -2949,6 +3008,7 @@
         openSeats.forEach((seat) => {
           seat.bet += share;
           seat.betChips = buildChipBreakdown(seat.bet);
+          animateChipToSeat(500, seat.id);
         });
         if (remainder > 0) {
           selected.bet += remainder;
@@ -2961,6 +3021,7 @@
         seat.bet += totalFunds;
         seat.betChips = buildChipBreakdown(seat.bet);
         state.balance = 0;
+        animateChipToSeat(500, seat.id);
       }
 
       renderPlayer();
@@ -3354,15 +3415,93 @@
     }
 
     /**
-     * Event Bindings
+     * Chip Pointer Drag-and-Drop + Event Bindings
      */
-    function bindEvents() {
+    function bindChipDrag() {
+      let dragState = null;
+
+      function clearHoverTargets() {
+        document.querySelectorAll('.bet-spot.hover-target').forEach((el) => el.classList.remove('hover-target'));
+      }
+
+      function findSpotAt(x, y) {
+        const spots = document.querySelectorAll('.bet-spot[data-seat-id]');
+        for (const spot of spots) {
+          const r = spot.getBoundingClientRect();
+          if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+            return spot;
+          }
+        }
+        return null;
+      }
+
       document.querySelectorAll('.casino-chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('pointerdown', (e) => {
           if (btn.disabled || state.phase !== 'betting' || state.isBusy) return;
-          addChip(Number(btn.dataset.chip));
+          const amount = Number(btn.dataset.chip);
+          if (amount > state.balance) return;
+
+          dragState = {
+            amount,
+            sourceEl: btn,
+            startX: e.clientX,
+            startY: e.clientY,
+            moved: false,
+            ghost: null
+          };
         });
       });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragState) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dx, dy) > 8) {
+          dragState.moved = true;
+          const ghost = document.createElement('div');
+          ghost.className = `casino-chip chip-${dragState.amount} dragging-chip`;
+          ghost.textContent = formatChipLabel(dragState.amount);
+          document.body.appendChild(ghost);
+          dragState.ghost = ghost;
+        }
+        if (dragState.moved && dragState.ghost) {
+          dragState.ghost.style.left = `${e.clientX}px`;
+          dragState.ghost.style.top = `${e.clientY}px`;
+          clearHoverTargets();
+          const hit = findSpotAt(e.clientX, e.clientY);
+          if (hit) hit.classList.add('hover-target');
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!dragState) return;
+        const { amount, sourceEl, moved, ghost } = dragState;
+        dragState = null;
+        clearHoverTargets();
+
+        if (moved) {
+          if (ghost) ghost.remove();
+          const hit = findSpotAt(e.clientX, e.clientY);
+          if (hit) {
+            const seatId = Number(hit.dataset.seatId);
+            addChip(amount, seatId, sourceEl);
+          }
+          return;
+        }
+
+        addChip(amount, state.selectedSeatId, sourceEl);
+      });
+
+      window.addEventListener('pointercancel', () => {
+        if (!dragState) return;
+        if (dragState.ghost) dragState.ghost.remove();
+        dragState = null;
+        clearHoverTargets();
+      });
+    }
+
+    function bindEvents() {
+      bindChipDrag();
 
       document.getElementById('player-hands-container').addEventListener('click', (e) => {
         if (state.phase !== 'betting' || state.isBusy) return;
@@ -3390,8 +3529,6 @@
         }
       });
 
-      document.getElementById('btn-toggle-left-seat').addEventListener('click', () => toggleSeat(0));
-      document.getElementById('btn-toggle-right-seat').addEventListener('click', () => toggleSeat(2));
       document.getElementById('btn-clear-bet').addEventListener('click', clearBet);
       document.getElementById('btn-rebet').addEventListener('click', rebet);
       document.getElementById('btn-double-bet').addEventListener('click', doubleBet);

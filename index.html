@@ -1004,13 +1004,6 @@
       transform: scale(1.04);
     }
 
-    .bet-spot.hover-target {
-      transform: scale(1.06);
-      border-color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.25);
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.55), inset 0 0 16px rgba(255, 240, 184, 0.25);
-    }
-
     .bet-spot-hint {
       font-size: 7px;
       letter-spacing: 0.04em;
@@ -1158,22 +1151,6 @@
     .chip-1000000 { background: radial-gradient(circle at 35% 30%, #fde047, #a16207); color: #161004; border-color: #ffffff; font-size: 10px; }
     .chip-5000000 { background: radial-gradient(circle at 35% 30%, #e2e8f0, #475569); color: #0f172a; border-color: #fff3c4; font-size: 10px; }
     .chip-10000000 { background: radial-gradient(circle at 35% 30%, #27272a, #000000); color: #fde047; border-color: #fde047; font-size: 9px; }
-
-    .flying-chip {
-      position: fixed;
-      z-index: 105;
-      pointer-events: none;
-      margin: 0;
-      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease;
-    }
-
-    .dragging-chip {
-      position: fixed;
-      z-index: 115;
-      pointer-events: none;
-      transform: translate(-50%, -50%) scale(1.14);
-      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 240, 184, 0.55);
-    }
 
     .btn-row {
       display: flex;
@@ -1754,7 +1731,7 @@
         <div class="setting-name" style="color:#ffe89e;margin-bottom:4px;">House Rules</div>
         <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:#cbd5e1;">
           <li>1–6 deck shoe, reshuffled automatically at 75% penetration.</li>
-          <li>Open up to 3 seats (Left, Center, Right) during betting.</li>
+          <li>Open up to 3 seats (Left, Center, Right) during betting. Max Bet divides evenly across all 3 when all are open.</li>
           <li>Blackjack pays 3:2. Insurance pays 2:1.</li>
           <li>Double Down on any initial 2-card hand; Split pairs up to 4 hands per seat.</li>
           <li>If short on chips to Double or Split, watch a quick ad for a free micro chip loan to cover it.</li>
@@ -2097,7 +2074,6 @@
       bg: 'velvet',
       cardTheme: 'crimson',
       numDecks: 6,
-      // 3 seats: 0 = Left (optional), 1 = Center (always open), 2 = Right (optional)
       seats: [
         { id: 0, label: 'Left', open: false, bet: 0, betChips: [], lastBet: 0 },
         { id: 1, label: 'Center', open: true, bet: 0, betChips: [], lastBet: 0 },
@@ -2114,7 +2090,7 @@
       phase: 'betting',
       isBusy: false,
       adLoading: false,
-      pendingAdContext: null // null = +$1,000 chips | { type: 'double'|'split', handIdx, shortfall }
+      pendingAdContext: null
     };
 
     let bannerTimer = null;
@@ -2151,12 +2127,6 @@
       if (lst > 0) state.stats.lost += lst;
     }
 
-    function formatChipLabel(amount) {
-      if (amount >= 1000000) return `$${amount / 1000000}M`;
-      if (amount >= 1000) return `$${amount / 1000}K`;
-      return `$${amount}`;
-    }
-
     function showToast(message, duration = 2400) {
       const toast = document.getElementById('shuffle-toast');
       if (!toast) return;
@@ -2171,7 +2141,7 @@
     }
 
     /**
-     * AdMob Rewarded Ad Integration (supports +$1,000 and Micro Chip Loans)
+     * AdMob Rewarded Ad Integration
      */
     function initializeAdMob() {
       const admob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
@@ -2673,7 +2643,6 @@
       wrap.innerHTML = '';
 
       if (state.playerHands.length === 0) {
-        // Betting phase: show Left / Center / Right seat spots
         state.seats.forEach((seat) => {
           const col = document.createElement('div');
           col.className = 'seat-column';
@@ -2710,7 +2679,6 @@
         return Promise.resolve();
       }
 
-      // Active round: group hands by seatId
       let animSlot = null;
       let animCard = null;
       const activeSeatIds = [0, 1, 2].filter((sid) => state.playerHands.some((h) => h.seatId === sid));
@@ -2826,6 +2794,7 @@
       document.getElementById('play-controls').classList.toggle('hidden', state.phase !== 'playing');
 
       const selSeat = getSelectedSeat();
+      const openSeatCount = state.seats.filter((s) => s.open).length;
       document.getElementById('btn-clear-bet').disabled = state.phase !== 'betting' || state.isBusy || totalBet === 0;
       document.getElementById('btn-deal').disabled = state.phase !== 'betting' || state.isBusy || totalBet === 0;
       const totalLast = state.seats.reduce((s, seat) => s + (seat.open ? seat.lastBet : 0), 0);
@@ -2833,7 +2802,7 @@
       const canDoubleCurrent = selSeat.bet > 0 && selSeat.bet <= state.balance;
       const canDoubleLast = selSeat.bet === 0 && selSeat.lastBet > 0 && selSeat.lastBet * 2 <= state.balance;
       document.getElementById('btn-double-bet').disabled = state.phase !== 'betting' || state.isBusy || (!canDoubleCurrent && !canDoubleLast);
-      document.getElementById('btn-max-bet').disabled = state.phase !== 'betting' || state.isBusy || state.balance < 5;
+      document.getElementById('btn-max-bet').disabled = state.phase !== 'betting' || state.isBusy || state.balance < openSeatCount;
 
       const broke = state.phase === 'betting' && state.balance < 5 && totalBet === 0;
       document.getElementById('broke-banner').classList.toggle('hidden', !broke);
@@ -2841,7 +2810,6 @@
       document.getElementById('btn-ins-yes').disabled = state.isBusy;
       document.getElementById('btn-ins-no').disabled = state.isBusy;
 
-      // Playing controls with Micro Chip Loan Ad Option
       if (state.phase === 'playing') {
         const hand = state.playerHands[state.activeHandIdx];
         const dblBtn = document.getElementById('btn-double');
@@ -2967,11 +2935,34 @@
 
     function maxBet() {
       if (state.phase !== 'betting' || state.isBusy || state.balance <= 0) return;
-      const seat = getSelectedSeat();
+      const openSeats = state.seats.filter((s) => s.open);
+      if (openSeats.length === 0) return;
+
       SoundFX.playChip();
-      seat.bet += state.balance;
-      state.balance = 0;
-      seat.betChips = buildChipBreakdown(seat.bet);
+      const totalFunds = state.balance;
+
+      if (openSeats.length === 3) {
+        const share = Math.floor(totalFunds / 3);
+        const remainder = totalFunds - share * 3;
+        const selected = getSelectedSeat();
+
+        openSeats.forEach((seat) => {
+          seat.bet += share;
+          seat.betChips = buildChipBreakdown(seat.bet);
+        });
+        if (remainder > 0) {
+          selected.bet += remainder;
+          selected.betChips = buildChipBreakdown(selected.bet);
+        }
+        state.balance = 0;
+        showToast(`Max Bet split 3 ways: ${fmt(share)} each`);
+      } else {
+        const seat = getSelectedSeat();
+        seat.bet += totalFunds;
+        seat.betChips = buildChipBreakdown(seat.bet);
+        state.balance = 0;
+      }
+
       renderPlayer();
       updateHUD();
     }
@@ -3004,27 +2995,23 @@
         updateHUD();
 
         const anims = [];
-        // First card to each seat
         for (let i = 0; i < state.playerHands.length; i++) {
           state.playerHands[i].cards.push(drawCard());
           SoundFX.playSlide();
           anims.push(renderPlayer({ handIdx: i }));
           await sleep(280);
         }
-        // Dealer upcard
         state.dealerHand.push(drawCard());
         SoundFX.playSlide();
         anims.push(renderDealer(true));
         await sleep(280);
 
-        // Second card to each seat
         for (let i = 0; i < state.playerHands.length; i++) {
           state.playerHands[i].cards.push(drawCard());
           SoundFX.playSlide();
           anims.push(renderPlayer({ handIdx: i }));
           await sleep(280);
         }
-        // Dealer hole card
         state.dealerHand.push(drawCard(false));
         SoundFX.playSlide();
         anims.push(renderDealer(true));
@@ -3115,7 +3102,6 @@
         return;
       }
 
-      // Mark any natural player Blackjacks immediately
       let anyBJ = false;
       state.playerHands.forEach((h) => {
         if (isBlackjack(h.cards)) {
@@ -3309,7 +3295,7 @@
       state.playerHands.forEach((h) => {
         if (h.status === 'blackjack') {
           net += Math.floor(h.bet * 1.5);
-          return; // already paid & counted
+          return;
         }
         const pTotal = getHandValue(h.cards).total;
         if (h.status === 'bust') {

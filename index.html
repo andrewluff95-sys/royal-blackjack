@@ -154,81 +154,29 @@
       transition: opacity 0.9s ease, visibility 0.9s ease;
       font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
     }
-    .splash-screen.fade-out {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+    .splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-card {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 16px;
-      border-radius: 28px;
-      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 16px; border-radius: 28px; border: 1.5px solid rgba(212, 175, 55, 0.42);
       background: radial-gradient(circle at 50% 45%, rgba(22, 99, 67, 0.34) 0%, rgba(5, 16, 12, 0.72) 100%);
-      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65);
-      padding: 28px 20px;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65); padding: 28px 20px;
     }
     .splash-emblem {
-      width: 96px;
-      height: 96px;
-      border-radius: 999px;
+      width: 96px; height: 96px; border-radius: 999px;
       background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #8c6812 100%);
-      color: #6b0d1e;
-      display: grid;
-      place-items: center;
-      font-size: 46px;
-      font-weight: 900;
+      color: #6b0d1e; display: grid; place-items: center; font-size: 46px; font-weight: 900;
       box-shadow: 0 0 38px rgba(212, 175, 55, 0.45);
     }
     .regal-red-text {
       background: linear-gradient(135deg, #ff8a98 0%, #b8142b 50%, #5c0412 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85))
-        drop-shadow(0 0 1px rgba(255, 240, 184, 0.38));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 1px rgba(255, 240, 184, 0.38));
     }
-    .splash-title {
-      margin: 0;
-      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
-      font-size: clamp(32px, 6.2vw, 60px);
-      letter-spacing: 0.08em;
-      font-weight: 700;
-    }
-    .splash-subtitle {
-      margin: 0;
-      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
-      font-size: clamp(14px, 2.2vw, 18px);
-      letter-spacing: 0.12em;
-      font-weight: 700;
-    }
-    .splash-meter {
-      width: min(340px, 82vw);
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .splash-meter-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #7a091a, #d4af37, #ff6b7d);
-      transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .splash-status {
-      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
+    .splash-title { margin: 0; font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: clamp(32px, 6.2vw, 60px); letter-spacing: 0.08em; font-weight: 700; }
+    .splash-subtitle { margin: 0; font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.12em; font-weight: 700; }
+    .splash-meter { width: min(340px, 82vw); height: 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(212, 175, 55, 0.42); overflow: hidden; margin-top: 8px; }
+    .splash-meter-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #7a091a, #d4af37, #ff6b7d); transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .splash-status { font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
 
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sans-ui { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -262,7 +210,6 @@
 
     /* FULL-BLEED TABLE STAGE */
     .table-stage { flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: stretch; justify-content: stretch; padding: 0; position: relative; z-index: 10; }
-
     .table-frame { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); border-radius: 0; border: none; background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%); box-shadow: inset 0 0 0 2px var(--rail-color), inset 0 0 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
     @media (min-width: 640px) { .table-frame { padding: 18px max(28px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); } }
     .table-frame > * { position: relative; z-index: 2; }
@@ -319,29 +266,59 @@
     .hand-box { display: flex; flex-direction: column; align-items: center; padding: 4px 5px; border-radius: 12px; min-width: 0; flex: 0 1 auto; transition: box-shadow 0.25s ease, background 0.25s ease, min-width 0.2s ease, padding 0.2s ease; }
     .hand-box.active { background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 0 2px rgba(255, 240, 184, 0.9), 0 0 20px rgba(212, 175, 55, 0.38); }
 
-    /* Compact density (4-6 hands or 3 seats with splits) */
     .player-zone[data-density="compact"] { gap: 5px; --hand-gap: 3px; }
     .player-zone[data-density="compact"] .hand-box { padding: 3px 3px; }
     .player-zone[data-density="compact"] .hand-badge { font-size: 8.5px; padding: 1px 5px; }
 
-    /* Ultra density (7-9 hands across seats) */
     .player-zone[data-density="ultra"] { gap: 3px; --hand-gap: 2px; }
     .player-zone[data-density="ultra"] .hand-box { padding: 2px 2px; border-radius: 9px; }
     .player-zone[data-density="ultra"] .hand-badge { font-size: 8px; padding: 0 4px; }
 
-    /* Micro density (10-12 hands across seats) */
     .player-zone[data-density="micro"] { gap: 2px; --hand-gap: 1px; }
     .player-zone[data-density="micro"] .hand-box { padding: 1px 2px; border-radius: 7px; }
     .player-zone[data-density="micro"] .hand-badge { font-size: 7.5px; padding: 0 3px; }
 
-    .bet-spot { width: 86px; height: 86px; border-radius: 999px; border: 2px dashed rgba(212, 175, 55, 0.54); background: rgba(0, 0, 0, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease; }
-    @media (min-width: 640px) { .bet-spot { width: 104px; height: 104px; } }
+    .bet-spot { width: 92px; height: 92px; border-radius: 999px; border: 2px dashed rgba(212, 175, 55, 0.54); background: rgba(0, 0, 0, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease; }
+    @media (min-width: 640px) { .bet-spot { width: 112px; height: 112px; } }
     .bet-spot.selected-seat { border-style: solid; border-color: var(--gold-light); background: rgba(212, 175, 55, 0.16); box-shadow: 0 0 22px rgba(212, 175, 55, 0.42); }
     .bet-spot.closed-seat { opacity: 0.6; border-color: rgba(255, 232, 158, 0.35); background: rgba(0, 0, 0, 0.18); }
     .bet-spot.hover-target { transform: scale(1.06); border-color: var(--gold-light); background: rgba(212, 175, 55, 0.25); }
     .bet-spot-hint { font-size: 7px; color: rgba(255, 232, 158, 0.72); margin-top: 2px; text-align: center; pointer-events: none; }
-    .mini-stack { position: relative; width: 34px; height: 22px; margin-bottom: 1px; }
-    .mini-disc { position: absolute; left: 50%; width: 22px; height: 22px; border-radius: 999px; border: 2px dashed rgba(255, 255, 255, 0.85); transform: translateX(-50%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
+
+    /* NEAT MINI CHIP STACKS ON THE TABLE */
+    .mini-stack {
+      position: relative;
+      width: 58px;
+      height: 36px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .mini-disc {
+      position: absolute;
+      left: 50%;
+      min-width: 34px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.9);
+      transform: translateX(-50%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+    }
+    .mini-disc.chip-1000000,
+    .mini-disc.chip-5000000,
+    .mini-disc.chip-10000000 { font-size: 7.5px; min-width: 38px; }
 
     .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
     .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
@@ -369,7 +346,7 @@
     .chip-5000000 { background: radial-gradient(circle at 35% 30%, #e2e8f0, #475569); color: #0f172a; font-size: 10px; }
     .chip-10000000 { background: radial-gradient(circle at 35% 30%, #27272a, #000000); color: #fde047; font-size: 9px; }
 
-    .flying-chip { position: fixed; z-index: 105; pointer-events: none; margin: 0; will-change: transform, opacity; transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease; }
+    .flying-chip { position: fixed; z-index: 105; pointer-events: none; margin: 0; will-change: transform, opacity; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease; }
     .dragging-chip { position: fixed; z-index: 115; pointer-events: none; transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65); }
 
     .btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
@@ -732,7 +709,7 @@
       return { launch };
     })();
 
-    const STORAGE_KEY = 'royal_blackjack_fullscreen_v6';
+    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7';
     const REWARD_AMOUNT = 1000;
     const ADMOB_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917';
     const SUITS = [{ sym: '♠', color: 'black' }, { sym: '♥', color: 'red' }, { sym: '♦', color: 'red' }, { sym: '♣', color: 'black' }];
@@ -756,7 +733,7 @@
     };
 
     let bannerTimer = null, simAdInterval = null, toastTimer = null, wasSoundEnabledBeforeAd = true, renderGeneration = 0;
-    let activeChipDrag = null, hoverSeatId = null;
+    let activeChipDrag = null, hoverSeatId = null, suppressNextChipClick = false;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const fmt = (n) => '$' + Math.floor(n).toLocaleString();
 
@@ -789,7 +766,7 @@
       toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, duration);
     }
 
-    function buildChipBreakdown(amount, maxChips = 5) {
+    function buildChipBreakdown(amount, maxChips = 4) {
       const chips = [];
       let rem = Math.max(0, Math.floor(amount));
       for (const d of CHIP_DENOMS) { while (rem >= d && chips.length < maxChips) { chips.push(d); rem -= d; } }
@@ -797,8 +774,8 @@
     }
     function buildMiniStackHTML(chips) {
       if (!chips || !chips.length) return '';
-      const slice = chips.slice(-4);
-      return `<div class="mini-stack">${slice.map((d, i) => `<span class="mini-disc chip-${d}" style="bottom:${i * 3}px;z-index:${i + 1};"></span>`).join('')}</div>`;
+      const slice = chips.slice(-3);
+      return `<div class="mini-stack">${slice.map((d, i) => `<span class="mini-disc chip-${d}" style="bottom:${i * 6}px;z-index:${i + 1};">${formatChipLabel(d)}</span>`).join('')}</div>`;
     }
 
     function loadSave() {
@@ -1028,8 +1005,11 @@
       document.body.appendChild(flyer);
       const dx = (tRect.left + tRect.width / 2 - 21) - startLeft, dy = (tRect.top + tRect.height / 2 - 21) - startTop;
       flyer.getBoundingClientRect();
-      requestAnimationFrame(() => requestAnimationFrame(() => { flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.75)`; flyer.style.opacity = '0.85'; }));
-      setTimeout(() => flyer.remove(), 360);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.76)`;
+        flyer.style.opacity = '0.9';
+      }));
+      setTimeout(() => flyer.remove(), 335);
     }
 
     function renderDealer(animateLast = false) {
@@ -1250,13 +1230,13 @@
       updateStrategyUI();
     }
 
-    function addChip(amount, seatId = state.selectedSeatId, sourceEl = null) {
+    function addChip(amount, seatId = state.selectedSeatId, sourceEl = null, shouldAnimate = true) {
       if (state.phase !== 'betting' || state.isBusy || amount > state.balance) return;
       const seat = state.seats[seatId] && state.seats[seatId].open ? state.seats[seatId] : getSelectedSeat();
       state.selectedSeatId = seat.id;
       SoundFX.playChip();
       state.balance -= amount; seat.bet += amount; seat.betChips.push(amount);
-      animateChipToSeat(amount, seat.id, sourceEl);
+      if (shouldAnimate) animateChipToSeat(amount, seat.id, sourceEl);
       renderPlayer(); updateHUD();
     }
 
@@ -1466,32 +1446,16 @@
     }
 
     function getAdRewardCopy(ctx = null) {
-      if (ctx?.type === 'split') {
-        return {
-          title: 'Playing Sponsor Message for Free Split...',
-          desc: 'Watch to the end to earn a <strong>Free Split</strong> on this hand.'
-        };
-      }
-      if (ctx?.type === 'double') {
-        return {
-          title: 'Playing Sponsor Message for Free Double...',
-          desc: 'Watch to the end to earn a <strong>Free Double</strong> on this hand.'
-        };
-      }
-      return {
-        title: 'Playing Sponsor Message...',
-        desc: `Watch to the end to earn <strong>+${fmt(REWARD_AMOUNT)}</strong> in free chips.`
-      };
+      if (ctx?.type === 'split') return { title: 'Playing Sponsor Message for Free Split...', desc: 'Watch to the end to earn a <strong>Free Split</strong> on this hand.' };
+      if (ctx?.type === 'double') return { title: 'Playing Sponsor Message for Free Double...', desc: 'Watch to the end to earn a <strong>Free Double</strong> on this hand.' };
+      return { title: 'Playing Sponsor Message...', desc: `Watch to the end to earn <strong>+${fmt(REWARD_AMOUNT)}</strong> in free chips.` };
     }
-
     function updateAdModalCopy(ctx = null) {
       const copy = getAdRewardCopy(ctx);
-      const titleEl = document.getElementById('ad-status-title');
-      const descEl = document.getElementById('ad-reward-desc');
+      const titleEl = document.getElementById('ad-status-title'), descEl = document.getElementById('ad-reward-desc');
       if (titleEl) titleEl.textContent = copy.title;
       if (descEl) descEl.innerHTML = copy.desc;
     }
-
     function applyAdReward() {
       const ctx = state.pendingAdContext; state.pendingAdContext = null;
       if (ctx && (ctx.type === 'double' || ctx.type === 'split')) {
@@ -1511,15 +1475,11 @@
       }, 1000);
     }
     async function initializeAdMob() {
-      try {
-        const admob = window.Capacitor?.Plugins?.AdMob;
-        if (admob?.initialize) await admob.initialize({ initializeForTesting: true });
-      } catch (_) {}
+      try { const admob = window.Capacitor?.Plugins?.AdMob; if (admob?.initialize) await admob.initialize({ initializeForTesting: true }); } catch (_) {}
     }
     async function showRewardedAd(ctx = null) {
       if (state.adLoading) return;
-      state.pendingAdContext = ctx;
-      updateAdModalCopy(ctx);
+      state.pendingAdContext = ctx; updateAdModalCopy(ctx);
       wasSoundEnabledBeforeAd = SoundFX.isEnabled(); SoundFX.setEnabled(false);
       try {
         const admob = window.Capacitor?.Plugins?.AdMob;
@@ -1527,8 +1487,7 @@
           state.adLoading = true;
           await admob.prepareRewardVideoAd({ adId: ADMOB_REWARDED_ID, isTesting: true });
           const res = await admob.showRewardVideoAd();
-          state.adLoading = false;
-          SoundFX.setEnabled(wasSoundEnabledBeforeAd);
+          state.adLoading = false; SoundFX.setEnabled(wasSoundEnabledBeforeAd);
           if (res?.rewarded !== false) applyAdReward();
           return;
         }
@@ -1536,18 +1495,40 @@
       runSimulatedRewardedAd(ctx);
     }
 
+    function clearActiveChipDrag() {
+      if (!activeChipDrag) return;
+      const drag = activeChipDrag;
+      activeChipDrag = null;
+      if (drag.sourceEl && drag.sourceEl.hasPointerCapture?.(drag.pointerId)) {
+        try { drag.sourceEl.releasePointerCapture(drag.pointerId); } catch (_) {}
+      }
+      if (drag.ghost) drag.ghost.remove();
+      document.querySelectorAll('[data-seat-id]').forEach((s) => s.classList.remove('hover-target'));
+      hoverSeatId = null;
+    }
+
     function bindChipDrag() {
       document.querySelectorAll('.casino-chip').forEach((btn) => {
         btn.addEventListener('pointerdown', (e) => {
-          if (state.phase !== 'betting' || state.isBusy) return;
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (state.phase !== 'betting' || state.isBusy || activeChipDrag) return;
           const amount = Number(btn.dataset.chip);
           if (amount > state.balance) return;
-          activeChipDrag = { amount, sourceEl: btn, startX: e.clientX, startY: e.clientY, moved: false, ghost: null };
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          activeChipDrag = { pointerId: e.pointerId, amount, sourceEl: btn, startX: e.clientX, startY: e.clientY, moved: false, ghost: null };
         });
+
+        btn.addEventListener('click', (e) => {
+          if (suppressNextChipClick) {
+            suppressNextChipClick = false;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
       });
 
       window.addEventListener('pointermove', (e) => {
-        if (!activeChipDrag) return;
+        if (!activeChipDrag || e.pointerId !== activeChipDrag.pointerId) return;
         const dx = e.clientX - activeChipDrag.startX, dy = e.clientY - activeChipDrag.startY;
         if (!activeChipDrag.moved && Math.hypot(dx, dy) > 8) {
           activeChipDrag.moved = true;
@@ -1570,28 +1551,31 @@
         }
       });
 
-      window.addEventListener('pointerup', (e) => {
-        if (!activeChipDrag) return;
-        const drag = activeChipDrag; activeChipDrag = null;
-        if (drag.ghost) drag.ghost.remove();
-        document.querySelectorAll('[data-seat-id]').forEach((s) => s.classList.remove('hover-target'));
-        hoverSeatId = null;
+      const finishDrag = (e, cancelled = false) => {
+        if (!activeChipDrag || e.pointerId !== activeChipDrag.pointerId) return;
+        const drag = activeChipDrag;
+        clearActiveChipDrag();
+        suppressNextChipClick = true;
+        setTimeout(() => { suppressNextChipClick = false; }, 0);
+        if (cancelled) return;
 
         if (drag.moved) {
           const el = document.elementFromPoint(e.clientX, e.clientY);
           const spot = el?.closest?.('[data-seat-id]');
-          if (spot) addChip(drag.amount, Number(spot.dataset.seatId), drag.sourceEl);
+          if (spot) addChip(drag.amount, Number(spot.dataset.seatId), drag.sourceEl, false);
         } else {
-          addChip(drag.amount, state.selectedSeatId, drag.sourceEl);
+          addChip(drag.amount, state.selectedSeatId, drag.sourceEl, true);
         }
-      });
+      };
+
+      window.addEventListener('pointerup', (e) => finishDrag(e, false));
+      window.addEventListener('pointercancel', (e) => finishDrag(e, true));
+      window.addEventListener('blur', clearActiveChipDrag);
     }
 
     function bindEvents() {
       bindChipDrag();
-      window.addEventListener('resize', () => {
-        if (state.playerHands.length > 0) renderPlayer();
-      });
+      window.addEventListener('resize', () => { if (state.playerHands.length > 0) renderPlayer(); });
       document.getElementById('player-hands-container').addEventListener('click', (e) => {
         if (state.phase !== 'betting' || state.isBusy) return;
         const closeBtn = e.target.closest('[data-close-seat]'); if (closeBtn) { toggleSeat(Number(closeBtn.dataset.closeSeat)); return; }

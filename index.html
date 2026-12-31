@@ -7,6 +7,9 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0c3b27" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Eagle+Lake&display=swap" rel="stylesheet" />
   <style>
     :root {
       --felt-center: #166343;
@@ -133,7 +136,7 @@
     html, body { margin: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; font-family: Georgia, "Times New Roman", serif; color: var(--text-main); }
     body { display: flex; flex-direction: column; position: relative; }
 
-    /* FULL-BLEED SPLASH / INTRO SCREEN */
+    /* FULL-BLEED SPLASH / INTRO SCREEN (Eagle Lake font scoped here only) */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -149,6 +152,7 @@
         linear-gradient(155deg, #1b0b12 0%, #09261b 52%, #050d0a 100%);
       opacity: 1;
       transition: opacity 0.9s ease, visibility 0.9s ease;
+      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
     }
     .splash-screen.fade-out {
       opacity: 0;
@@ -183,22 +187,25 @@
       box-shadow: 0 0 38px rgba(212, 175, 55, 0.45);
     }
     .regal-red-text {
-      background: linear-gradient(135deg, #ff7a8a 0%, #b8142b 48%, #5e0513 100%);
+      background: linear-gradient(135deg, #ff8a98 0%, #b8142b 50%, #5c0412 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.25));
+      filter:
+        drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 1px rgba(255, 240, 184, 0.38));
     }
     .splash-title {
       margin: 0;
-      font-size: clamp(32px, 6vw, 58px);
-      letter-spacing: 0.14em;
+      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 6.2vw, 60px);
+      letter-spacing: 0.08em;
       font-weight: 700;
     }
     .splash-subtitle {
       margin: 0;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
+      font-size: clamp(14px, 2.2vw, 18px);
+      letter-spacing: 0.12em;
       font-weight: 700;
     }
     .splash-meter {
@@ -217,10 +224,10 @@
       transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .splash-status {
-      font-size: 12px;
+      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -268,20 +275,20 @@
     .cards-row { display: flex; align-items: center; justify-content: center; min-height: 76px; flex-wrap: nowrap; }
     @media (min-width: 640px) { .cards-row { min-height: 98px; } }
 
-    .card-slot { width: 54px; height: 76px; perspective: 950px; position: relative; flex-shrink: 0; transition: width 0.2s ease, height 0.2s ease, margin-left 0.2s ease; }
-    @media (min-width: 640px) { .card-slot { width: 70px; height: 98px; } }
-    .card-slot.overlap { margin-left: -24px; }
-    @media (min-width: 640px) { .card-slot.overlap { margin-left: -26px; } }
+    .card-slot { width: var(--card-w, 54px); height: var(--card-h, 76px); perspective: 950px; position: relative; flex-shrink: 0; transition: width 0.2s ease, height 0.2s ease, margin-left 0.2s ease; }
+    @media (min-width: 640px) { .card-slot { width: var(--card-w, 70px); height: var(--card-h, 98px); } }
+    .card-slot.overlap { margin-left: var(--card-overlap, -24px); }
+    @media (min-width: 640px) { .card-slot.overlap { margin-left: var(--card-overlap, -26px); } }
 
     .card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 8px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.52); }
     .card-slot.flipped .card-inner { transform: rotateY(180deg); }
     .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; overflow: hidden; }
-    .card-front { background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid #cbd5e1; padding: 4px 5px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-front { background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid #cbd5e1; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; }
     .card-front.red { color: #c81e1e; } .card-front.black { color: #0f172a; }
     .card-corner { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; font-weight: 800; }
     .card-corner.bottom { align-items: flex-end; transform: rotate(180deg); }
-    .card-rank { font-size: 11px; } .card-suit-sm { font-size: 9px; } .card-pip { text-align: center; font-size: 24px; line-height: 1; }
-    @media (min-width: 640px) { .card-rank { font-size: 13px; } .card-suit-sm { font-size: 11px; } .card-pip { font-size: 30px; } }
+    .card-rank { font-size: var(--rank-fs, 11px); } .card-suit-sm { font-size: var(--suit-fs, 9px); } .card-pip { text-align: center; font-size: var(--pip-fs, 24px); line-height: 1; }
+    @media (min-width: 640px) { .card-rank { font-size: var(--rank-fs, 13px); } .card-suit-sm { font-size: var(--suit-fs, 11px); } .card-pip { font-size: var(--pip-fs, 30px); } }
 
     .card-back { transform: rotateY(180deg); background: var(--card-back-bg); border: 2.5px solid var(--card-back-border); padding: 4px; display: grid; place-items: center; }
     .card-back-inner { width: 100%; height: 100%; border-radius: 5px; border: 1px solid var(--card-back-accent); background-image: repeating-linear-gradient(45deg, var(--card-back-pattern) 0, var(--card-back-pattern) 2px, transparent 2px, transparent 7px), repeating-linear-gradient(-45deg, var(--card-back-pattern) 0, var(--card-back-pattern) 2px, transparent 2px, transparent 7px); display: grid; place-items: center; color: var(--card-back-emblem); font-size: 18px; }
@@ -302,44 +309,30 @@
     .insurance-panel { position: relative; z-index: 45; pointer-events: auto; background: rgba(6, 17, 13, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.72); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); }
 
     /* MULTI-SEAT PLAYER ZONE + CROWDED DENSITY SCALING */
-    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 118px; width: 100%; }
+    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 118px; width: 100%; max-width: 100%; overflow: hidden; }
     @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 132px; } }
 
-    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; position: relative; }
+    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; position: relative; max-width: 100%; }
     .seat-close-btn { position: absolute; top: -6px; right: -6px; z-index: 5; width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.7); background: rgba(127, 29, 29, 0.9); color: #fecaca; font-size: 11px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex-wrap: nowrap; }
+    .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: var(--hand-gap, 4px); flex-wrap: nowrap; min-width: 0; }
 
-    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 4px 5px; border-radius: 12px; min-width: 66px; transition: box-shadow 0.25s ease, background 0.25s ease, min-width 0.2s ease, padding 0.2s ease; }
-    @media (min-width: 640px) { .hand-box { min-width: 96px; } }
+    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 4px 5px; border-radius: 12px; min-width: 0; flex: 0 1 auto; transition: box-shadow 0.25s ease, background 0.25s ease, min-width 0.2s ease, padding 0.2s ease; }
     .hand-box.active { background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 0 2px rgba(255, 240, 184, 0.9), 0 0 20px rgba(212, 175, 55, 0.38); }
 
     /* Compact density (4-6 hands or 3 seats with splits) */
-    .player-zone[data-density="compact"] { gap: 6px; }
-    .player-zone[data-density="compact"] .seat-hands-row { gap: 3px; }
-    .player-zone[data-density="compact"] .hand-box { min-width: 54px; padding: 3px 4px; }
-    .player-zone[data-density="compact"] .card-slot { width: 42px; height: 60px; }
-    @media (min-width: 640px) {
-      .player-zone[data-density="compact"] .hand-box { min-width: 72px; }
-      .player-zone[data-density="compact"] .card-slot { width: 52px; height: 74px; }
-    }
-    .player-zone[data-density="compact"] .card-slot.overlap { margin-left: -20px; }
-    .player-zone[data-density="compact"] .card-pip { font-size: 18px; }
+    .player-zone[data-density="compact"] { gap: 5px; --hand-gap: 3px; }
+    .player-zone[data-density="compact"] .hand-box { padding: 3px 3px; }
     .player-zone[data-density="compact"] .hand-badge { font-size: 8.5px; padding: 1px 5px; }
 
-    /* Ultra density (7+ hands across seats) */
-    .player-zone[data-density="ultra"] { gap: 4px; }
-    .player-zone[data-density="ultra"] .seat-hands-row { gap: 2px; }
-    .player-zone[data-density="ultra"] .hand-box { min-width: 44px; padding: 2px 3px; border-radius: 9px; }
-    .player-zone[data-density="ultra"] .card-slot { width: 34px; height: 48px; }
-    @media (min-width: 640px) {
-      .player-zone[data-density="ultra"] .hand-box { min-width: 56px; }
-      .player-zone[data-density="ultra"] .card-slot { width: 42px; height: 60px; }
-    }
-    .player-zone[data-density="ultra"] .card-slot.overlap { margin-left: -18px; }
-    .player-zone[data-density="ultra"] .card-rank { font-size: 9px; }
-    .player-zone[data-density="ultra"] .card-suit-sm { font-size: 7px; }
-    .player-zone[data-density="ultra"] .card-pip { font-size: 14px; }
+    /* Ultra density (7-9 hands across seats) */
+    .player-zone[data-density="ultra"] { gap: 3px; --hand-gap: 2px; }
+    .player-zone[data-density="ultra"] .hand-box { padding: 2px 2px; border-radius: 9px; }
     .player-zone[data-density="ultra"] .hand-badge { font-size: 8px; padding: 0 4px; }
+
+    /* Micro density (10-12 hands across seats) */
+    .player-zone[data-density="micro"] { gap: 2px; --hand-gap: 1px; }
+    .player-zone[data-density="micro"] .hand-box { padding: 1px 2px; border-radius: 7px; }
+    .player-zone[data-density="micro"] .hand-badge { font-size: 7.5px; padding: 0 3px; }
 
     .bet-spot { width: 86px; height: 86px; border-radius: 999px; border: 2px dashed rgba(212, 175, 55, 0.54); background: rgba(0, 0, 0, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease; }
     @media (min-width: 640px) { .bet-spot { width: 104px; height: 104px; } }
@@ -350,7 +343,7 @@
     .mini-stack { position: relative; width: 34px; height: 22px; margin-bottom: 1px; }
     .mini-disc { position: absolute; left: 50%; width: 22px; height: 22px; border-radius: 999px; border: 2px dashed rgba(255, 255, 255, 0.85); transform: translateX(-50%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
 
-    .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: wrap; justify-content: center; }
+    .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
     .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
     .hand-badge.free-tag { background: rgba(6, 95, 70, 0.9); border-color: #6ee7b7; color: #d1fae5; font-size: 8.5px; }
     .hand-badge.bust, .hand-badge.lose { background: rgba(127, 29, 29, 0.92); border-color: #fca5a5; color: #fff; }
@@ -419,7 +412,7 @@
   <div id="splash-screen" class="splash-screen" aria-label="Opening Royal Blackjack">
     <div class="splash-card">
       <div class="splash-emblem">♠</div>
-      <h1 class="splash-title regal-red-text">ROYAL BLACKJACK</h1>
+      <h1 class="splash-title regal-red-text">Royal Blackjack</h1>
       <p class="splash-subtitle regal-red-text">Grand Salon • Multi-Seat Table</p>
       <div class="splash-meter"><div id="splash-meter-fill" class="splash-meter-fill"></div></div>
       <div id="splash-status" class="splash-status regal-red-text">Preparing the shoe...</div>
@@ -739,7 +732,7 @@
       return { launch };
     })();
 
-    const STORAGE_KEY = 'royal_blackjack_fullscreen_v5';
+    const STORAGE_KEY = 'royal_blackjack_fullscreen_v6';
     const REWARD_AMOUNT = 1000;
     const ADMOB_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917';
     const SUITS = [{ sym: '♠', color: 'black' }, { sym: '♥', color: 'red' }, { sym: '♦', color: 'red' }, { sym: '♣', color: 'black' }];
@@ -1071,14 +1064,41 @@
       else renderDealer(false);
     }
 
-    function updateLayoutDensity(wrap, activeSeatCount) {
+    function applyDynamicHandScaling(wrap, activeSeatIds) {
       const totalHands = state.playerHands.length;
+      const seatCount = Math.max(1, activeSeatIds.length);
+      const totalCards = state.playerHands.reduce((sum, h) => sum + Math.max(1, h.cards.length), 0);
+      const frame = document.querySelector('.table-frame');
+      const availW = Math.max(260, (frame ? frame.clientWidth : window.innerWidth) - 24);
+      const isWide = window.innerWidth >= 640;
+
       wrap.removeAttribute('data-density');
-      if (totalHands >= 7 || (activeSeatCount === 3 && totalHands >= 6)) {
-        wrap.setAttribute('data-density', 'ultra');
-      } else if (totalHands >= 4 || (activeSeatCount === 3 && totalHands >= 4)) {
-        wrap.setAttribute('data-density', 'compact');
-      }
+      if (totalHands >= 10) wrap.setAttribute('data-density', 'micro');
+      else if (totalHands >= 7 || (seatCount === 3 && totalHands >= 6)) wrap.setAttribute('data-density', 'ultra');
+      else if (totalHands >= 4 || (seatCount === 3 && totalHands >= 4)) wrap.setAttribute('data-density', 'compact');
+
+      const baseW = isWide ? 70 : 54;
+      const seatGaps = (seatCount - 1) * (totalHands >= 10 ? 2 : totalHands >= 7 ? 3 : totalHands >= 4 ? 5 : (isWide ? 14 : 8));
+      const handGaps = Math.max(0, totalHands - seatCount) * (totalHands >= 10 ? 1 : totalHands >= 7 ? 2 : totalHands >= 4 ? 3 : 4);
+      const handPads = totalHands * (totalHands >= 10 ? 4 : totalHands >= 7 ? 6 : 10);
+      const usableW = Math.max(180, availW - seatGaps - handGaps - handPads);
+
+      const effectiveCardUnits = Math.max(totalHands, totalCards * 0.62);
+      const rawCardW = usableW / effectiveCardUnits;
+      const minCardW = totalHands >= 10 ? 18 : totalHands >= 7 ? 22 : 28;
+      const cardW = Math.round(Math.max(minCardW, Math.min(baseW, rawCardW)));
+      const cardH = Math.round(cardW * (76 / 54));
+      const overlap = -Math.round(cardW * (totalHands >= 7 ? 0.56 : 0.44));
+      const rankFs = Math.max(7, Math.round(cardW * 0.19));
+      const suitFs = Math.max(6, Math.round(cardW * 0.15));
+      const pipFs = Math.max(10, Math.round(cardW * 0.42));
+
+      wrap.style.setProperty('--card-w', `${cardW}px`);
+      wrap.style.setProperty('--card-h', `${cardH}px`);
+      wrap.style.setProperty('--card-overlap', `${overlap}px`);
+      wrap.style.setProperty('--rank-fs', `${rankFs}px`);
+      wrap.style.setProperty('--suit-fs', `${suitFs}px`);
+      wrap.style.setProperty('--pip-fs', `${pipFs}px`);
     }
 
     function renderPlayer(animateInfo = null) {
@@ -1088,6 +1108,12 @@
 
       if (state.playerHands.length === 0) {
         wrap.removeAttribute('data-density');
+        wrap.style.removeProperty('--card-w');
+        wrap.style.removeProperty('--card-h');
+        wrap.style.removeProperty('--card-overlap');
+        wrap.style.removeProperty('--rank-fs');
+        wrap.style.removeProperty('--suit-fs');
+        wrap.style.removeProperty('--pip-fs');
         state.seats.forEach((seat) => {
           const col = document.createElement('div');
           col.className = 'seat-column';
@@ -1111,7 +1137,7 @@
       }
 
       const activeSeatIds = [0, 1, 2].filter((sid) => state.playerHands.some((h) => h.seatId === sid));
-      updateLayoutDensity(wrap, activeSeatIds.length);
+      applyDynamicHandScaling(wrap, activeSeatIds);
 
       let animSlot = null, animCard = null;
       activeSeatIds.forEach((sid) => {
@@ -1563,6 +1589,9 @@
 
     function bindEvents() {
       bindChipDrag();
+      window.addEventListener('resize', () => {
+        if (state.playerHands.length > 0) renderPlayer();
+      });
       document.getElementById('player-hands-container').addEventListener('click', (e) => {
         if (state.phase !== 'betting' || state.isBusy) return;
         const closeBtn = e.target.closest('[data-close-seat]'); if (closeBtn) { toggleSeat(Number(closeBtn.dataset.closeSeat)); return; }

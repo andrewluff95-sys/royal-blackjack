@@ -1342,6 +1342,33 @@
       setTimeout(() => { state.phase = 'betting'; state.playerHands = []; state.dealerHand = []; state.dealerHoleRevealed = false; state.hintVisible = false; renderDealer(); renderPlayer(); updateHUD(); }, 2000);
     }
 
+    function getAdRewardCopy(ctx = null) {
+      if (ctx?.type === 'split') {
+        return {
+          title: 'Playing Sponsor Message for Free Split...',
+          desc: 'Watch to the end to earn a <strong>Free Split</strong> on this hand.'
+        };
+      }
+      if (ctx?.type === 'double') {
+        return {
+          title: 'Playing Sponsor Message for Free Double...',
+          desc: 'Watch to the end to earn a <strong>Free Double</strong> on this hand.'
+        };
+      }
+      return {
+        title: 'Playing Sponsor Message...',
+        desc: `Watch to the end to earn <strong>+${fmt(REWARD_AMOUNT)}</strong> in free chips.`
+      };
+    }
+
+    function updateAdModalCopy(ctx = null) {
+      const copy = getAdRewardCopy(ctx);
+      const titleEl = document.getElementById('ad-status-title');
+      const descEl = document.getElementById('ad-reward-desc');
+      if (titleEl) titleEl.textContent = copy.title;
+      if (descEl) descEl.innerHTML = copy.desc;
+    }
+
     function applyAdReward() {
       const ctx = state.pendingAdContext; state.pendingAdContext = null;
       if (ctx && (ctx.type === 'double' || ctx.type === 'split')) {
@@ -1350,8 +1377,9 @@
       }
       state.balance += REWARD_AMOUNT; saveGame(); renderPlayer(); updateHUD(); SoundFX.playWin(false); showBanner('REWARD!', `+${fmt(REWARD_AMOUNT)}`, 1600);
     }
-    function runSimulatedRewardedAd() {
+    function runSimulatedRewardedAd(ctx = state.pendingAdContext) {
       const modal = document.getElementById('modal-rewarded-ad'), fill = document.getElementById('ad-progress-fill'), early = document.getElementById('btn-ad-close-early'), claim = document.getElementById('btn-ad-claim');
+      updateAdModalCopy(ctx);
       let rem = 5; fill.style.width = '0%'; early.classList.remove('hidden'); claim.classList.add('hidden'); modal.classList.remove('hidden');
       clearInterval(simAdInterval);
       simAdInterval = setInterval(() => {
@@ -1367,7 +1395,9 @@
     }
     async function showRewardedAd(ctx = null) {
       if (state.adLoading) return;
-      state.pendingAdContext = ctx; wasSoundEnabledBeforeAd = SoundFX.isEnabled(); SoundFX.setEnabled(false);
+      state.pendingAdContext = ctx;
+      updateAdModalCopy(ctx);
+      wasSoundEnabledBeforeAd = SoundFX.isEnabled(); SoundFX.setEnabled(false);
       try {
         const admob = window.Capacitor?.Plugins?.AdMob;
         if (admob?.prepareRewardVideoAd && admob?.showRewardVideoAd) {
@@ -1380,7 +1410,7 @@
           return;
         }
       } catch (_) { state.adLoading = false; }
-      runSimulatedRewardedAd();
+      runSimulatedRewardedAd(ctx);
     }
 
     function bindChipDrag() {

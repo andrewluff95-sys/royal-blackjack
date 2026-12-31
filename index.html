@@ -285,11 +285,11 @@
     .bet-spot.hover-target { transform: scale(1.06); border-color: var(--gold-light); background: rgba(212, 175, 55, 0.25); }
     .bet-spot-hint { font-size: 7px; color: rgba(255, 232, 158, 0.72); margin-top: 2px; text-align: center; pointer-events: none; }
 
-    /* NEAT MINI CHIP STACKS ON THE TABLE */
+    /* CIRCULAR CHIP STACKS ON THE TABLE WITH CENTERED VALUES */
     .mini-stack {
       position: relative;
       width: 58px;
-      height: 36px;
+      height: 46px;
       margin-bottom: 2px;
       display: flex;
       align-items: flex-end;
@@ -298,13 +298,12 @@
     .mini-disc {
       position: absolute;
       left: 50%;
-      min-width: 34px;
-      height: 18px;
-      padding: 0 5px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.9);
+      border: 2px dashed rgba(255, 255, 255, 0.9);
       transform: translateX(-50%);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.6);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -312,13 +311,15 @@
       font-size: 8.5px;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       white-space: nowrap;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
     }
+    .mini-disc.chip-100000,
+    .mini-disc.chip-500000,
     .mini-disc.chip-1000000,
     .mini-disc.chip-5000000,
-    .mini-disc.chip-10000000 { font-size: 7.5px; min-width: 38px; }
+    .mini-disc.chip-10000000 { font-size: 7px; width: 36px; height: 36px; }
 
     .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
     .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
@@ -550,6 +551,7 @@
       <div class="setting-row"><div><div class="setting-name">Card Counting (Hi-Lo)</div><div class="setting-desc">Running &amp; true count HUD + card badges</div></div><button id="toggle-card-count" type="button" class="btn-action">Off</button></div>
       <div class="setting-row"><div><div class="setting-name">Live Strategy Hint</div><div class="setting-desc">Highlight recommended action automatically</div></div><button id="toggle-live-hint-modal" type="button" class="btn-action">Off</button></div>
       <div class="setting-row"><div><div class="setting-name">Sound Effects</div><div class="setting-desc">Web Audio slide, chip, flip &amp; win chimes</div></div><button id="toggle-sound-modal" type="button" class="btn-gold">Enabled</button></div>
+      <div class="setting-row"><div><div class="setting-name">Vibration</div><div class="setting-desc">Haptic pulse on wins &amp; stronger burst on Blackjack</div></div><button id="toggle-vibration-modal" type="button" class="btn-gold">Enabled</button></div>
       <div class="setting-row" style="display:block;">
         <div style="display:flex;align-items:center;justify-content:space-between;"><div class="setting-name">Wager &amp; Outcome Ledger</div><span id="ledger-record-summary" style="font-size:11px;font-weight:800;color:var(--gold-light);">W:0 L:0 P:0</span></div>
         <div class="ledger-grid">
@@ -677,6 +679,25 @@
       return { playSlide, playChip, playFlip, playWin, playBlackjack: () => playWin(true), playRake, playPush, isEnabled: () => enabled, setEnabled: (v) => { enabled = !!v; } };
     })();
 
+    const HapticsFX = (() => {
+      let enabled = true;
+      function vibrate(pattern, impactStyle = 'medium') {
+        if (!enabled) return;
+        try {
+          const haptics = window.Capacitor?.Plugins?.Haptics;
+          if (haptics?.impact) haptics.impact({ style: impactStyle }).catch(() => {});
+        } catch (_) {}
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+      function win() { vibrate([45, 35, 65], 'medium'); }
+      function blackjack() { vibrate([110, 55, 130, 55, 220], 'heavy'); }
+      return { win, blackjack, isEnabled: () => enabled, setEnabled: (v) => { enabled = !!v; } };
+    })();
+
     const FireworksFX = (() => {
       const PALETTE = ['#fff0b8', '#d4af37', '#34d399', '#ef4444', '#fde68a'];
       let rafId = null, particles = [], burstTimers = [];
@@ -775,7 +796,7 @@
     function buildMiniStackHTML(chips) {
       if (!chips || !chips.length) return '';
       const slice = chips.slice(-3);
-      return `<div class="mini-stack">${slice.map((d, i) => `<span class="mini-disc chip-${d}" style="bottom:${i * 6}px;z-index:${i + 1};">${formatChipLabel(d)}</span>`).join('')}</div>`;
+      return `<div class="mini-stack">${slice.map((d, i) => `<span class="mini-disc chip-${d}" style="bottom:${i * 5}px;z-index:${i + 1};">${formatChipLabel(d)}</span>`).join('')}</div>`;
     }
 
     function loadSave() {
@@ -792,6 +813,7 @@
         if (typeof d.cardTheme === 'string') state.cardTheme = d.cardTheme;
         if (typeof d.numDecks === 'number') { state.numDecks = d.numDecks; NUM_DECKS = d.numDecks; TOTAL_CARDS = NUM_DECKS * 52; RESHUFFLE_AT = Math.floor(TOTAL_CARDS * 0.25); }
         if (typeof d.sound === 'boolean') SoundFX.setEnabled(d.sound);
+        if (typeof d.vibration === 'boolean') HapticsFX.setEnabled(d.vibration);
       } catch (_) {}
     }
     function saveGame() {
@@ -799,7 +821,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           balance: state.balance, stats: state.stats, hitSoft17: state.hitSoft17, autoLiveHint: state.autoLiveHint,
           cardCounting: state.cardCounting, theme: state.theme, bg: state.bg, cardTheme: state.cardTheme,
-          numDecks: state.numDecks, sound: SoundFX.isEnabled()
+          numDecks: state.numDecks, sound: SoundFX.isEnabled(), vibration: HapticsFX.isEnabled()
         }));
       } catch (_) {}
     }
@@ -1185,6 +1207,11 @@
       document.getElementById('toggle-h17').textContent = state.hitSoft17 ? 'H17' : 'S17';
       document.getElementById('btn-sound').textContent = SoundFX.isEnabled() ? '🔊' : '🔇';
       document.getElementById('toggle-sound-modal').textContent = SoundFX.isEnabled() ? 'Enabled' : 'Muted';
+      const vibBtn = document.getElementById('toggle-vibration-modal');
+      if (vibBtn) {
+        vibBtn.textContent = HapticsFX.isEnabled() ? 'Enabled' : 'Muted';
+        vibBtn.className = HapticsFX.isEnabled() ? 'btn-gold' : 'btn-action';
+      }
       document.getElementById('toggle-live-hint-modal').textContent = state.autoLiveHint ? 'On' : 'Off';
       document.getElementById('auto-hint-quick-label').textContent = state.autoLiveHint ? 'Live Hint: On' : 'Live Hint: Off';
       const ccBtn = document.getElementById('toggle-card-count');
@@ -1346,7 +1373,7 @@
           h.status = 'blackjack'; state.balance += h.bet + bonus; recordOutcomeMoney(bonus, 0); state.stats.wins++;
         }
       });
-      if (anyBJ) { SoundFX.playBlackjack(); FireworksFX.launch(); }
+      if (anyBJ) { SoundFX.playBlackjack(); HapticsFX.blackjack(); FireworksFX.launch(); }
       const firstPlayable = state.playerHands.findIndex((h) => h.status === 'playing');
       if (firstPlayable === -1) { renderPlayer(); showBanner('BLACKJACK!', ''); finishRound(); return; }
       state.activeHandIdx = firstPlayable; state.phase = 'playing'; renderPlayer(); updateHUD();
@@ -1434,7 +1461,7 @@
         else { h.status = 'push'; state.balance += h.bet; state.stats.pushes++; }
       });
       renderPlayer();
-      if (net > 0) { SoundFX.playWin(false); showBanner('YOU WIN!', `+${fmt(net)}`); }
+      if (net > 0) { SoundFX.playWin(false); HapticsFX.win(); showBanner('YOU WIN!', `+${fmt(net)}`); }
       else if (net < 0) { SoundFX.playRake(); showBanner('DEALER WINS', `-${fmt(Math.abs(net))}`); }
       else { SoundFX.playPush(); showBanner('PUSH', 'Bet Returned'); }
       finishRound();
@@ -1609,6 +1636,7 @@
       document.getElementById('btn-ad-claim').addEventListener('click', () => { document.getElementById('modal-rewarded-ad').classList.add('hidden'); applyAdReward(); });
       document.getElementById('btn-sound').addEventListener('click', () => { SoundFX.setEnabled(!SoundFX.isEnabled()); saveGame(); updateHUD(); });
       document.getElementById('toggle-sound-modal').addEventListener('click', () => { SoundFX.setEnabled(!SoundFX.isEnabled()); saveGame(); updateHUD(); });
+      document.getElementById('toggle-vibration-modal').addEventListener('click', () => { HapticsFX.setEnabled(!HapticsFX.isEnabled()); saveGame(); updateHUD(); });
       document.getElementById('toggle-h17').addEventListener('click', () => { state.hitSoft17 = !state.hitSoft17; saveGame(); updateHUD(); });
       document.getElementById('toggle-card-count').addEventListener('click', () => { state.cardCounting = !state.cardCounting; applyThemes(); saveGame(); updateHUD(); });
       document.getElementById('select-bg').addEventListener('change', (e) => { state.bg = e.target.value; applyThemes(); saveGame(); });

@@ -1058,6 +1058,8 @@
       align-items: center;
       gap: 4px;
       margin-top: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .hand-badge {
@@ -1068,6 +1070,13 @@
       border: 1px solid rgba(212, 175, 55, 0.55);
       background: rgba(6, 17, 13, 0.88);
       color: var(--gold-light);
+    }
+
+    .hand-badge.free-tag {
+      background: rgba(6, 95, 70, 0.9);
+      border-color: #6ee7b7;
+      color: #d1fae5;
+      font-size: 9px;
     }
 
     .hand-badge.bust, .hand-badge.lose {
@@ -1225,7 +1234,7 @@
 
     .btn-action:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .btn-ad-loan {
+    .btn-free-perk {
       pointer-events: auto;
       cursor: pointer;
       border-radius: 11px;
@@ -1473,7 +1482,7 @@
         <button id="btn-settings" type="button" class="icon-btn" title="Settings" aria-label="Settings">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
@@ -1756,7 +1765,7 @@
           <li>Tap or drag chips to bet; tap Open Left / Open Right circles on the felt to toggle extra seats. Max Bet divides evenly across all 3 when all are open.</li>
           <li>Blackjack pays 3:2. Insurance pays 2:1.</li>
           <li>Double Down on any initial 2-card hand; Split pairs up to 4 hands per seat.</li>
-          <li>If short on chips to Double or Split, watch a quick ad for a free micro chip loan to cover it.</li>
+          <li>Short on chips to Double or Split? Watch a quick ad for a <strong>Free Double</strong> or <strong>Free Split</strong> with no repayment.</li>
         </ul>
       </div>
       <div class="setting-row" style="display:block;">
@@ -2231,13 +2240,13 @@
       if (ctx && (ctx.type === 'double' || ctx.type === 'split')) {
         const hand = state.playerHands[ctx.handIdx];
         if (hand && hand.status === 'playing') {
-          const shortfall = Math.max(0, hand.bet - state.balance);
-          if (shortfall > 0) {
-            state.balance += shortfall;
-            showToast(`Micro loan +${fmt(shortfall)} applied for free ${ctx.type}!`);
+          if (ctx.type === 'double') {
+            showToast('Free Double unlocked — no repayment!');
+            playerDouble(true);
+          } else {
+            showToast('Free Split unlocked — no repayment!');
+            playerSplit(true);
           }
-          if (ctx.type === 'double') playerDouble(true);
-          else playerSplit(true);
           return;
         }
       }
@@ -2269,15 +2278,16 @@
       if (simAdInterval) { clearInterval(simAdInterval); simAdInterval = null; }
 
       const ctx = state.pendingAdContext;
-      const isLoan = ctx && (ctx.type === 'double' || ctx.type === 'split');
+      const isFreeAction = ctx && (ctx.type === 'double' || ctx.type === 'split');
+      const actionLabel = ctx && ctx.type === 'split' ? 'Free Split' : 'Free Double';
       let remaining = 5;
 
-      titleEl.textContent = isLoan ? `Unlock Free ${ctx.type.toUpperCase()}...` : 'Playing Sponsor Message...';
+      titleEl.textContent = isFreeAction ? `Unlock ${actionLabel}...` : 'Playing Sponsor Message...';
       subEl.innerHTML = `Audio muted while ad plays • Reward in <span id="ad-countdown">${remaining}</span>s`;
-      descEl.innerHTML = isLoan
-        ? `Watch to get a <strong>${fmt(ctx.shortfall)} micro chip loan</strong> and ${ctx.type} this hand.`
+      descEl.innerHTML = isFreeAction
+        ? `Watch to the end for a <strong>${actionLabel}</strong> on this hand — no repayment.`
         : `Watch to the end to earn <strong>+$1,000</strong> in free chips.`;
-      claimBtn.textContent = isLoan ? `Claim & ${ctx.type.toUpperCase()}` : 'Claim $1,000';
+      claimBtn.textContent = isFreeAction ? `Claim ${actionLabel}` : 'Claim $1,000';
       fillEl.style.width = '0%';
       earlyBtn.classList.remove('hidden');
       claimBtn.classList.add('hidden');
@@ -2294,7 +2304,7 @@
           clearInterval(simAdInterval);
           simAdInterval = null;
           titleEl.textContent = 'Ad Complete!';
-          subEl.textContent = isLoan ? `Tap below to execute your ${ctx.type}.` : 'Tap Claim to add +$1,000 to your bankroll.';
+          subEl.textContent = isFreeAction ? `Tap below to play your ${actionLabel}.` : 'Tap Claim to add +$1,000 to your bankroll.';
           earlyBtn.classList.add('hidden');
           claimBtn.classList.remove('hidden');
           restoreSoundAfterAd();
@@ -2526,38 +2536,38 @@
       const canSplit = isPair(hand.cards) && seatHandCount < 4;
       const { total, isSoft } = getHandValue(hand.cards);
       const h17 = state.hitSoft17;
-      const loanNote = (action) => (state.balance < hand.bet ? ` (Free Ad Loan to ${action})` : '');
+      const freeNote = (action) => (state.balance < hand.bet ? ` (Free ${action} via Ad)` : '');
 
       if (canSplit) {
         const p = ['K', 'Q', 'J'].includes(hand.cards[0].rank) ? '10' : hand.cards[0].rank;
-        if (p === 'A') return { label: 'Split', buttonId: 'btn-split', reason: `Pair of Aces vs ${dLabel} — Always Split${loanNote('Split')}` };
-        if (p === '8') return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 8s vs ${dLabel} — Always Split${loanNote('Split')}` };
+        if (p === 'A') return { label: 'Split', buttonId: 'btn-split', reason: `Pair of Aces vs ${dLabel} — Always Split${freeNote('Split')}` };
+        if (p === '8') return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 8s vs ${dLabel} — Always Split${freeNote('Split')}` };
         if (p === '9') {
           return [2, 3, 4, 5, 6, 8, 9].includes(d)
-            ? { label: 'Split', buttonId: 'btn-split', reason: `Pair of 9s vs ${dLabel} — Split${loanNote('Split')}` }
+            ? { label: 'Split', buttonId: 'btn-split', reason: `Pair of 9s vs ${dLabel} — Split${freeNote('Split')}` }
             : { label: 'Stand', buttonId: 'btn-stand', reason: `Pair of 9s vs ${dLabel} — Stand` };
         }
-        if (p === '7' && d >= 2 && d <= 7) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 7s vs ${dLabel} — Split${loanNote('Split')}` };
-        if (p === '6' && d >= 2 && d <= 6) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 6s vs ${dLabel} — Split${loanNote('Split')}` };
-        if ((p === '3' || p === '2') && d >= 2 && d <= 7) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of ${p}s vs ${dLabel} — Split${loanNote('Split')}` };
+        if (p === '7' && d >= 2 && d <= 7) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 7s vs ${dLabel} — Split${freeNote('Split')}` };
+        if (p === '6' && d >= 2 && d <= 6) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of 6s vs ${dLabel} — Split${freeNote('Split')}` };
+        if ((p === '3' || p === '2') && d >= 2 && d <= 7) return { label: 'Split', buttonId: 'btn-split', reason: `Pair of ${p}s vs ${dLabel} — Split${freeNote('Split')}` };
       }
 
       if (isSoft && total <= 20) {
         const lbl = `Soft ${total}`;
         if (total >= 20) return { label: 'Stand', buttonId: 'btn-stand', reason: `${lbl} vs ${dLabel} — Stand` };
         if (total === 19) {
-          if (h17 && d === 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs 6 (H17) — Double Down${loanNote('Double')}` };
+          if (h17 && d === 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs 6 (H17) — Double Down${freeNote('Double')}` };
           return { label: 'Stand', buttonId: 'btn-stand', reason: `${lbl} vs ${dLabel} — Stand` };
         }
         if (total === 18) {
           const dblVs = h17 ? [2, 3, 4, 5, 6] : [3, 4, 5, 6];
-          if (dblVs.includes(d) && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
+          if (dblVs.includes(d) && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
           if (d === 7 || d === 8 || (!h17 && d === 2)) return { label: 'Stand', buttonId: 'btn-stand', reason: `${lbl} vs ${dLabel} — Stand` };
           return { label: 'Hit', buttonId: 'btn-hit', reason: `${lbl} vs ${dLabel} — Hit` };
         }
-        if (total === 17 && d >= 3 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
-        if ((total === 16 || total === 15) && d >= 4 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
-        if ((total === 14 || total === 13) && d >= 5 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
+        if (total === 17 && d >= 3 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
+        if ((total === 16 || total === 15) && d >= 4 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
+        if ((total === 14 || total === 13) && d >= 5 && d <= 6 && canDouble) return { label: 'Double', buttonId: 'btn-double', reason: `${lbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
         return { label: 'Hit', buttonId: 'btn-hit', reason: `${lbl} vs ${dLabel} — Hit` };
       }
 
@@ -2565,9 +2575,9 @@
       if (total >= 17) return { label: 'Stand', buttonId: 'btn-stand', reason: `${hLbl} vs ${dLabel} — Always Stand` };
       if (total >= 13 && total <= 16) return d >= 2 && d <= 6 ? { label: 'Stand', buttonId: 'btn-stand', reason: `${hLbl} vs ${dLabel} — Stand` } : { label: 'Hit', buttonId: 'btn-hit', reason: `${hLbl} vs ${dLabel} — Hit` };
       if (total === 12) return d >= 4 && d <= 6 ? { label: 'Stand', buttonId: 'btn-stand', reason: `${hLbl} vs ${dLabel} — Stand` } : { label: 'Hit', buttonId: 'btn-hit', reason: `${hLbl} vs ${dLabel} — Hit` };
-      if (total === 11 && canDouble && ((d >= 2 && d <= 10) || (h17 && d === 11))) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
-      if (total === 10 && canDouble && d >= 2 && d <= 9) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
-      if (total === 9 && canDouble && d >= 3 && d <= 6) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${loanNote('Double')}` };
+      if (total === 11 && canDouble && ((d >= 2 && d <= 10) || (h17 && d === 11))) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
+      if (total === 10 && canDouble && d >= 2 && d <= 9) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
+      if (total === 9 && canDouble && d >= 3 && d <= 6) return { label: 'Double', buttonId: 'btn-double', reason: `${hLbl} vs ${dLabel} — Double Down${freeNote('Double')}` };
       return { label: 'Hit', buttonId: 'btn-hit', reason: `${hLbl} vs ${dLabel} — Hit` };
     }
 
@@ -2781,9 +2791,13 @@
           else if (hand.status === 'lose') { badgeClass = 'lose'; badgeText = `${total} LOSE`; }
           else if (hand.status === 'push') { badgeClass = 'push'; badgeText = 'Push'; }
 
+          const freeBadge = hand.freePerk
+            ? `<span class="hand-badge free-tag">${hand.freePerk}</span>`
+            : '';
+
           const meta = document.createElement('div');
           meta.className = 'hand-meta sans-ui';
-          meta.innerHTML = `<span class="hand-badge ${badgeClass}">${badgeText}</span><span class="hand-badge">${fmt(hand.bet)}</span>`;
+          meta.innerHTML = `<span class="hand-badge ${badgeClass}">${badgeText}</span><span class="hand-badge">${fmt(hand.bet)}</span>${freeBadge}`;
           box.appendChild(row);
           box.appendChild(meta);
           rowWrap.appendChild(box);
@@ -2874,17 +2888,17 @@
         document.getElementById('btn-stand').disabled = state.isBusy;
 
         const canDblCards = hand && hand.cards.length === 2;
-        const needDblLoan = canDblCards && state.balance < hand.bet;
+        const needFreeDouble = canDblCards && state.balance < hand.bet;
         dblBtn.disabled = state.isBusy || !canDblCards;
-        dblBtn.textContent = needDblLoan ? '🎁 Ad: Double' : 'Double';
-        dblBtn.className = needDblLoan ? 'btn-ad-loan' : 'btn-action';
+        dblBtn.textContent = needFreeDouble ? '🎁 Free Double' : 'Double';
+        dblBtn.className = needFreeDouble ? 'btn-free-perk' : 'btn-action';
 
         const seatHandCount = hand ? state.playerHands.filter((h) => h.seatId === hand.seatId).length : 0;
         const canSplCards = hand && isPair(hand.cards) && seatHandCount < 4;
-        const needSplLoan = canSplCards && state.balance < hand.bet;
+        const needFreeSplit = canSplCards && state.balance < hand.bet;
         splBtn.disabled = state.isBusy || !canSplCards;
-        splBtn.textContent = needSplLoan ? '🎁 Ad: Split' : 'Split';
-        splBtn.className = needSplLoan ? 'btn-ad-loan' : 'btn-action';
+        splBtn.textContent = needFreeSplit ? '🎁 Free Split' : 'Split';
+        splBtn.className = needFreeSplit ? 'btn-free-perk' : 'btn-action';
       }
 
       updateStrategyUI();
@@ -3047,7 +3061,7 @@
         fundedSeats.forEach((seat) => {
           recordWager(seat.bet);
           seat.lastBet = seat.bet;
-          state.playerHands.push({ seatId: seat.id, cards: [], bet: seat.bet, status: 'playing' });
+          state.playerHands.push({ seatId: seat.id, cards: [], bet: seat.bet, status: 'playing', freePerk: null });
           seat.bet = 0;
           seat.betChips = [];
         });
@@ -3239,12 +3253,12 @@
       }
     }
 
-    async function playerDouble(fromAdLoan = false) {
+    async function playerDouble(isFree = false) {
       if (state.phase !== 'playing' || state.isBusy) return;
       const hand = state.playerHands[state.activeHandIdx];
       if (!hand || hand.cards.length !== 2) return;
 
-      if (!fromAdLoan && state.balance < hand.bet) {
+      if (!isFree && state.balance < hand.bet) {
         const shortfall = hand.bet - state.balance;
         showRewardedAd({ type: 'double', handIdx: state.activeHandIdx, shortfall });
         return;
@@ -3254,8 +3268,12 @@
       updateHUD();
       try {
         state.hintVisible = false;
-        state.balance -= hand.bet;
-        recordWager(hand.bet);
+        if (!isFree) {
+          state.balance -= hand.bet;
+          recordWager(hand.bet);
+        } else {
+          hand.freePerk = 'Free Double';
+        }
         hand.bet *= 2;
         SoundFX.playChip();
         hand.cards.push(drawCard());
@@ -3273,14 +3291,14 @@
       }
     }
 
-    async function playerSplit(fromAdLoan = false) {
+    async function playerSplit(isFree = false) {
       if (state.phase !== 'playing' || state.isBusy) return;
       const hand = state.playerHands[state.activeHandIdx];
       if (!hand || !isPair(hand.cards)) return;
       const seatHandCount = state.playerHands.filter((h) => h.seatId === hand.seatId).length;
       if (seatHandCount >= 4) return;
 
-      if (!fromAdLoan && state.balance < hand.bet) {
+      if (!isFree && state.balance < hand.bet) {
         const shortfall = hand.bet - state.balance;
         showRewardedAd({ type: 'split', handIdx: state.activeHandIdx, shortfall });
         return;
@@ -3290,12 +3308,20 @@
       updateHUD();
       try {
         state.hintVisible = false;
-        state.balance -= hand.bet;
-        recordWager(hand.bet);
+        if (!isFree) {
+          state.balance -= hand.bet;
+          recordWager(hand.bet);
+        }
         SoundFX.playChip();
         const splitAces = hand.cards[0].rank === 'A';
         const moved = hand.cards.pop();
-        const second = { seatId: hand.seatId, cards: [moved], bet: hand.bet, status: splitAces ? 'stand' : 'playing' };
+        const second = {
+          seatId: hand.seatId,
+          cards: [moved],
+          bet: hand.bet,
+          status: splitAces ? 'stand' : 'playing',
+          freePerk: isFree ? 'Free Split' : null
+        };
         if (splitAces) hand.status = 'stand';
         state.playerHands.splice(state.activeHandIdx + 1, 0, second);
 

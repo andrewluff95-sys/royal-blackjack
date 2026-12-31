@@ -1316,6 +1316,35 @@
     .setting-name { font-size: 13px; font-weight: 700; }
     .setting-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ledger-cell {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .ledger-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .ledger-val {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--gold-light);
+    }
+
     .setting-select {
       background: var(--pill-bg);
       color: var(--gold-light);
@@ -1383,7 +1412,7 @@
         <button id="btn-settings" type="button" class="icon-btn" title="Settings" aria-label="Settings">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
@@ -1466,6 +1495,7 @@
               <button id="btn-clear-bet" type="button" class="btn-action" disabled>Clear</button>
               <button id="btn-rebet" type="button" class="btn-action" disabled>Rebet</button>
               <button id="btn-double-bet" type="button" class="btn-action" disabled>2× Bet</button>
+              <button id="btn-max-bet" type="button" class="btn-action" disabled>Max Bet</button>
               <button id="btn-deal" type="button" class="btn-gold" disabled>Deal Cards</button>
             </div>
             <div id="broke-banner" class="hidden" style="text-align:center;margin-top:6px;">
@@ -1595,10 +1625,33 @@
         </div>
         <button id="toggle-sound-modal" type="button" class="btn-gold">Enabled</button>
       </div>
+      <div class="setting-row" style="display:block;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <div class="setting-name">Wager &amp; Outcome Ledger</div>
+            <div class="setting-desc">Synced with your W / L / P record tally</div>
+          </div>
+          <span id="ledger-record-summary" style="font-size:11px;font-weight:800;color:var(--gold-light);">W:0 L:0 P:0</span>
+        </div>
+        <div class="ledger-grid">
+          <div class="ledger-cell">
+            <div class="ledger-label">Wagered</div>
+            <div id="stat-wagered" class="ledger-val">$0</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Won</div>
+            <div id="stat-won" class="ledger-val" style="color:#6ee7b7;">$0</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Lost</div>
+            <div id="stat-lost" class="ledger-val" style="color:#fca5a5;">$0</div>
+          </div>
+        </div>
+      </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Reset W/L/P Stats</div>
-          <div class="setting-desc">Clear win, loss, and push record (keeps bankroll)</div>
+          <div class="setting-name">Reset W/L/P &amp; Ledger Stats</div>
+          <div class="setting-desc">Clear W/L/P, wagered, won, and lost totals (keeps bankroll)</div>
         </div>
         <button id="btn-settings-reset" type="button" class="btn-action" style="border-color:#fca5a5;color:#fca5a5;">Reset Stats</button>
       </div>
@@ -1786,7 +1839,6 @@
           const c = ensureCtx();
           if (!c) return;
           const now = c.currentTime;
-          // Graceful C major 9 / pentatonic upward sweep
           const notes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98];
 
           notes.forEach((freq, i) => {
@@ -2007,8 +2059,6 @@
      * Constants & Game State
      */
     const STORAGE_KEY = 'royal_blackjack_fullscreen_v4';
-    // Official Google AdMob Android Test Rewarded Ad Unit ID.
-    // Replace with your production AdMob Rewarded Ad Unit ID before publishing to Google Play.
     const ADMOB_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917';
     const REWARD_AMOUNT = 1000;
 
@@ -2027,7 +2077,7 @@
 
     const state = {
       balance: 1000,
-      stats: { wins: 0, losses: 0, pushes: 0 },
+      stats: { wins: 0, losses: 0, pushes: 0, wagered: 0, won: 0, lost: 0 },
       hitSoft17: false,
       autoLiveHint: false,
       hintVisible: false,
@@ -2047,7 +2097,7 @@
       dealerHoleCounted: false,
       playerHands: [],
       activeHandIdx: 0,
-      phase: 'betting', // 'betting' | 'dealing' | 'insurance' | 'playing' | 'dealer' | 'resolved'
+      phase: 'betting',
       isBusy: false,
       adLoading: false
     };
@@ -2059,6 +2109,18 @@
 
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const fmt = (n) => '$' + Math.floor(n).toLocaleString();
+
+    function recordWager(amount) {
+      const amt = Math.max(0, Math.floor(amount));
+      if (amt > 0) state.stats.wagered += amt;
+    }
+
+    function recordOutcomeMoney(returned, lost) {
+      const ret = Math.max(0, Math.floor(returned));
+      const lst = Math.max(0, Math.floor(lost));
+      if (ret > 0) state.stats.won += ret;
+      if (lst > 0) state.stats.lost += lst;
+    }
 
     function formatChipLabel(amount) {
       if (amount >= 1000000) return `$${amount / 1000000}M`;
@@ -2081,13 +2143,12 @@
 
     /**
      * Google Play / Capacitor + AdMob Rewarded Ad Integration
-     * Always available in the HUD, and required when bankroll is depleted.
      */
     function initializeAdMob() {
       const admob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
       if (admob && typeof admob.initialize === 'function') {
         admob.initialize({
-          initializeForTesting: true // Set to false when publishing with your live AdMob IDs
+          initializeForTesting: true
         }).catch((err) => {
           console.error('AdMob initialize error:', err);
         });
@@ -2182,7 +2243,7 @@
         try {
           await admob.prepareRewardVideoAd({
             adId: ADMOB_REWARDED_ID,
-            isTesting: true // Set to false when publishing with your live AdMob Unit ID
+            isTesting: true
           });
           const rewardItem = await admob.showRewardVideoAd();
           restoreSoundAfterAd();
@@ -2201,7 +2262,6 @@
         return;
       }
 
-      // Web Preview / Browser fallback
       runSimulatedRewardedAd();
     }
 
@@ -2223,7 +2283,16 @@
         if (!raw) return;
         const d = JSON.parse(raw);
         if (typeof d.balance === 'number' && d.balance >= 0) state.balance = d.balance;
-        if (d.stats) state.stats = { ...state.stats, ...d.stats };
+        if (d.stats) {
+          state.stats = {
+            wins: Number(d.stats.wins) || 0,
+            losses: Number(d.stats.losses) || 0,
+            pushes: Number(d.stats.pushes) || 0,
+            wagered: Number(d.stats.wagered) || 0,
+            won: Number(d.stats.won) || 0,
+            lost: Number(d.stats.lost) || 0
+          };
+        }
         if (typeof d.hitSoft17 === 'boolean') state.hitSoft17 = d.hitSoft17;
         if (typeof d.autoLiveHint === 'boolean') state.autoLiveHint = d.autoLiveHint;
         if (typeof d.cardCounting === 'boolean') state.cardCounting = d.cardCounting;
@@ -2767,6 +2836,15 @@
       document.getElementById('stat-losses').textContent = state.stats.losses;
       document.getElementById('stat-pushes').textContent = state.stats.pushes;
 
+      const ledgerRec = document.getElementById('ledger-record-summary');
+      if (ledgerRec) ledgerRec.textContent = `W:${state.stats.wins} L:${state.stats.losses} P:${state.stats.pushes}`;
+      const wagEl = document.getElementById('stat-wagered');
+      const wonEl = document.getElementById('stat-won');
+      const lostEl = document.getElementById('stat-lost');
+      if (wagEl) wagEl.textContent = fmt(state.stats.wagered);
+      if (wonEl) wonEl.textContent = fmt(state.stats.won);
+      if (lostEl) lostEl.textContent = fmt(state.stats.lost);
+
       const ruleText = state.hitSoft17 ? 'H17' : 'S17';
       document.getElementById('dealer-rule-badge').textContent = ruleText;
       document.getElementById('toggle-h17').textContent = ruleText;
@@ -2807,6 +2885,7 @@
       const canDoubleCurrent = state.currentBet > 0 && state.currentBet <= state.balance;
       const canDoubleLast = state.currentBet === 0 && state.lastBet > 0 && state.lastBet * 2 <= state.balance;
       document.getElementById('btn-double-bet').disabled = state.phase !== 'betting' || state.isBusy || (!canDoubleCurrent && !canDoubleLast);
+      document.getElementById('btn-max-bet').disabled = state.phase !== 'betting' || state.isBusy || state.balance < 5;
 
       const broke = state.phase === 'betting' && state.balance < 5 && state.currentBet === 0;
       document.getElementById('broke-banner').classList.toggle('hidden', !broke);
@@ -2949,6 +3028,16 @@
       updateHUD();
     }
 
+    function maxBet() {
+      if (state.phase !== 'betting' || state.isBusy || state.balance <= 0) return;
+      SoundFX.playChip();
+      state.currentBet += state.balance;
+      state.balance = 0;
+      state.betChips = buildChipBreakdown(state.currentBet);
+      renderPlayer();
+      updateHUD();
+    }
+
     /**
      * Deal & Round Flow
      */
@@ -2957,14 +3046,16 @@
       state.isBusy = true;
       try {
         await ensureShoe();
-        state.lastBet = state.currentBet;
+        const wager = state.currentBet;
+        recordWager(wager);
+        state.lastBet = wager;
         state.betChips = [];
         state.insuranceBet = 0;
         state.dealerHand = [];
         state.dealerHoleRevealed = false;
         state.dealerHoleCounted = false;
         state.activeHandIdx = 0;
-        state.playerHands = [{ cards: [], bet: state.currentBet, status: 'playing' }];
+        state.playerHands = [{ cards: [], bet: wager, status: 'playing' }];
         state.currentBet = 0;
         state.phase = 'dealing';
         updateHUD();
@@ -2984,7 +3075,6 @@
         const p2 = renderPlayer({ handIdx: 0 });
         await sleep(380);
 
-        // Dealer hole card is NOT counted until revealed
         state.dealerHand.push(drawCard(false));
         SoundFX.playSlide();
         const d2 = renderDealer(true);
@@ -3025,6 +3115,7 @@
         if (accept && state.balance >= insCost) {
           state.balance -= insCost;
           state.insuranceBet = insCost;
+          recordWager(insCost);
           SoundFX.playChip();
         }
         updateHUD();
@@ -3032,11 +3123,15 @@
           revealHoleCard();
           await sleep(550);
           if (state.insuranceBet > 0) {
-            state.balance += state.insuranceBet * 3;
+            const returned = state.insuranceBet * 3;
+            state.balance += returned;
+            recordOutcomeMoney(returned, 0);
             SoundFX.playWin(false);
             showBanner('INSURANCE PAYS!', `+${fmt(state.insuranceBet * 2)}`, 1200);
             await sleep(1100);
           }
+        } else if (state.insuranceBet > 0) {
+          recordOutcomeMoney(0, state.insuranceBet);
         }
         await checkInitialBJ();
       } finally {
@@ -3052,25 +3147,30 @@
       if (pBJ || dBJ) {
         revealHoleCard();
         await sleep(520);
+        const bet = state.playerHands[0].bet;
         if (pBJ && dBJ) {
           state.playerHands[0].status = 'push';
-          state.balance += state.playerHands[0].bet;
+          state.balance += bet;
+          recordOutcomeMoney(bet, 0);
           state.stats.pushes++;
           SoundFX.playPush();
           showBanner('Push', 'Both Blackjack');
         } else if (pBJ) {
-          const bonus = Math.floor(state.playerHands[0].bet * 1.5);
+          const bonus = Math.floor(bet * 1.5);
+          const returned = bet + bonus;
           state.playerHands[0].status = 'blackjack';
-          state.balance += state.playerHands[0].bet + bonus;
+          state.balance += returned;
+          recordOutcomeMoney(returned, 0);
           state.stats.wins++;
           SoundFX.playBlackjack();
           FireworksFX.launch();
           showBanner('BLACKJACK!', `+${fmt(bonus)}`);
         } else {
           state.playerHands[0].status = 'lose';
+          recordOutcomeMoney(0, bet);
           state.stats.losses++;
           SoundFX.playRake();
-          showBanner('DEALER BLACKJACK', `-${fmt(state.playerHands[0].bet)}`);
+          showBanner('DEALER BLACKJACK', `-${fmt(bet)}`);
         }
         renderPlayer();
         finishRound();
@@ -3135,6 +3235,7 @@
         const hand = state.playerHands[state.activeHandIdx];
         if (!hand || hand.cards.length !== 2 || state.balance < hand.bet) return;
         state.balance -= hand.bet;
+        recordWager(hand.bet);
         hand.bet *= 2;
         SoundFX.playChip();
         hand.cards.push(drawCard());
@@ -3161,6 +3262,7 @@
         const hand = state.playerHands[state.activeHandIdx];
         if (!hand || !isPair(hand.cards) || state.balance < hand.bet || state.playerHands.length >= 4) return;
         state.balance -= hand.bet;
+        recordWager(hand.bet);
         SoundFX.playChip();
         const splitAces = hand.cards[0].rank === 'A';
         const moved = hand.cards.pop();
@@ -3224,20 +3326,25 @@
       state.playerHands.forEach((h) => {
         const pTotal = getHandValue(h.cards).total;
         if (h.status === 'bust') {
+          recordOutcomeMoney(0, h.bet);
           state.stats.losses++;
           net -= h.bet;
         } else if (dBust || pTotal > dTotal) {
           h.status = 'win';
-          state.balance += h.bet * 2;
+          const returned = h.bet * 2;
+          state.balance += returned;
+          recordOutcomeMoney(returned, 0);
           state.stats.wins++;
           net += h.bet;
         } else if (pTotal < dTotal) {
           h.status = 'lose';
+          recordOutcomeMoney(0, h.bet);
           state.stats.losses++;
           net -= h.bet;
         } else {
           h.status = 'push';
           state.balance += h.bet;
+          recordOutcomeMoney(h.bet, 0);
           state.stats.pushes++;
         }
       });
@@ -3279,7 +3386,6 @@
      * Event Bindings
      */
     function bindEvents() {
-      // Chip drag-and-drop + click-to-slide
       document.querySelectorAll('.casino-chip').forEach((btn) => {
         btn.addEventListener('pointerdown', (e) => {
           if (btn.disabled || state.phase !== 'betting' || state.isBusy) return;
@@ -3343,7 +3449,6 @@
         });
       });
 
-      // Slide a chip back from the bet spot (tap/click or drag downward toward the dock)
       const handsWrap = document.getElementById('player-hands-container');
       handsWrap.addEventListener('pointerdown', (e) => {
         const spot = e.target.closest('#empty-bet-spot');
@@ -3409,6 +3514,7 @@
       document.getElementById('btn-clear-bet').addEventListener('click', clearBet);
       document.getElementById('btn-rebet').addEventListener('click', rebet);
       document.getElementById('btn-double-bet').addEventListener('click', doubleBet);
+      document.getElementById('btn-max-bet').addEventListener('click', maxBet);
       document.getElementById('btn-deal').addEventListener('click', dealRound);
       document.getElementById('btn-hit').addEventListener('click', playerHit);
       document.getElementById('btn-stand').addEventListener('click', playerStand);
@@ -3475,15 +3581,14 @@
       });
 
       const resetStats = () => {
-        state.stats = { wins: 0, losses: 0, pushes: 0 };
+        state.stats = { wins: 0, losses: 0, pushes: 0, wagered: 0, won: 0, lost: 0 };
         saveGame();
         updateHUD();
         document.getElementById('modal-settings').classList.add('hidden');
-        showToast('W/L/P stats reset.');
+        showToast('Record & wager stats reset.');
       };
       document.getElementById('btn-settings-reset').addEventListener('click', resetStats);
 
-      // Rewarded Ad buttons (always available in HUD + required when broke)
       document.getElementById('btn-hud-ad').addEventListener('click', showRewardedAdForChips);
       document.getElementById('btn-watch-ad-broke').addEventListener('click', showRewardedAdForChips);
       document.getElementById('btn-ad-close-early').addEventListener('click', () => {

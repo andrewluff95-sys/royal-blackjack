@@ -133,6 +133,89 @@
     html, body { margin: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; font-family: Georgia, "Times New Roman", serif; color: var(--text-main); }
     body { display: flex; flex-direction: column; position: relative; }
 
+    /* FULL-BLEED SPLASH / INTRO SCREEN */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 50% 32%, rgba(255, 224, 140, 0.22) 0%, rgba(12, 59, 39, 0.68) 46%, rgba(4, 12, 9, 0.94) 100%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.09) 0px, rgba(212, 175, 55, 0.09) 2px, transparent 2px, transparent 36px),
+        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.07) 0px, rgba(212, 175, 55, 0.07) 2px, transparent 2px, transparent 36px),
+        linear-gradient(155deg, #1b0b12 0%, #09261b 52%, #050d0a 100%);
+      opacity: 1;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(212, 175, 55, 0.42);
+      background: radial-gradient(circle at 50% 45%, rgba(22, 99, 67, 0.34) 0%, rgba(5, 16, 12, 0.72) 100%);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65);
+      padding: 28px 20px;
+    }
+    .splash-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #8c6812 100%);
+      color: #161004;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      font-weight: 900;
+      box-shadow: 0 0 38px rgba(212, 175, 55, 0.45);
+    }
+    .splash-title {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 58px);
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+    .splash-subtitle {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .splash-meter {
+      width: min(340px, 82vw);
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .splash-meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #fff0b8, #34d399);
+      transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .splash-status {
+      font-size: 12px;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sans-ui { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
@@ -163,11 +246,11 @@
     .shoe-stack { width: 100%; height: 100%; border-radius: 4px; background: var(--card-back-bg); border: 1.5px solid var(--card-back-border); box-shadow: -1px 1px 0 var(--shoe-edge-1), -2px 2px 0 var(--shoe-edge-2), -3px 3px 0 var(--shoe-edge-3), -4px 4px 0 var(--shoe-edge-4); display: grid; place-items: center; color: var(--card-back-emblem); font-size: 10px; }
     .shoe-caption { margin-top: 1px; text-align: center; font-size: 6.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
 
-    .table-stage { flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); position: relative; z-index: 10; }
-    @media (min-width: 640px) { .table-stage { padding: 16px max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); } }
+    /* FULL-BLEED TABLE STAGE */
+    .table-stage { flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: stretch; justify-content: stretch; padding: 0; position: relative; z-index: 10; }
 
-    .table-frame { position: relative; width: 100%; max-width: 1080px; height: 100%; max-height: 640px; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px 12px 12px; border-radius: 52px; border: 9px solid #2c170c; background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.58), 0 24px 56px rgba(0, 0, 0, 0.78), inset 0 0 0 2px var(--rail-color), inset 0 0 60px rgba(0, 0, 0, 0.55); overflow: hidden; }
-    @media (min-width: 640px) { .table-frame { border-radius: 120px; border-width: 12px; padding: 18px 28px 16px; } }
+    .table-frame { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); border-radius: 0; border: none; background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%); box-shadow: inset 0 0 0 2px var(--rail-color), inset 0 0 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
+    @media (min-width: 640px) { .table-frame { padding: 18px max(28px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); } }
     .table-frame > * { position: relative; z-index: 2; }
 
     .zone-header { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 4px; }
@@ -327,6 +410,16 @@
   </style>
 </head>
 <body data-theme="emerald" data-bg="velvet" data-card-theme="crimson">
+
+  <div id="splash-screen" class="splash-screen sans-ui" aria-label="Opening Royal Blackjack">
+    <div class="splash-card">
+      <div class="splash-emblem">♠</div>
+      <h1 class="splash-title gold-text">ROYAL BLACKJACK</h1>
+      <p class="splash-subtitle">Grand Salon • Multi-Seat Table</p>
+      <div class="splash-meter"><div id="splash-meter-fill" class="splash-meter-fill"></div></div>
+      <div id="splash-status" class="splash-status">Preparing the shoe...</div>
+    </div>
+  </div>
 
   <header class="hud-header sans-ui">
     <div class="hud-inner">
@@ -1511,8 +1604,21 @@
       document.querySelectorAll('.modal-close').forEach((btn) => btn.addEventListener('click', () => { document.getElementById('modal-settings').classList.add('hidden'); document.getElementById('modal-strategy').classList.add('hidden'); }));
     }
 
+    function runOpeningSequence() {
+      const splash = document.getElementById('splash-screen');
+      const fill = document.getElementById('splash-meter-fill');
+      const status = document.getElementById('splash-status');
+      if (!splash) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; }));
+      setTimeout(() => { if (status) status.textContent = 'Arranging chips & seats...'; }, 1400);
+      setTimeout(() => { if (status) status.textContent = 'Welcome to the table...'; }, 2700);
+      setTimeout(() => { splash.classList.add('fade-out'); }, 3600);
+      setTimeout(() => { splash.classList.add('hidden'); }, 4550);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadSave(); applyThemes(); buildShoe(); bindEvents(); initializeAdMob(); renderDealer(); renderPlayer(); updateHUD();
+      runOpeningSequence();
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     });
   </script>

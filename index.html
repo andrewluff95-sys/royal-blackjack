@@ -166,6 +166,7 @@
       visibility: hidden;
       pointer-events: none;
     }
+
     .splash-overlay {
       width: 100%;
       height: 100%;
@@ -173,18 +174,18 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding: 0 22px max(26px, env(safe-area-inset-bottom));
+      padding: 0 clamp(38px, 11vw, 76px) clamp(110px, 19vh, 175px);
       background: linear-gradient(
         to top,
-        rgba(16, 4, 6, 0.94) 0%,
-        rgba(16, 4, 6, 0.72) 26%,
-        rgba(16, 4, 6, 0.12) 48%,
-        transparent 68%
+        rgba(16, 4, 6, 0.92) 0%,
+        rgba(16, 4, 6, 0.55) 26%,
+        rgba(16, 4, 6, 0.08) 52%,
+        transparent 70%
       );
     }
     .splash-bottom-ui {
       width: 100%;
-      max-width: 360px;
+      max-width: 300px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -214,6 +215,7 @@
       box-shadow: 0 0 14px rgba(255, 224, 130, 0.8);
       transition: width 8.5s linear;
     }
+
     .splash-status {
       font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
       font-size: clamp(12px, 3vw, 15px);
@@ -278,6 +280,7 @@
         padding: 12px max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
       }
     }
+
     .table-frame {
       position: relative;
       width: 100%;
@@ -349,6 +352,7 @@
 
     .insurance-panel { position: relative; z-index: 45; pointer-events: auto; background: rgba(6, 17, 13, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.72); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); }
 
+    /* MULTI-SEAT PLAYER ZONE + CROWDED DENSITY SCALING */
     .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 118px; width: 100%; max-width: 100%; overflow: hidden; }
     @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 132px; } }
 
@@ -362,9 +366,11 @@
     .player-zone[data-density="compact"] { gap: 5px; --hand-gap: 3px; }
     .player-zone[data-density="compact"] .hand-box { padding: 3px 3px; }
     .player-zone[data-density="compact"] .hand-badge { font-size: 8.5px; padding: 1px 5px; }
+
     .player-zone[data-density="ultra"] { gap: 3px; --hand-gap: 2px; }
     .player-zone[data-density="ultra"] .hand-box { padding: 2px 2px; border-radius: 9px; }
     .player-zone[data-density="ultra"] .hand-badge { font-size: 8px; padding: 0 4px; }
+
     .player-zone[data-density="micro"] { gap: 2px; --hand-gap: 1px; }
     .player-zone[data-density="micro"] .hand-box { padding: 1px 2px; border-radius: 7px; }
     .player-zone[data-density="micro"] .hand-badge { font-size: 7.5px; padding: 0 3px; }
@@ -377,9 +383,40 @@
     .bet-spot-hint { font-size: 7px; color: rgba(255, 232, 158, 0.72); margin-top: 2px; text-align: center; pointer-events: none; }
 
     /* CIRCULAR CHIP STACKS ON THE TABLE WITH CENTERED VALUES */
-    .mini-stack { position: relative; width: 58px; height: 44px; margin-bottom: 2px; display: flex; align-items: flex-end; justify-content: center; }
-    .mini-disc { position: absolute; left: 50%; width: 32px; height: 32px; border-radius: 999px; border: 2px dashed rgba(255, 255, 255, 0.9); transform: translateX(-50%); box-shadow: 0 3px 7px rgba(0, 0, 0, 0.6); display: inline-flex; align-items: center; justify-content: center; font-family: system-ui, -apple-system, sans-serif; font-size: 8.5px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); }
-    .mini-disc.chip-100000, .mini-disc.chip-500000, .mini-disc.chip-1000000, .mini-disc.chip-5000000, .mini-disc.chip-10000000 { font-size: 7px; width: 34px; height: 34px; }
+    .mini-stack {
+      position: relative;
+      width: 58px;
+      height: 44px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .mini-disc {
+      position: absolute;
+      left: 50%;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px dashed rgba(255, 255, 255, 0.9);
+      transform: translateX(-50%);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+    }
+    .mini-disc.chip-100000,
+    .mini-disc.chip-500000,
+    .mini-disc.chip-1000000,
+    .mini-disc.chip-5000000,
+    .mini-disc.chip-10000000 { font-size: 7px; width: 34px; height: 34px; }
 
     .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
     .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
@@ -389,9 +426,31 @@
     .hand-badge.push { background: #334155; border-color: #cbd5e1; color: #fff; }
 
     /* CHIP & ACTION DOCK — CURVED TO FOLLOW THE BOTTOM TABLE RAIL */
-    .dock-wrap { flex-shrink: 0; position: relative; z-index: 35; pointer-events: auto; max-width: 720px; width: 100%; margin: 0 auto; }
-    .dock-card { background: var(--panel-bg); backdrop-filter: blur(10px); border: 1.5px solid var(--panel-border); border-radius: 22px 22px 160px 160px / 18px 18px 92px 92px; padding: 10px 22px 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.12); }
-    @media (min-width: 640px) { .dock-card { border-radius: 24px 24px 220px 220px / 20px 20px 120px 120px; padding: 10px 44px 16px; } }
+    .dock-wrap {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 35;
+      pointer-events: auto;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .dock-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--panel-border);
+      border-radius: 22px 22px 160px 160px / 18px 18px 92px 92px;
+      padding: 10px 22px 14px;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 240, 184, 0.12);
+    }
+    @media (min-width: 640px) {
+      .dock-card {
+        border-radius: 24px 24px 220px 220px / 20px 20px 120px 120px;
+        padding: 10px 44px 16px;
+      }
+    }
 
     .chips-row { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
     .casino-chip { position: relative; z-index: 40; pointer-events: auto; touch-action: none; width: 42px; height: 42px; border-radius: 999px; border: 3px dashed rgba(255, 255, 255, 0.88); font-weight: 800; font-size: 11px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
@@ -450,7 +509,6 @@
 </head>
 <body data-theme="emerald" data-bg="velvet" data-card-theme="crimson">
 
-  <!-- SPLASH SCREEN -->
   <div id="splash-screen" class="splash-screen" aria-label="Opening Royal Blackjack">
     <div class="splash-overlay">
       <div class="splash-bottom-ui">
@@ -462,146 +520,6 @@
       </div>
     </div>
   </div>
-
-  <!-- HUD HEADER -->
-  <header class="hud-header sans-ui">
-    <div class="hud-inner">
-      <div class="brand">
-        <div class="brand-badge">♛</div>
-        <div>
-          <div class="brand-title gold-text">Royal Blackjack</div>
-          <div id="brand-sub" class="brand-sub">6-Deck Shoe • Pays 3:2</div>
-        </div>
-      </div>
-      <div class="hud-stats">
-        <div class="hud-pill">
-          <div class="hud-pill-label">Bankroll</div>
-          <div id="hud-balance" class="hud-pill-val">$1,000</div>
-        </div>
-        <div class="hud-pill">
-          <div class="hud-pill-label">Total Bet</div>
-          <div id="hud-bet" class="hud-pill-val">$0</div>
-        </div>
-        <div class="hud-pill">
-          <div class="hud-pill-label">Record</div>
-          <div class="wlp-group">
-            <span class="wlp-w">W <span id="stat-wins">0</span></span>
-            <span class="wlp-l">L <span id="stat-losses">0</span></span>
-            <span class="wlp-p">P <span id="stat-pushes">0</span></span>
-          </div>
-        </div>
-        <div id="hud-count-pill" class="hud-pill hidden">
-          <div class="hud-pill-label">Hi-Lo</div>
-          <div class="hud-pill-val" style="font-size:10px;">
-            <span id="hud-rc" class="count-zero">Running Count: 0</span> • <span id="hud-tc" class="count-zero">True Count: 0.0</span>
-          </div>
-        </div>
-        <div class="shoe-meter">
-          <div id="shoe-label" class="shoe-meter-text">312 cards (0%)</div>
-          <div class="shoe-bar-track"><div id="shoe-bar" class="shoe-bar-fill"></div></div>
-        </div>
-        <div id="card-shoe" class="card-shoe" aria-hidden="true">
-          <div class="shoe-housing"><div class="shoe-stack">♠</div></div>
-          <div id="shoe-caption" class="shoe-caption">6-Deck</div>
-        </div>
-      </div>
-      <div class="hud-actions">
-        <button id="btn-hud-ad" type="button" class="hud-ad-btn">+ $1,000</button>
-        <button id="btn-sound" type="button" class="icon-btn" aria-label="Toggle sound">🔊</button>
-        <button id="btn-strategy" type="button" class="icon-btn" aria-label="Rules and strategy">?</button>
-        <button id="btn-settings" type="button" class="icon-btn" aria-label="Settings">⚙</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- TABLE STAGE & CURVED DOCK -->
-  <main class="table-stage">
-    <section class="table-frame" aria-label="Blackjack Table">
-      <div>
-        <div class="zone-header">
-          <span class="zone-label">Dealer</span>
-          <span id="dealer-rule-badge" class="rule-badge sans-ui">S17</span>
-          <span id="dealer-score" class="score-pill sans-ui hidden">0</span>
-        </div>
-        <div id="dealer-cards" class="cards-row"></div>
-      </div>
-
-      <div class="table-center-band">
-        <div class="table-arc">
-          <p id="table-inscription" class="table-inscription">BLACKJACK PAYS 3 TO 2 • DEALER STANDS ON ALL 17s</p>
-        </div>
-        <div id="insurance-panel" class="insurance-panel sans-ui hidden">
-          <span style="font-size:12px;font-weight:700;color:#ffe89e;">Insurance?</span>
-          <span id="insurance-cost" style="font-size:11px;color:#cbd5e1;">Cost: $0</span>
-          <button id="btn-ins-yes" type="button" class="btn-gold">Take</button>
-          <button id="btn-ins-no" type="button" class="btn-action">No Thanks</button>
-          <button id="btn-ins-hint" type="button" class="btn-action">Hint</button>
-        </div>
-        <div id="broke-banner" class="insurance-panel sans-ui hidden">
-          <span style="font-size:12px;font-weight:700;color:#fca5a5;">Out of chips!</span>
-          <button id="btn-watch-ad-broke" type="button" class="btn-gold">Claim +$1,000</button>
-        </div>
-      </div>
-
-      <div>
-        <div id="player-hands-container" class="player-zone"></div>
-
-        <div class="dock-wrap sans-ui">
-          <div class="dock-card">
-            <div class="chips-row">
-              <button type="button" class="casino-chip chip-5" data-chip="5">$5</button>
-              <button type="button" class="casino-chip chip-25" data-chip="25">$25</button>
-              <button type="button" class="casino-chip chip-100" data-chip="100">$100</button>
-              <button type="button" class="casino-chip chip-500" data-chip="500">$500</button>
-              <button type="button" class="casino-chip chip-1000" data-chip="1000">$1K</button>
-              <button type="button" class="casino-chip chip-5000" data-chip="5000">$5K</button>
-              <button type="button" class="casino-chip chip-25000" data-chip="25000">$25K</button>
-              <button type="button" class="casino-chip chip-100000" data-chip="100000">$100K</button>
-              <button type="button" class="casino-chip chip-500000" data-chip="500000">$500K</button>
-              <button type="button" class="casino-chip chip-1000000" data-chip="1000000">$1M</button>
-              <button type="button" class="casino-chip chip-5000000" data-chip="5000000">$5M</button>
-              <button type="button" class="casino-chip chip-10000000" data-chip="10000000">$10M</button>
-            </div>
-
-            <div id="betting-controls" class="btn-row">
-              <button id="btn-clear-bet" type="button" class="btn-action">Clear</button>
-              <button id="btn-rebet" type="button" class="btn-action">Rebet</button>
-              <button id="btn-double-bet" type="button" class="btn-action">2× Bet</button>
-              <button id="btn-max-bet" type="button" class="btn-action">All-In</button>
-              <button id="btn-deal" type="button" class="btn-gold">Deal</button>
-            </div>
-
-            <div id="play-controls" class="btn-row hidden">
-              <button id="btn-hit" type="button" class="btn-gold">Hit</button>
-              <button id="btn-stand" type="button" class="btn-action">Stand</button>
-              <button id="btn-double" type="button" class="btn-action">Double</button>
-              <button id="btn-split" type="button" class="btn-action">Split</button>
-            </div>
-
-            <div class="strategy-subrow">
-              <button id="btn-strategy-hint" type="button" class="btn-action">Hint</button>
-              <button id="btn-auto-hint-quick" type="button" class="btn-action"><span id="auto-hint-quick-label">Live Hint: Off</span></button>
-            </div>
-
-            <div id="strategy-hint-popover" class="strategy-popover hidden">
-              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                <span id="strategy-hint-action" class="strategy-tag">HIT</span>
-                <span id="strategy-hint-reason" style="font-size:11.5px;color:#e2e8f0;">Draw to improve.</span>
-              </div>
-              <button id="btn-close-hint" type="button" class="icon-btn" style="width:24px;height:24px;font-size:12px;">✕</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <canvas id="fireworks-canvas" class="fireworks-canvas hidden"></canvas>
-  <div id="outcome-banner" class="outcome-banner hidden">
-    <div id="outcome-title" class="outcome-title gold-text"></div>
-    <div id="outcome-sub" class="outcome-sub"></div>
-  </div>
-  <div id="shuffle-toast" class="shuffle-toast sans-ui hidden"></div>
 
   <!-- RULES MODAL -->
   <div id="modal-strategy" class="modal-backdrop hidden sans-ui">
@@ -617,110 +535,6 @@
         </ul>
       </div>
       <button type="button" class="btn-gold modal-close" style="width:100%;margin-top:6px;">Got It</button>
-    </div>
-  </div>
-
-  <!-- SETTINGS MODAL -->
-  <div id="modal-settings" class="modal-backdrop hidden sans-ui">
-    <div class="modal-card">
-      <div class="modal-head"><h2 class="modal-title gold-text">Salon Settings</h2><button type="button" class="icon-btn modal-close">✕</button></div>
-
-      <div class="setting-row">
-        <div><div class="setting-name">Sound Effects</div><div class="setting-desc">Card slides, chips, and chimes</div></div>
-        <button id="toggle-sound-modal" type="button" class="btn-gold">Enabled</button>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-name">Haptic Vibration</div><div class="setting-desc">Touch feedback for bets and wins</div></div>
-        <button id="toggle-vibration-modal" type="button" class="btn-gold">Enabled</button>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-name">Dealer Soft 17 Rule</div><div class="setting-desc">S17 stands, H17 hits soft 17</div></div>
-        <button id="toggle-h17" type="button" class="btn-action">S17</button>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-name">Live Strategy Hint</div><div class="setting-desc">Highlight recommended action</div></div>
-        <button id="toggle-live-hint-modal" type="button" class="btn-action">Off</button>
-      </div>
-      <div class="setting-row">
-        <div><div class="setting-name">Hi-Lo Card Counter</div><div class="setting-desc">Show running/true count badges</div></div>
-        <button id="toggle-card-count" type="button" class="btn-action">Off</button>
-      </div>
-
-      <div class="setting-row">
-        <label for="select-bg" class="setting-name">Room Backdrop</label>
-        <select id="select-bg" class="setting-select">
-          <option value="velvet">Velvet</option>
-          <option value="vegas">Vegas</option>
-          <option value="artdeco">Art Deco</option>
-          <option value="mahogany">Mahogany</option>
-          <option value="carpet">Carpet</option>
-          <option value="marble">Marble</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <label for="select-theme" class="setting-name">Felt Color</label>
-        <select id="select-theme" class="setting-select">
-          <option value="emerald">Emerald</option>
-          <option value="crimson">Crimson</option>
-          <option value="navy">Navy</option>
-          <option value="teal">Teal</option>
-          <option value="purple">Royal Purple</option>
-          <option value="obsidian">Obsidian</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <label for="select-card-theme" class="setting-name">Card Backs</label>
-        <select id="select-card-theme" class="setting-select">
-          <option value="crimson">Crimson</option>
-          <option value="navy">Navy</option>
-          <option value="midnight">Midnight</option>
-          <option value="emerald">Emerald</option>
-          <option value="obsidian">Obsidian</option>
-          <option value="ivory">Ivory</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <label for="select-decks" class="setting-name">Shoe Decks</label>
-        <select id="select-decks" class="setting-select">
-          <option value="1">1 Deck</option>
-          <option value="2">2 Decks</option>
-          <option value="4">4 Decks</option>
-          <option value="6" selected>6 Decks</option>
-        </select>
-      </div>
-
-      <div class="setting-row" style="display:block;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="setting-name">Session Ledger</span>
-          <span id="ledger-record-summary" style="font-size:11px;color:#ffe89e;">W:0 L:0 P:0</span>
-        </div>
-        <div class="ledger-grid">
-          <div class="ledger-cell"><div class="ledger-label">Wagered</div><div id="stat-wagered" class="ledger-val">$0</div></div>
-          <div class="ledger-cell"><div class="ledger-label">Won</div><div id="stat-won" class="ledger-val">$0</div></div>
-          <div class="ledger-cell"><div class="ledger-label">Lost</div><div id="stat-lost" class="ledger-val">$0</div></div>
-        </div>
-      </div>
-
-      <div class="btn-row" style="margin-top:10px;">
-        <button id="btn-settings-reset" type="button" class="btn-action">Reset Ledger</button>
-        <button type="button" class="btn-gold modal-close">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- REWARDED AD MODAL -->
-  <div id="modal-rewarded-ad" class="modal-backdrop hidden sans-ui">
-    <div class="modal-card">
-      <div class="modal-head"><h2 id="ad-status-title" class="modal-title gold-text">Playing Sponsor Message...</h2></div>
-      <div class="ad-screen-box">
-        <div id="ad-reward-desc" style="font-size:13px;color:#e2e8f0;">Watch to the end to earn <strong>+$1,000</strong> in free chips.</div>
-        <div class="ad-progress-track"><div id="ad-progress-fill" class="ad-progress-fill"></div></div>
-        <div style="font-size:12px;color:#ffe89e;">Remaining: <span id="ad-countdown">5</span>s</div>
-      </div>
-      <div class="btn-row">
-        <button id="btn-ad-close-early" type="button" class="btn-action">Close</button>
-        <button id="btn-ad-claim" type="button" class="btn-gold hidden">Claim Reward</button>
-      </div>
     </div>
   </div>
 
@@ -797,7 +611,7 @@
           const osc = c.createOscillator(), gain = c.createGain();
           osc.type = 'sine'; osc.frequency.setValueAtTime(360, c.currentTime);
           gain.gain.setValueAtTime(0.1, c.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.18);
-          src.connect?.(gain); osc.connect(gain).connect(c.destination); osc.start(); osc.stop(c.currentTime + 0.19);
+          osc.connect(gain).connect(c.destination); osc.start(); osc.stop(c.currentTime + 0.19);
         } catch (_) {}
       }
       return { playSlide, playChip, playFlip, playWin, playBlackjack: () => playWin(true), playRake, playPush, isEnabled: () => enabled, setEnabled: (v) => { enabled = !!v; } };
@@ -835,9 +649,6 @@
       function launch() {
         const canvas = document.getElementById('fireworks-canvas');
         if (!canvas) return;
-        if (rafId) cancelAnimationFrame(rafId);
-        burstTimers.forEach(clearTimeout);
-        burstTimers = [];
         canvas.width = window.innerWidth; canvas.height = window.innerHeight;
         canvas.classList.remove('hidden');
         particles = [];
@@ -941,9 +752,6 @@
         if (typeof d.bg === 'string') state.bg = d.bg;
         if (typeof d.cardTheme === 'string') state.cardTheme = d.cardTheme;
         if (typeof d.numDecks === 'number') { state.numDecks = d.numDecks; NUM_DECKS = d.numDecks; TOTAL_CARDS = NUM_DECKS * 52; RESHUFFLE_AT = Math.floor(TOTAL_CARDS * 0.25); }
-        if (Array.isArray(d.openSeats) && d.openSeats.length === 3) {
-          state.seats.forEach((s, i) => { s.open = i === 1 ? true : Boolean(d.openSeats[i]); });
-        }
         if (typeof d.sound === 'boolean') SoundFX.setEnabled(d.sound);
         if (typeof d.vibration === 'boolean') HapticsFX.setEnabled(d.vibration);
       } catch (_) {}
@@ -953,8 +761,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           balance: state.balance, stats: state.stats, hitSoft17: state.hitSoft17, autoLiveHint: state.autoLiveHint,
           cardCounting: state.cardCounting, theme: state.theme, bg: state.bg, cardTheme: state.cardTheme,
-          numDecks: state.numDecks, openSeats: state.seats.map((s) => s.open),
-          sound: SoundFX.isEnabled(), vibration: HapticsFX.isEnabled()
+          numDecks: state.numDecks, sound: SoundFX.isEnabled(), vibration: HapticsFX.isEnabled()
         }));
       } catch (_) {}
     }
@@ -1394,7 +1201,8 @@
       if (state.phase !== 'betting' || state.isBusy || amount > state.balance) return;
       const seat = state.seats[seatId] && state.seats[seatId].open ? state.seats[seatId] : getSelectedSeat();
       state.selectedSeatId = seat.id;
-      SoundFX.playChip(); HapticsFX.bet();
+      SoundFX.playChip();
+      HapticsFX.bet();
       state.balance -= amount; seat.bet += amount; seat.betChips.push(amount);
       if (shouldAnimate) animateChipToSeat(amount, seat.id, sourceEl);
       renderPlayer(); updateHUD();
@@ -1414,7 +1222,6 @@
       const seat = state.seats[seatId];
       if (seat.open) { state.balance += seat.bet; seat.bet = 0; seat.betChips = []; seat.open = false; if (state.selectedSeatId === seatId) state.selectedSeatId = 1; }
       else { seat.open = true; state.selectedSeatId = seatId; }
-      saveGame();
       SoundFX.playChip(); renderPlayer(); updateHUD();
     }
 
@@ -1426,13 +1233,17 @@
       const totalLast = state.seats.reduce((s, seat) => s + (seat.open ? seat.lastBet : 0), 0);
       if (totalLast <= 0 || totalLast > state.balance) return;
       state.seats.forEach((seat) => { if (seat.open && seat.lastBet > 0) { state.balance -= seat.lastBet; seat.bet = seat.lastBet; seat.betChips = buildChipBreakdown(seat.lastBet); } });
-      SoundFX.playChip(); HapticsFX.bet(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
     function doubleBet() {
       const seat = getSelectedSeat();
       if (seat.bet <= 0 || seat.bet > state.balance) return;
       state.balance -= seat.bet; seat.bet *= 2; seat.betChips = buildChipBreakdown(seat.bet);
-      SoundFX.playChip(); HapticsFX.bet(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
     function maxBet() {
       const openSeats = state.seats.filter((s) => s.open);
@@ -1442,7 +1253,9 @@
       openSeats.forEach((s) => { s.bet += share; s.betChips = buildChipBreakdown(s.bet); });
       if (rem > 0) { const sel = getSelectedSeat(); sel.bet += rem; sel.betChips = buildChipBreakdown(sel.bet); }
       state.balance = 0;
-      SoundFX.playChip(); HapticsFX.bet(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
 
     async function dealRound() {

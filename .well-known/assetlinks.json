@@ -5,7 +5,7 @@
       "namespace": "android_app",
       "package_name": "com.andrewluff95.royalblackjack",
       "sha256_cert_fingerprints": [
-        "B5:D9:88:B4:93:87:63:25:CF:E7:A4:2F:CD:A1:2E:CC:4A:83:40:10:B3:8B:74:61:99:22:E9:FD:F1:10:C4:FD"
+        ["B5:D9:88:B4:93:87:63:25:CF:E7:A4:2F:CD:A1:2E:CC:4A:83:40:10:B3:8B:74:61:99:22:E9:FD:F1:10:C4:FD"]
       ]
     }
   }

@@ -175,25 +175,31 @@
       height: 96px;
       border-radius: 999px;
       background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #8c6812 100%);
-      color: #161004;
+      color: #6b0d1e;
       display: grid;
       place-items: center;
       font-size: 46px;
       font-weight: 900;
       box-shadow: 0 0 38px rgba(212, 175, 55, 0.45);
     }
+    .regal-red-text {
+      background: linear-gradient(135deg, #ff7a8a 0%, #b8142b 48%, #5e0513 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.25));
+    }
     .splash-title {
       margin: 0;
       font-size: clamp(32px, 6vw, 58px);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       font-weight: 700;
     }
     .splash-subtitle {
       margin: 0;
       font-size: 13px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      font-weight: 700;
     }
     .splash-meter {
       width: min(340px, 82vw);
@@ -207,13 +213,14 @@
     .splash-meter-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #d4af37, #fff0b8, #34d399);
+      background: linear-gradient(90deg, #7a091a, #d4af37, #ff6b7d);
       transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .splash-status {
       font-size: 12px;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -298,9 +305,8 @@
     .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 118px; width: 100%; }
     @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 132px; } }
 
-    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; }
-    .seat-label-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 232, 158, 0.8); font-weight: 700; white-space: nowrap; }
-    .seat-close-btn { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.6); background: rgba(127, 29, 29, 0.8); color: #fecaca; font-size: 10px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; position: relative; }
+    .seat-close-btn { position: absolute; top: -6px; right: -6px; z-index: 5; width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.7); background: rgba(127, 29, 29, 0.9); color: #fecaca; font-size: 11px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
     .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex-wrap: nowrap; }
 
     .hand-box { display: flex; flex-direction: column; align-items: center; padding: 4px 5px; border-radius: 12px; min-width: 66px; transition: box-shadow 0.25s ease, background 0.25s ease, min-width 0.2s ease, padding 0.2s ease; }
@@ -334,7 +340,6 @@
     .player-zone[data-density="ultra"] .card-suit-sm { font-size: 7px; }
     .player-zone[data-density="ultra"] .card-pip { font-size: 14px; }
     .player-zone[data-density="ultra"] .hand-badge { font-size: 8px; padding: 0 4px; }
-    .player-zone[data-density="ultra"] .seat-label-bar { font-size: 8px; letter-spacing: 0.04em; }
 
     .bet-spot { width: 86px; height: 86px; border-radius: 999px; border: 2px dashed rgba(212, 175, 55, 0.54); background: rgba(0, 0, 0, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease; }
     @media (min-width: 640px) { .bet-spot { width: 104px; height: 104px; } }
@@ -411,13 +416,13 @@
 </head>
 <body data-theme="emerald" data-bg="velvet" data-card-theme="crimson">
 
-  <div id="splash-screen" class="splash-screen sans-ui" aria-label="Opening Royal Blackjack">
+  <div id="splash-screen" class="splash-screen" aria-label="Opening Royal Blackjack">
     <div class="splash-card">
       <div class="splash-emblem">♠</div>
-      <h1 class="splash-title gold-text">ROYAL BLACKJACK</h1>
-      <p class="splash-subtitle">Grand Salon • Multi-Seat Table</p>
+      <h1 class="splash-title regal-red-text">ROYAL BLACKJACK</h1>
+      <p class="splash-subtitle regal-red-text">Grand Salon • Multi-Seat Table</p>
       <div class="splash-meter"><div id="splash-meter-fill" class="splash-meter-fill"></div></div>
-      <div id="splash-status" class="splash-status">Preparing the shoe...</div>
+      <div id="splash-status" class="splash-status regal-red-text">Preparing the shoe...</div>
     </div>
   </div>
 
@@ -614,7 +619,7 @@
         <div class="setting-name" style="color:#ffe89e;margin-bottom:4px;">House Rules &amp; Multi-Seat Play</div>
         <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:#cbd5e1;">
           <li>1–6 deck shoe, reshuffled at 75% penetration. Blackjack pays 3:2.</li>
-          <li>Tap or drag chips onto Left, Center, or Right spots. Tap a seat with a bet to undo its top chip.</li>
+          <li>Tap or drag chips onto any betting circle. Tap a seat with a bet to undo its top chip.</li>
           <li>Split pairs up to 4 hands per seat; cards automatically scale down when crowded.</li>
           <li>Hi-Lo counting: 2–6 = +1, 7–9 = 0, 10–A = −1. True count = Running Count ÷ remaining decks.</li>
         </ul>
@@ -1090,7 +1095,7 @@
             const isSel = seat.id === state.selectedSeatId;
             const chips = seat.betChips.length ? seat.betChips : buildChipBreakdown(seat.bet);
             col.innerHTML = `
-              <div class="seat-label-bar sans-ui"><span>${seat.label}</span>${seat.id !== 1 ? `<button type="button" class="seat-close-btn" data-close-seat="${seat.id}">−</button>` : ''}</div>
+              ${seat.id !== 1 ? `<button type="button" class="seat-close-btn" data-close-seat="${seat.id}" aria-label="Close seat">−</button>` : ''}
               <div class="bet-spot${isSel ? ' selected-seat' : ''}${hoverSeatId === seat.id ? ' hover-target' : ''}" data-seat-id="${seat.id}">
                 ${buildMiniStackHTML(chips)}
                 <span style="font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,232,158,0.8);">${seat.bet > 0 ? 'Bet' : 'Select'}</span>
@@ -1098,7 +1103,7 @@
                 ${seat.bet > 0 ? `<span class="bet-spot-hint">Tap to undo</span>` : ''}
               </div>`;
           } else {
-            col.innerHTML = `<div class="bet-spot closed-seat" data-open-seat="${seat.id}"><span style="font-size:18px;color:#ffe89e;">＋</span><span style="font-size:8.5px;color:#ffe89e;">Open ${seat.label}</span></div>`;
+            col.innerHTML = `<div class="bet-spot closed-seat" data-open-seat="${seat.id}" aria-label="Open seat"><span style="font-size:20px;color:#ffe89e;">＋</span></div>`;
           }
           wrap.appendChild(col);
         });
@@ -1112,7 +1117,6 @@
       activeSeatIds.forEach((sid) => {
         const seatCol = document.createElement('div');
         seatCol.className = 'seat-column';
-        seatCol.innerHTML = `<div class="seat-label-bar sans-ui">${state.seats[sid].label}</div>`;
         const rowWrap = document.createElement('div');
         rowWrap.className = 'seat-hands-row';
 

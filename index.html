@@ -19,11 +19,11 @@
       --gold-main: #d4af37;
       --gold-dark: #8c6812;
       --panel-bg: rgba(7, 18, 14, 0.86);
-      --panel-border: rgba(212, 175, 55, 0.36);
+      --panel-border: rgba(212, 175, 55, 0.42);
       --text-main: #f8fafc;
       --text-muted: #b8d4c6;
       --pill-bg: rgba(10, 34, 24, 0.84);
-      --rail-color: rgba(212, 175, 55, 0.3);
+      --rail-color: rgba(212, 175, 55, 0.34);
       --modal-bg: #0c1d16;
       --card-back-bg: linear-gradient(135deg, #8a1c1c 0%, #450909 100%);
       --card-back-border: #f8fafc;
@@ -40,44 +40,44 @@
     body[data-theme="emerald"] {
       --felt-center: #166343; --felt-mid: #0c3b27; --felt-edge: #051c12;
       --gold-light: #fff0b8; --gold-main: #d4af37; --gold-dark: #8c6812;
-      --panel-bg: rgba(7, 18, 14, 0.86); --panel-border: rgba(212, 175, 55, 0.36);
+      --panel-bg: rgba(7, 18, 14, 0.86); --panel-border: rgba(212, 175, 55, 0.42);
       --text-muted: #b8d4c6; --pill-bg: rgba(10, 34, 24, 0.84);
-      --rail-color: rgba(212, 175, 55, 0.3); --modal-bg: #0c1d16;
+      --rail-color: rgba(212, 175, 55, 0.34); --modal-bg: #0c1d16;
     }
     body[data-theme="crimson"] {
       --felt-center: #7a1b2b; --felt-mid: #4c0e19; --felt-edge: #24050a;
       --gold-light: #fde8b2; --gold-main: #c99b32; --gold-dark: #7a550d;
-      --panel-bg: rgba(24, 6, 10, 0.88); --panel-border: rgba(201, 155, 50, 0.38);
+      --panel-bg: rgba(24, 6, 10, 0.88); --panel-border: rgba(201, 155, 50, 0.42);
       --text-muted: #e3bcc3; --pill-bg: rgba(52, 12, 19, 0.84);
-      --rail-color: rgba(201, 155, 50, 0.3); --modal-bg: #26090e;
+      --rail-color: rgba(201, 155, 50, 0.34); --modal-bg: #26090e;
     }
     body[data-theme="navy"] {
       --felt-center: #163d6e; --felt-mid: #0c2342; --felt-edge: #050f1e;
       --gold-light: #f9eac0; --gold-main: #d1b36b; --gold-dark: #856b2e;
-      --panel-bg: rgba(6, 13, 26, 0.88); --panel-border: rgba(209, 179, 107, 0.36);
+      --panel-bg: rgba(6, 13, 26, 0.88); --panel-border: rgba(209, 179, 107, 0.4);
       --text-muted: #b7cde6; --pill-bg: rgba(12, 28, 52, 0.84);
-      --rail-color: rgba(209, 179, 107, 0.28); --modal-bg: #0b192e;
+      --rail-color: rgba(209, 179, 107, 0.32); --modal-bg: #0b192e;
     }
     body[data-theme="teal"] {
       --felt-center: #115e63; --felt-mid: #09373b; --felt-edge: #03191b;
       --gold-light: #f8e5b5; --gold-main: #c99a45; --gold-dark: #7d5918;
-      --panel-bg: rgba(4, 17, 19, 0.88); --panel-border: rgba(201, 154, 69, 0.36);
+      --panel-bg: rgba(4, 17, 19, 0.88); --panel-border: rgba(201, 154, 69, 0.4);
       --text-muted: #b4d9dc; --pill-bg: rgba(9, 36, 40, 0.84);
-      --rail-color: rgba(201, 154, 69, 0.28); --modal-bg: #092023;
+      --rail-color: rgba(201, 154, 69, 0.32); --modal-bg: #092023;
     }
     body[data-theme="purple"] {
       --felt-center: #4e2269; --felt-mid: #2f1242; --felt-edge: #15061f;
       --gold-light: #f5ebd6; --gold-main: #d4b97c; --gold-dark: #876c34;
-      --panel-bg: rgba(16, 7, 24, 0.88); --panel-border: rgba(212, 185, 124, 0.36);
+      --panel-bg: rgba(16, 7, 24, 0.88); --panel-border: rgba(212, 185, 124, 0.4);
       --text-muted: #d5c1e3; --pill-bg: rgba(34, 14, 48, 0.84);
-      --rail-color: rgba(212, 185, 124, 0.28); --modal-bg: #1e0b2b;
+      --rail-color: rgba(212, 185, 124, 0.32); --modal-bg: #1e0b2b;
     }
     body[data-theme="obsidian"] {
       --felt-center: #2b2f36; --felt-mid: #17191d; --felt-edge: #08090b;
       --gold-light: #fff3c4; --gold-main: #e0b84c; --gold-dark: #8f6e18;
-      --panel-bg: rgba(10, 11, 13, 0.9); --panel-border: rgba(224, 184, 76, 0.4);
+      --panel-bg: rgba(10, 11, 13, 0.9); --panel-border: rgba(224, 184, 76, 0.44);
       --text-muted: #c8cdd6; --pill-bg: rgba(22, 24, 29, 0.86);
-      --rail-color: rgba(224, 184, 76, 0.32); --modal-bg: #131519;
+      --rail-color: rgba(224, 184, 76, 0.36); --modal-bg: #131519;
     }
 
     /* 6 CASINO ROOM BACKGROUNDS */
@@ -140,43 +140,99 @@
     .splash-screen {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 9999;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-      background:
-        radial-gradient(circle at 50% 32%, rgba(255, 224, 140, 0.22) 0%, rgba(12, 59, 39, 0.68) 46%, rgba(4, 12, 9, 0.94) 100%),
-        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.09) 0px, rgba(212, 175, 55, 0.09) 2px, transparent 2px, transparent 36px),
-        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.07) 0px, rgba(212, 175, 55, 0.07) 2px, transparent 2px, transparent 36px),
-        linear-gradient(155deg, #1b0b12 0%, #09261b 52%, #050d0a 100%);
+      background-color: #160508;
+      background-image: url("splash-bg.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       opacity: 1;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
       font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
+      overflow: hidden;
     }
-    .splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-card {
-      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 16px; border-radius: 28px; border: 1.5px solid rgba(212, 175, 55, 0.42);
-      background: radial-gradient(circle at 50% 45%, rgba(22, 99, 67, 0.34) 0%, rgba(5, 16, 12, 0.72) 100%);
-      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65); padding: 28px 20px;
+    .splash-screen.splash-img-failed {
+      background-image:
+        radial-gradient(ellipse at 50% 22%, rgba(255, 224, 140, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #2b0c12 0%, #160508 65%, #0c0204 100%);
     }
-    .splash-emblem {
-      width: 96px; height: 96px; border-radius: 999px;
-      background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #8c6812 100%);
-      color: #6b0d1e; display: grid; place-items: center; font-size: 46px; font-weight: 900;
-      box-shadow: 0 0 38px rgba(212, 175, 55, 0.45);
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .regal-red-text {
-      background: linear-gradient(135deg, #ff8a98 0%, #b8142b 50%, #5c0412 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 1px rgba(255, 240, 184, 0.38));
+
+    .splash-overlay {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 22px max(26px, env(safe-area-inset-bottom));
+      background: linear-gradient(
+        to top,
+        rgba(16, 4, 6, 0.94) 0%,
+        rgba(16, 4, 6, 0.72) 26%,
+        rgba(16, 4, 6, 0.12) 48%,
+        transparent 68%
+      );
     }
-    .splash-title { margin: 0; font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: clamp(32px, 6.2vw, 60px); letter-spacing: 0.08em; font-weight: 700; }
-    .splash-subtitle { margin: 0; font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: clamp(14px, 2.2vw, 18px); letter-spacing: 0.12em; font-weight: 700; }
-    .splash-meter { width: min(340px, 82vw); height: 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(212, 175, 55, 0.42); overflow: hidden; margin-top: 8px; }
-    .splash-meter-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #7a091a, #d4af37, #ff6b7d); transition: width 3.4s cubic-bezier(0.22, 1, 0.36, 1); }
-    .splash-status { font-family: "Eagle Lake", Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+
+    .splash-bottom-ui {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .splash-meter-wrap {
+      width: 100%;
+      padding: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #7c560d, #ffe89e, #7c560d);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+    }
+    .splash-meter {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(14, 5, 7, 0.92);
+      overflow: hidden;
+      position: relative;
+    }
+    .splash-meter-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9c6c12 0%, #d4af37 45%, #fff0b8 85%, #ffe082 100%);
+      box-shadow: 0 0 14px rgba(255, 224, 130, 0.8);
+      transition: width 8.5s linear;
+    }
+
+    .splash-status {
+      font-family: "Eagle Lake", Georgia, "Times New Roman", serif;
+      font-size: clamp(12px, 3vw, 15px);
+      color: #fff0b8;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+    .splash-pct {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffe89e;
+      letter-spacing: 0.14em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
 
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sans-ui { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -208,10 +264,53 @@
     .shoe-stack { width: 100%; height: 100%; border-radius: 4px; background: var(--card-back-bg); border: 1.5px solid var(--card-back-border); box-shadow: -1px 1px 0 var(--shoe-edge-1), -2px 2px 0 var(--shoe-edge-2), -3px 3px 0 var(--shoe-edge-3), -4px 4px 0 var(--shoe-edge-4); display: grid; place-items: center; color: var(--card-back-emblem); font-size: 10px; }
     .shoe-caption { margin-top: 1px; text-align: center; font-size: 6.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
 
-    /* FULL-BLEED TABLE STAGE */
-    .table-stage { flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: stretch; justify-content: stretch; padding: 0; position: relative; z-index: 10; }
-    .table-frame { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); border-radius: 0; border: none; background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%); box-shadow: inset 0 0 0 2px var(--rail-color), inset 0 0 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
-    @media (min-width: 640px) { .table-frame { padding: 18px max(28px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); } }
+    /* ROUNDED CLASSIC BLACKJACK TABLE STAGE & RAIL */
+    .table-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      position: relative;
+      z-index: 10;
+    }
+    @media (min-width: 640px) {
+      .table-stage {
+        padding: 12px max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      }
+    }
+
+    .table-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 16px 14px 10px;
+      border-radius: 36px 36px 180px 180px / 28px 28px 110px 110px;
+      border: 6px solid #3b2314;
+      background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
+      box-shadow:
+        0 0 0 2px var(--rail-color),
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 2px var(--rail-color),
+        inset 0 0 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .table-frame {
+        padding: 20px 32px 14px;
+        border-radius: 48px 48px 260px 260px / 36px 36px 150px 150px;
+        border-width: 9px;
+      }
+    }
     .table-frame > * { position: relative; z-index: 2; }
 
     .zone-header { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 4px; }
@@ -289,7 +388,7 @@
     .mini-stack {
       position: relative;
       width: 58px;
-      height: 46px;
+      height: 44px;
       margin-bottom: 2px;
       display: flex;
       align-items: flex-end;
@@ -298,8 +397,8 @@
     .mini-disc {
       position: absolute;
       left: 50%;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: 2px dashed rgba(255, 255, 255, 0.9);
       transform: translateX(-50%);
@@ -319,7 +418,7 @@
     .mini-disc.chip-500000,
     .mini-disc.chip-1000000,
     .mini-disc.chip-5000000,
-    .mini-disc.chip-10000000 { font-size: 7px; width: 36px; height: 36px; }
+    .mini-disc.chip-10000000 { font-size: 7px; width: 34px; height: 34px; }
 
     .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
     .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
@@ -328,8 +427,33 @@
     .hand-badge.win, .hand-badge.blackjack { background: #d4af37; border-color: #fff3c4; color: #161004; }
     .hand-badge.push { background: #334155; border-color: #cbd5e1; color: #fff; }
 
-    .dock-wrap { flex-shrink: 0; position: relative; z-index: 35; pointer-events: auto; max-width: 760px; width: 100%; margin: 0 auto; }
-    .dock-card { background: var(--panel-bg); backdrop-filter: blur(10px); border: 1px solid var(--panel-border); border-radius: 18px; padding: 8px 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    /* CHIP & ACTION DOCK — CURVED TO FOLLOW THE BOTTOM TABLE RAIL */
+    .dock-wrap {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 35;
+      pointer-events: auto;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .dock-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--panel-border);
+      border-radius: 22px 22px 160px 160px / 18px 18px 92px 92px;
+      padding: 10px 22px 14px;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 240, 184, 0.12);
+    }
+    @media (min-width: 640px) {
+      .dock-card {
+        border-radius: 24px 24px 220px 220px / 20px 20px 120px 120px;
+        padding: 10px 44px 16px;
+      }
+    }
+
     .chips-row { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
     .casino-chip { position: relative; z-index: 40; pointer-events: auto; touch-action: none; width: 42px; height: 42px; border-radius: 999px; border: 3px dashed rgba(255, 255, 255, 0.88); font-weight: 800; font-size: 11px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
     @media (min-width: 640px) { .casino-chip { width: 48px; height: 48px; font-size: 12px; } }
@@ -388,197 +512,13 @@
 <body data-theme="emerald" data-bg="velvet" data-card-theme="crimson">
 
   <div id="splash-screen" class="splash-screen" aria-label="Opening Royal Blackjack">
-    <div class="splash-card">
-      <div class="splash-emblem">♠</div>
-      <h1 class="splash-title regal-red-text">Royal Blackjack</h1>
-      <p class="splash-subtitle regal-red-text">Grand Salon • Multi-Seat Table</p>
-      <div class="splash-meter"><div id="splash-meter-fill" class="splash-meter-fill"></div></div>
-      <div id="splash-status" class="splash-status regal-red-text">Preparing the shoe...</div>
-    </div>
-  </div>
-
-  <header class="hud-header sans-ui">
-    <div class="hud-inner">
-      <div class="brand">
-        <div class="brand-badge">♠</div>
-        <div>
-          <div class="brand-title gold-text">ROYAL BLACKJACK</div>
-          <div id="brand-sub" class="brand-sub">6-Deck Shoe • Pays 3:2</div>
+    <div class="splash-overlay">
+      <div class="splash-bottom-ui">
+        <div class="splash-meter-wrap">
+          <div class="splash-meter"><div id="splash-meter-fill" class="splash-meter-fill"></div></div>
         </div>
-      </div>
-
-      <div class="hud-stats">
-        <div class="hud-pill"><div class="hud-pill-label">Bankroll</div><div id="hud-balance" class="hud-pill-val">$1,000</div></div>
-        <div class="hud-pill"><div class="hud-pill-label">Total Bet</div><div id="hud-bet" class="hud-pill-val">$0</div></div>
-        <div class="hud-pill">
-          <div class="hud-pill-label">Record</div>
-          <div class="wlp-group">
-            <span class="wlp-w">W:<span id="stat-wins">0</span></span>
-            <span class="wlp-l">L:<span id="stat-losses">0</span></span>
-            <span class="wlp-p">P:<span id="stat-pushes">0</span></span>
-          </div>
-        </div>
-        <div id="hud-count-pill" class="hud-pill hidden">
-          <div class="hud-pill-label">Count</div>
-          <div class="wlp-group" style="flex-wrap:wrap;gap:6px;">
-            <span id="hud-rc" class="count-zero">Running Count: 0</span>
-            <span id="hud-tc" class="count-zero">True Count: 0.0</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hud-actions">
-        <div class="shoe-meter">
-          <span id="shoe-label" class="shoe-meter-text">312 cards (0%)</span>
-          <div class="shoe-bar-track"><div id="shoe-bar" class="shoe-bar-fill"></div></div>
-        </div>
-        <button id="btn-hud-ad" type="button" class="hud-ad-btn">🎁 +$1,000</button>
-        <button id="btn-sound" type="button" class="icon-btn" aria-label="Toggle Sound">🔊</button>
-        <button id="btn-strategy" type="button" class="icon-btn" aria-label="Rules & Basic Strategy">📖</button>
-        <button id="btn-settings" type="button" class="icon-btn" aria-label="Settings">⚙</button>
-        <div id="card-shoe" class="card-shoe" aria-hidden="true">
-          <div class="shoe-housing"><div class="shoe-stack">♠</div></div>
-          <div id="shoe-caption" class="shoe-caption">6-Deck</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div id="shuffle-toast" class="shuffle-toast hidden sans-ui">Shuffling new 6-deck shoe...</div>
-  <canvas id="fireworks-canvas" class="fireworks-canvas hidden" aria-hidden="true"></canvas>
-  <div id="outcome-banner" class="outcome-banner hidden">
-    <div id="outcome-title" class="outcome-title gold-text">BLACKJACK!</div>
-    <div id="outcome-sub" class="outcome-sub sans-ui">+$150</div>
-  </div>
-
-  <main class="table-stage">
-    <div class="table-frame">
-      <section>
-        <div class="zone-header sans-ui">
-          <span class="zone-label">Dealer</span>
-          <span id="dealer-rule-badge" class="rule-badge">S17</span>
-          <span id="dealer-score" class="score-pill hidden">0</span>
-        </div>
-        <div id="dealer-cards" class="cards-row"></div>
-      </section>
-
-      <div class="table-center-band">
-        <div class="table-arc">
-          <p id="table-inscription" class="table-inscription">BLACKJACK PAYS 3 TO 2 • DEALER STANDS ON ALL 17s</p>
-        </div>
-        <div id="insurance-panel" class="insurance-panel hidden sans-ui">
-          <div>
-            <div style="font-weight:800;color:#ffe89e;font-size:13px;">Insurance Offer</div>
-            <div id="insurance-cost" style="font-size:11px;color:#cbd5e1;">Dealer shows an Ace.</div>
-          </div>
-          <div class="btn-row">
-            <button id="btn-ins-yes" type="button" class="btn-gold">Yes</button>
-            <button id="btn-ins-no" type="button" class="btn-action">No</button>
-            <button id="btn-ins-hint" type="button" class="btn-action">Strategy</button>
-          </div>
-        </div>
-      </div>
-
-      <section id="player-hands-container" class="player-zone"></section>
-
-      <section class="dock-wrap sans-ui">
-        <div class="dock-card">
-          <div id="betting-controls">
-            <div class="chips-row">
-              <button type="button" class="casino-chip chip-5" data-chip="5">$5</button>
-              <button type="button" class="casino-chip chip-25" data-chip="25">$25</button>
-              <button type="button" class="casino-chip chip-100" data-chip="100">$100</button>
-              <button type="button" class="casino-chip chip-500" data-chip="500">$500</button>
-              <button type="button" class="casino-chip chip-1000 hidden" data-chip="1000">$1K</button>
-              <button type="button" class="casino-chip chip-5000 hidden" data-chip="5000">$5K</button>
-              <button type="button" class="casino-chip chip-25000 hidden" data-chip="25000">$25K</button>
-              <button type="button" class="casino-chip chip-100000 hidden" data-chip="100000">$100K</button>
-              <button type="button" class="casino-chip chip-500000 hidden" data-chip="500000">$500K</button>
-              <button type="button" class="casino-chip chip-1000000 hidden" data-chip="1000000">$1M</button>
-              <button type="button" class="casino-chip chip-5000000 hidden" data-chip="5000000">$5M</button>
-              <button type="button" class="casino-chip chip-10000000 hidden" data-chip="10000000">$10M</button>
-            </div>
-            <div class="btn-row">
-              <button id="btn-clear-bet" type="button" class="btn-action" disabled>Clear</button>
-              <button id="btn-rebet" type="button" class="btn-action" disabled>Rebet</button>
-              <button id="btn-double-bet" type="button" class="btn-action" disabled>2× Bet</button>
-              <button id="btn-max-bet" type="button" class="btn-action" disabled>Max Bet</button>
-              <button id="btn-deal" type="button" class="btn-gold" disabled>Deal Cards</button>
-            </div>
-            <div id="broke-banner" class="hidden" style="text-align:center;margin-top:6px;">
-              <span style="font-size:11px;color:#fca5a5;margin-right:8px;">Bankroll depleted!</span>
-              <button id="btn-watch-ad-broke" type="button" class="btn-gold" style="padding:5px 12px;font-size:11px;">Watch Ad for $1,000</button>
-            </div>
-          </div>
-
-          <div id="play-controls" class="hidden">
-            <div class="btn-row">
-              <button id="btn-hit" type="button" class="btn-gold">Hit</button>
-              <button id="btn-stand" type="button" class="btn-action">Stand</button>
-              <button id="btn-double" type="button" class="btn-action">Double</button>
-              <button id="btn-split" type="button" class="btn-action">Split</button>
-            </div>
-            <div class="strategy-subrow">
-              <button id="btn-strategy-hint" type="button" class="btn-action">Check Strategy</button>
-              <button id="btn-auto-hint-quick" type="button" class="btn-action"><span id="auto-hint-quick-label">Live Hint: Off</span></button>
-            </div>
-          </div>
-
-          <div id="strategy-hint-popover" class="strategy-popover hidden">
-            <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#ffe89e;font-weight:700;">Advisor</span>
-                <span id="strategy-hint-action" class="strategy-tag">HIT</span>
-              </div>
-              <div id="strategy-hint-reason" style="font-size:11px;color:#e2e8f0;margin-top:2px;">Hard 16 vs Dealer 10 — Hit</div>
-            </div>
-            <button id="btn-close-hint" type="button" class="btn-action" style="padding:3px 8px;font-size:11px;">✕</button>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- SETTINGS MODAL -->
-  <div id="modal-settings" class="modal-backdrop hidden sans-ui">
-    <div class="modal-card">
-      <div class="modal-head"><h2 class="modal-title gold-text">Table Settings</h2><button type="button" class="icon-btn modal-close">✕</button></div>
-      <div class="setting-row"><div><div class="setting-name">Casino Background</div><div class="setting-desc">Room atmosphere behind the felt</div></div><select id="select-bg" class="setting-select"><option value="vegas">Vegas Neon Nights</option><option value="velvet" selected>Grand Velvet Lounge</option><option value="artdeco">Golden Art Deco</option><option value="mahogany">Mahogany Wood Panel</option><option value="carpet">Royal Casino Carpet</option><option value="marble">Midnight Marble</option></select></div>
-      <div class="setting-row"><div><div class="setting-name">Table Felt Color</div><div class="setting-desc">Independent baize &amp; rail palette</div></div><select id="select-theme" class="setting-select"><option value="emerald">Classic Emerald</option><option value="crimson">Crimson Royale</option><option value="navy">Midnight Navy</option><option value="teal">Monte Carlo Teal</option><option value="purple">Royal Purple</option><option value="obsidian">Obsidian &amp; Gold</option></select></div>
-      <div class="setting-row"><div><div class="setting-name">Card Back Theme</div><div class="setting-desc">Shoe &amp; card back artwork</div></div><select id="select-card-theme" class="setting-select"><option value="crimson">Classic Crimson</option><option value="navy">Royal Navy</option><option value="midnight">Midnight Gold</option><option value="emerald">Emerald Velvet</option><option value="obsidian">Obsidian Noir</option><option value="ivory">Ivory Vintage</option></select></div>
-      <div class="setting-row"><div><div class="setting-name">Shoe Size</div><div class="setting-desc">Reshuffles at 75% penetration</div></div><select id="select-decks" class="setting-select"><option value="1">1 Deck</option><option value="2">2 Decks</option><option value="3">3 Decks</option><option value="4">4 Decks</option><option value="5">5 Decks</option><option value="6" selected>6 Decks</option></select></div>
-      <div class="setting-row"><div><div class="setting-name">Dealer Soft 17 Rule</div><div class="setting-desc">S17 stands; H17 hits soft 17</div></div><button id="toggle-h17" type="button" class="btn-action">S17</button></div>
-      <div class="setting-row"><div><div class="setting-name">Card Counting (Hi-Lo)</div><div class="setting-desc">Running &amp; true count HUD + card badges</div></div><button id="toggle-card-count" type="button" class="btn-action">Off</button></div>
-      <div class="setting-row"><div><div class="setting-name">Live Strategy Hint</div><div class="setting-desc">Highlight recommended action automatically</div></div><button id="toggle-live-hint-modal" type="button" class="btn-action">Off</button></div>
-      <div class="setting-row"><div><div class="setting-name">Sound Effects</div><div class="setting-desc">Web Audio slide, chip, flip &amp; win chimes</div></div><button id="toggle-sound-modal" type="button" class="btn-gold">Enabled</button></div>
-      <div class="setting-row"><div><div class="setting-name">Vibration</div><div class="setting-desc">Haptic pulse on wins &amp; stronger burst on Blackjack</div></div><button id="toggle-vibration-modal" type="button" class="btn-gold">Enabled</button></div>
-      <div class="setting-row" style="display:block;">
-        <div style="display:flex;align-items:center;justify-content:space-between;"><div class="setting-name">Wager &amp; Outcome Ledger</div><span id="ledger-record-summary" style="font-size:11px;font-weight:800;color:var(--gold-light);">W:0 L:0 P:0</span></div>
-        <div class="ledger-grid">
-          <div class="ledger-cell"><div class="ledger-label">Wagered</div><div id="stat-wagered" class="ledger-val">$0</div></div>
-          <div class="ledger-cell"><div class="ledger-label">Won</div><div id="stat-won" class="ledger-val" style="color:#6ee7b7;">$0</div></div>
-          <div class="ledger-cell"><div class="ledger-label">Lost</div><div id="stat-lost" class="ledger-val" style="color:#fca5a5;">$0</div></div>
-        </div>
-      </div>
-      <div class="setting-row"><div><div class="setting-name">Reset W/L/P &amp; Ledger Stats</div><div class="setting-desc">Keeps your bankroll &amp; table preferences</div></div><button id="btn-settings-reset" type="button" class="btn-action" style="border-color:#fca5a5;color:#fca5a5;">Reset Stats</button></div>
-      <button type="button" class="btn-gold modal-close" style="width:100%;margin-top:6px;">Done</button>
-    </div>
-  </div>
-
-  <!-- REWARDED AD MODAL -->
-  <div id="modal-rewarded-ad" class="modal-backdrop hidden sans-ui">
-    <div class="modal-card">
-      <div class="modal-head"><h2 class="modal-title gold-text">Rewarded Video Ad</h2><span style="font-size:10px;color:var(--text-muted);">AdMob / Preview</span></div>
-      <div class="ad-screen-box">
-        <div style="font-size:34px;margin-bottom:6px;">🎬</div>
-        <div id="ad-status-title" style="font-size:15px;font-weight:800;color:var(--gold-light);">Playing Sponsor Message...</div>
-        <div id="ad-status-sub" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Reward in <span id="ad-countdown">5</span>s</div>
-        <div class="ad-progress-track"><div id="ad-progress-fill" class="ad-progress-fill"></div></div>
-        <div id="ad-reward-desc" style="font-size:11px;color:#6ee7b7;">Watch to the end to earn <strong>+$1,000</strong> in free chips.</div>
-      </div>
-      <div class="btn-row">
-        <button id="btn-ad-close-early" type="button" class="btn-action">Close Early (No Reward)</button>
-        <button id="btn-ad-claim" type="button" class="btn-gold hidden">Claim Reward</button>
+        <div id="splash-status" class="splash-status">Polishing the brass rails...</div>
+        <div id="splash-pct" class="splash-pct">— 0% —</div>
       </div>
     </div>
   </div>
@@ -693,9 +633,10 @@
           }
         } catch (_) {}
       }
+      function bet() { vibrate(18, 'light'); }
       function win() { vibrate([45, 35, 65], 'medium'); }
       function blackjack() { vibrate([110, 55, 130, 55, 220], 'heavy'); }
-      return { win, blackjack, isEnabled: () => enabled, setEnabled: (v) => { enabled = !!v; } };
+      return { bet, win, blackjack, isEnabled: () => enabled, setEnabled: (v) => { enabled = !!v; } };
     })();
 
     const FireworksFX = (() => {
@@ -754,7 +695,8 @@
     };
 
     let bannerTimer = null, simAdInterval = null, toastTimer = null, wasSoundEnabledBeforeAd = true, renderGeneration = 0;
-    let activeChipDrag = null, hoverSeatId = null, suppressNextChipClick = false;
+    let activeChipDrag = null, hoverSeatId = null, suppressNextChipClick = false, splashDismissed = false;
+    let splashTimers = [], splashPctInterval = null;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const fmt = (n) => '$' + Math.floor(n).toLocaleString();
 
@@ -1262,6 +1204,7 @@
       const seat = state.seats[seatId] && state.seats[seatId].open ? state.seats[seatId] : getSelectedSeat();
       state.selectedSeatId = seat.id;
       SoundFX.playChip();
+      HapticsFX.bet();
       state.balance -= amount; seat.bet += amount; seat.betChips.push(amount);
       if (shouldAnimate) animateChipToSeat(amount, seat.id, sourceEl);
       renderPlayer(); updateHUD();
@@ -1292,13 +1235,17 @@
       const totalLast = state.seats.reduce((s, seat) => s + (seat.open ? seat.lastBet : 0), 0);
       if (totalLast <= 0 || totalLast > state.balance) return;
       state.seats.forEach((seat) => { if (seat.open && seat.lastBet > 0) { state.balance -= seat.lastBet; seat.bet = seat.lastBet; seat.betChips = buildChipBreakdown(seat.lastBet); } });
-      SoundFX.playChip(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
     function doubleBet() {
       const seat = getSelectedSeat();
       if (seat.bet <= 0 || seat.bet > state.balance) return;
       state.balance -= seat.bet; seat.bet *= 2; seat.betChips = buildChipBreakdown(seat.bet);
-      SoundFX.playChip(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
     function maxBet() {
       const openSeats = state.seats.filter((s) => s.open);
@@ -1308,7 +1255,9 @@
       openSeats.forEach((s) => { s.bet += share; s.betChips = buildChipBreakdown(s.bet); });
       if (rem > 0) { const sel = getSelectedSeat(); sel.bet += rem; sel.betChips = buildChipBreakdown(sel.bet); }
       state.balance = 0;
-      SoundFX.playChip(); renderPlayer(); updateHUD();
+      SoundFX.playChip();
+      HapticsFX.bet();
+      renderPlayer(); updateHUD();
     }
 
     async function dealRound() {
@@ -1348,7 +1297,7 @@
       try {
         document.getElementById('insurance-panel').classList.add('hidden');
         const insCost = Math.floor(state.playerHands.reduce((s, h) => s + h.bet, 0) / 2);
-        if (accept && state.balance >= insCost) { state.balance -= insCost; state.insuranceBet = insCost; recordWager(insCost); }
+        if (accept && state.balance >= insCost) { state.balance -= insCost; state.insuranceBet = insCost; recordWager(insCost); HapticsFX.bet(); }
         if (isBlackjack(state.dealerHand)) {
           revealHoleCard(); await sleep(500);
           if (state.insuranceBet > 0) { state.balance += state.insuranceBet * 3; recordOutcomeMoney(state.insuranceBet * 2, 0); }
@@ -1404,7 +1353,7 @@
       if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'double', handIdx: state.activeHandIdx }); return; }
       state.isBusy = true; updateHUD();
       try {
-        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); } else hand.freePerk = 'Free Double';
+        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); HapticsFX.bet(); } else hand.freePerk = 'Free Double';
         hand.bet *= 2; SoundFX.playChip();
         hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx });
         hand.status = getHandValue(hand.cards).total > 21 ? 'bust' : 'stand';
@@ -1418,7 +1367,7 @@
       if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'split', handIdx: state.activeHandIdx }); return; }
       state.isBusy = true; updateHUD();
       try {
-        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); }
+        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); HapticsFX.bet(); }
         SoundFX.playChip();
         const splitAces = hand.cards[0].rank === 'A';
         const moved = hand.cards.pop();
@@ -1649,22 +1598,81 @@
       document.querySelectorAll('.modal-close').forEach((btn) => btn.addEventListener('click', () => { document.getElementById('modal-settings').classList.add('hidden'); document.getElementById('modal-strategy').classList.add('hidden'); }));
     }
 
+    function dismissSplashNow() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      splashTimers.forEach((t) => clearTimeout(t));
+      splashTimers = [];
+      if (splashPctInterval) { clearInterval(splashPctInterval); splashPctInterval = null; }
+      const splash = document.getElementById('splash-screen');
+      if (!splash) return;
+      splash.classList.add('fade-out');
+      setTimeout(() => { splash.classList.add('hidden'); }, 800);
+    }
+
+    function preloadSplashImage(splash) {
+      try {
+        const img = new Image();
+        img.onload = () => splash.classList.remove('splash-img-failed');
+        img.onerror = () => splash.classList.add('splash-img-failed');
+        img.src = 'splash-bg.jpg';
+      } catch (_) {
+        splash.classList.add('splash-img-failed');
+      }
+    }
+
     function runOpeningSequence() {
       const splash = document.getElementById('splash-screen');
       const fill = document.getElementById('splash-meter-fill');
       const status = document.getElementById('splash-status');
+      const pctEl = document.getElementById('splash-pct');
       if (!splash) return;
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; }));
-      setTimeout(() => { if (status) status.textContent = 'Arranging chips & seats...'; }, 1400);
-      setTimeout(() => { if (status) status.textContent = 'Welcome to the table...'; }, 2700);
-      setTimeout(() => { splash.classList.add('fade-out'); }, 3600);
-      setTimeout(() => { splash.classList.add('hidden'); }, 4550);
+
+      preloadSplashImage(splash);
+
+      const loadDuration = 8500;
+      const startTime = Date.now();
+
+      try {
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; }));
+      } catch (_) {}
+
+      splashPctInterval = setInterval(() => {
+        if (splashDismissed) return;
+        const pct = Math.min(100, Math.round(((Date.now() - startTime) / loadDuration) * 100));
+        if (pctEl) pctEl.textContent = `— ${pct}% —`;
+        if (pct >= 100) { clearInterval(splashPctInterval); splashPctInterval = null; }
+      }, 80);
+
+      const stages = [
+        [2000, 'Stacking clay chips by seat...'],
+        [4300, 'Shuffling the Six-Deck Royal Shoe...'],
+        [6600, 'Preparing your seat at the table...']
+      ];
+      stages.forEach(([ms, text]) => {
+        splashTimers.push(setTimeout(() => { if (status && !splashDismissed) status.textContent = text; }, ms));
+      });
+      splashTimers.push(setTimeout(dismissSplashNow, loadDuration + 250));
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSave(); applyThemes(); buildShoe(); bindEvents(); initializeAdMob(); renderDealer(); renderPlayer(); updateHUD();
-      runOpeningSequence();
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+      try {
+        loadSave();
+        applyThemes();
+        buildShoe();
+        bindEvents();
+        initializeAdMob();
+        renderDealer();
+        renderPlayer();
+        updateHUD();
+      } catch (_) {
+        // Non-fatal startup error should never strand the splash overlay
+      } finally {
+        runOpeningSequence();
+        if ('serviceWorker' in navigator) {
+          try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) {}
+        }
+      }
     });
   </script>
 </body>

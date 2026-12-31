@@ -1412,7 +1412,7 @@
         <button id="btn-settings" type="button" class="icon-btn" title="Settings" aria-label="Settings">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
 
@@ -1629,7 +1629,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div>
             <div class="setting-name">Wager &amp; Outcome Ledger</div>
-            <div class="setting-desc">Synced with your W / L / P record tally</div>
+            <div class="setting-desc">Won counts profit only (pushes excluded)</div>
           </div>
           <span id="ledger-record-summary" style="font-size:11px;font-weight:800;color:var(--gold-light);">W:0 L:0 P:0</span>
         </div>
@@ -1829,10 +1829,6 @@
         } catch (_) {}
       }
 
-      /**
-       * #4: Harp Sweep — Single, cohesive ascending harp glissando
-       * for natural Blackjack wins.
-       */
       function playBlackjack() {
         if (!enabled) return;
         try {
@@ -1859,10 +1855,6 @@
         } catch (_) {}
       }
 
-      /**
-       * #5: Casino Chip Rake — Single, clean, cohesive filtered noise sweep
-       * mimicking a wooden rake sliding chips smoothly across casino felt.
-       */
       function playRake() {
         if (!enabled) return;
         try {
@@ -2115,10 +2107,10 @@
       if (amt > 0) state.stats.wagered += amt;
     }
 
-    function recordOutcomeMoney(returned, lost) {
-      const ret = Math.max(0, Math.floor(returned));
+    function recordOutcomeMoney(profit, lost) {
+      const prf = Math.max(0, Math.floor(profit));
       const lst = Math.max(0, Math.floor(lost));
-      if (ret > 0) state.stats.won += ret;
+      if (prf > 0) state.stats.won += prf;
       if (lst > 0) state.stats.lost += lst;
     }
 
@@ -3123,11 +3115,11 @@
           revealHoleCard();
           await sleep(550);
           if (state.insuranceBet > 0) {
-            const returned = state.insuranceBet * 3;
-            state.balance += returned;
-            recordOutcomeMoney(returned, 0);
+            const profit = state.insuranceBet * 2;
+            state.balance += state.insuranceBet + profit;
+            recordOutcomeMoney(profit, 0);
             SoundFX.playWin(false);
-            showBanner('INSURANCE PAYS!', `+${fmt(state.insuranceBet * 2)}`, 1200);
+            showBanner('INSURANCE PAYS!', `+${fmt(profit)}`, 1200);
             await sleep(1100);
           }
         } else if (state.insuranceBet > 0) {
@@ -3151,16 +3143,14 @@
         if (pBJ && dBJ) {
           state.playerHands[0].status = 'push';
           state.balance += bet;
-          recordOutcomeMoney(bet, 0);
           state.stats.pushes++;
           SoundFX.playPush();
           showBanner('Push', 'Both Blackjack');
         } else if (pBJ) {
           const bonus = Math.floor(bet * 1.5);
-          const returned = bet + bonus;
           state.playerHands[0].status = 'blackjack';
-          state.balance += returned;
-          recordOutcomeMoney(returned, 0);
+          state.balance += bet + bonus;
+          recordOutcomeMoney(bonus, 0);
           state.stats.wins++;
           SoundFX.playBlackjack();
           FireworksFX.launch();
@@ -3331,9 +3321,8 @@
           net -= h.bet;
         } else if (dBust || pTotal > dTotal) {
           h.status = 'win';
-          const returned = h.bet * 2;
-          state.balance += returned;
-          recordOutcomeMoney(returned, 0);
+          state.balance += h.bet * 2;
+          recordOutcomeMoney(h.bet, 0);
           state.stats.wins++;
           net += h.bet;
         } else if (pTotal < dTotal) {
@@ -3344,7 +3333,6 @@
         } else {
           h.status = 'push';
           state.balance += h.bet;
-          recordOutcomeMoney(h.bet, 0);
           state.stats.pushes++;
         }
       });

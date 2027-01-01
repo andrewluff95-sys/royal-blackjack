@@ -68,14 +68,17 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
+          test -n "$STORE_PASSWORD"
+          test -n "$KEY_ALIAS"
           CLEAN_B64="$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]')"
           test -n "$CLEAN_B64"
           mkdir -p android
           printf '%s' "$CLEAN_B64" | base64 -d > android/release-upload.keystore
           test -s android/release-upload.keystore
-          keytool -list -keystore android/release-upload.keystore -storepass "$STORE_PASSWORD" >/dev/null
+          keytool -list -noprompt -keystore android/release-upload.keystore -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" >/dev/null
       - name: Wire release signing in app build.gradle
         env:
           STORE_FILE: release-upload.keystore

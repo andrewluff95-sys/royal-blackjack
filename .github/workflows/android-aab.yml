@@ -62,25 +62,29 @@ jobs:
             const gradlePath = "android/app/build.gradle";
             let g = fs.readFileSync(gradlePath, "utf8");
 
-            const signingBlock = `
-    signingConfigs {
-        release {
-            storeFile file("../${process.env.STORE_FILE}")
-            storePassword System.getenv("STORE_PASSWORD")
-            keyAlias System.getenv("KEY_ALIAS")
-            keyPassword System.getenv("KEY_PASSWORD")
-        }
-    }`;
+            const signingBlock = `    signingConfigs {\n        release {\n            storeFile file("../" + System.getenv("STORE_FILE"))\n            storePassword System.getenv("STORE_PASSWORD")\n            keyAlias System.getenv("KEY_ALIAS")\n            keyPassword System.getenv("KEY_PASSWORD")\n        }\n    }\n`;
 
-            if (!g.includes("signingConfigs {") && g.includes("buildTypes {")) {
-              g = g.replace("buildTypes {", `${signingBlock}\n    buildTypes {`);
+            if (!/signingConfigs\s*\{/.test(g)) {
+              const buildTypesIdx = g.indexOf("buildTypes {");
+              if (buildTypesIdx !== -1) {
+                g = g.slice(0, buildTypesIdx) + signingBlock + "    " + g.slice(buildTypesIdx);
+              }
             }
-            if (g.includes("release {") && !g.includes("signingConfig signingConfigs.release")) {
-              g = g.replace(
-                /release\s*\{/,
-                "release {\n            signingConfig signingConfigs.release"
-              );
+
+            const buildTypesStart = g.indexOf("buildTypes {");
+            if (buildTypesStart !== -1) {
+              const releaseIdx = g.indexOf("release {", buildTypesStart);
+              if (releaseIdx !== -1) {
+                const releaseSlice = g.slice(releaseIdx, releaseIdx + 200);
+                if (!releaseSlice.includes("signingConfig signingConfigs.release")) {
+                  g =
+                    g.slice(0, releaseIdx + "release {".length) +
+                    "\n            signingConfig signingConfigs.release" +
+                    g.slice(releaseIdx + "release {".length);
+                }
+              }
             }
+
             fs.writeFileSync(gradlePath, g);
           '
       - name: Build signed bundle

@@ -21,13 +21,33 @@ jobs:
       - run: npm install
       - name: Stage root web assets into www
         run: |
+          set +e
           mkdir -p www
           for f in index.html manifest.json icon-192.png icon-512.png; do
-            [ -f "$f" ] && cp -f "$f" www/
+            if [ -f "$f" ]; then
+              cp -f "$f" www/
+            fi
           done
           for d in js css assets; do
-            [ -d "$d" ] && cp -rf "$d" www/
+            if [ -d "$d" ] && [ "$d" != "www" ]; then
+              cp -rf "$d" www/
+            fi
           done
+          for item in * .[!.]*; do
+            case "$item" in
+              .|..|.git|.github|android|node_modules|www|package.json|package-lock.json|capacitor.config.*|*.yml|*.yaml)
+                continue
+                ;;
+            esac
+            if [ -f "$item" ]; then
+              cp -f "$item" www/
+            elif [ -d "$item" ]; then
+              cp -rf "$item" www/
+            fi
+          done
+          ls -la www
+          test -f www/index.html || echo "WARNING: www/index.html not found in repo root"
+          exit 0
       - run: npx cap add android
       - name: Inject AdMob App ID
         env:

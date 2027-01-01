@@ -373,7 +373,7 @@
         <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:#cbd5e1;">
           <li>1–6 deck shoe, reshuffled at 75% penetration. Blackjack pays 3:2.</li>
           <li>Tap or drag chips onto any betting circle. Tap a seat with a bet to undo its top chip.</li>
-          <li>Split pairs up to 4 hands per seat.</li>
+          <li>Split pairs up to 3 times per seat (4 hands max). Aces may only be split once.</li>
         </ul>
       </div>
       <button type="button" class="btn-gold modal-close" style="width:100%;">Got It</button>
@@ -556,12 +556,18 @@
     function getHandValue(cards) { let total = 0, aces = 0; for (const c of cards) { if (c.rank === 'A') { total += 11; aces++; } else if (['K', 'Q', 'J'].includes(c.rank)) total += 10; else total += Number(c.rank); } while (total > 21 && aces > 0) { total -= 10; aces--; } return { total, isSoft: aces > 0 && total <= 21 }; }
     const isBlackjack = (cards) => cards.length === 2 && getHandValue(cards).total === 21;
     const isPair = (cards) => { if (cards.length !== 2) return false; const norm = (r) => ['K', 'Q', 'J'].includes(r) ? '10' : r; return norm(cards[0].rank) === norm(cards[1].rank); };
+    const canSplitHand = (hand) => {
+      if (!hand || !isPair(hand.cards)) return false;
+      if (hand.fromSplitAce) return false;
+      const seatHands = state.playerHands.filter((h) => h.seatId === hand.seatId);
+      return seatHands.length < 4;
+    };
     const dealerUpVal = () => { const c = state.dealerHand[0]; if (!c) return 10; if (c.rank === 'A') return 11; if (['K', 'Q', 'J'].includes(c.rank)) return 10; return Number(c.rank); };
 
     function getStrategyRecommendation(hand) {
       if (!hand || hand.cards.length < 2) return { action: 'HIT', reason: 'Draw to improve your hand.' };
       const up = dealerUpVal(), { total, isSoft } = getHandValue(hand.cards), canDouble = hand.cards.length === 2;
-      if (isPair(hand.cards) && state.playerHands.filter((h) => h.seatId === hand.seatId).length < 4) {
+      if (canSplitHand(hand)) {
         const r = hand.cards[0].rank;
         if (r === 'A' || r === '8') return { action: 'SPLIT', reason: `Always split ${r}s.` };
         if (r === '9' && ![7, 10, 11].includes(up)) return { action: 'SPLIT', reason: `Split 9s vs dealer ${up}.` };
@@ -760,7 +766,7 @@
         dblBtn.disabled = state.isBusy || !canDbl;
         dblBtn.textContent = canDbl && state.balance < hand.bet ? '🎁 Free 2×' : 'Double';
         dblBtn.className = canDbl && state.balance < hand.bet ? 'btn-free-perk' : 'btn-action';
-        const canSpl = hand && isPair(hand.cards) && state.playerHands.filter((h) => h.seatId === hand.seatId).length < 4;
+        const canSpl = canSplitHand(hand);
         splBtn.disabled = state.isBusy || !canSpl;
         splBtn.textContent = canSpl && state.balance < hand.bet ? '🎁 Free Split' : 'Split';
         splBtn.className = canSpl && state.balance < hand.bet ? 'btn-free-perk' : 'btn-action';
@@ -790,7 +796,7 @@
       try {
         await ensureShoe();
         state.insuranceBet = 0; state.dealerHand = []; state.dealerHoleRevealed = false; state.dealerHoleCounted = false; state.activeHandIdx = 0; state.playerHands = [];
-        fundedSeats.forEach((seat) => { state.stats.wagered += seat.bet; seat.lastBet = seat.bet; state.playerHands.push({ seatId: seat.id, cards: [], bet: seat.bet, status: 'playing', freePerk: null }); seat.bet = 0; seat.betChips = []; });
+        fundedSeats.forEach((seat) => { state.stats.wagered += seat.bet; seat.lastBet = seat.bet; state.playerHands.push({ seatId: seat.id, cards: [], bet: seat.bet, status: 'playing', freePerk: null, fromSplitAce: false }); seat.bet = 0; seat.betChips = []; });
         state.phase = 'dealing'; updateHUD();
         for (let i = 0; i < state.playerHands.length; i++) { state.playerHands[i].cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: i }); await sleep(85); }
         state.dealerHand.push(drawCard()); SoundFX.playSlide(); await renderDealer(true); await sleep(85);
@@ -832,7 +838,25 @@
     async function playerHit() { if (state.phase !== 'playing' || state.isBusy) return; state.isBusy = true; updateHUD(); try { const hand = state.playerHands[state.activeHandIdx]; hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); const t = getHandValue(hand.cards).total; if (t > 21) { hand.status = 'bust'; SoundFX.playRake(); renderPlayer(); await sleep(350); await advanceHand(); } else if (t === 21) { hand.status = 'stand'; await sleep(220); await advanceHand(); } } finally { state.isBusy = false; updateHUD(); } }
     async function playerStand() { if (state.phase !== 'playing' || state.isBusy) return; state.isBusy = true; updateHUD(); try { state.playerHands[state.activeHandIdx].status = 'stand'; await advanceHand(); } finally { state.isBusy = false; updateHUD(); } }
     async function playerDouble(isFree = false) { if (state.phase !== 'playing' || state.isBusy) return; const hand = state.playerHands[state.activeHandIdx]; if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'double', handIdx: state.activeHandIdx }); return; } state.isBusy = true; updateHUD(); try { if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); } else hand.freePerk = 'Free 2×'; hand.bet *= 2; SoundFX.playChip(); hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); hand.status = getHandValue(hand.cards).total > 21 ? 'bust' : 'stand'; await sleep(300); await advanceHand(); } finally { state.isBusy = false; updateHUD(); } }
-    async function playerSplit(isFree = false) { if (state.phase !== 'playing' || state.isBusy) return; const hand = state.playerHands[state.activeHandIdx]; if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'split', handIdx: state.activeHandIdx }); return; } state.isBusy = true; updateHUD(); try { if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); } SoundFX.playChip(); const splitAces = hand.cards[0].rank === 'A', moved = hand.cards.pop(), second = { seatId: hand.seatId, cards: [moved], bet: hand.bet, status: splitAces ? 'stand' : 'playing', freePerk: isFree ? 'Free' : null }; if (splitAces) hand.status = 'stand'; state.playerHands.splice(state.activeHandIdx + 1, 0, second); hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); await sleep(100); second.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx + 1 }); if (splitAces) { await sleep(350); await advanceHand(); } } finally { state.isBusy = false; updateHUD(); } }
+    async function playerSplit(isFree = false) {
+      if (state.phase !== 'playing' || state.isBusy) return;
+      const hand = state.playerHands[state.activeHandIdx];
+      if (!canSplitHand(hand)) return;
+      if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'split', handIdx: state.activeHandIdx }); return; }
+      state.isBusy = true; updateHUD();
+      try {
+        if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); }
+        SoundFX.playChip();
+        const splitAces = hand.cards[0].rank === 'A', moved = hand.cards.pop();
+        const second = { seatId: hand.seatId, cards: [moved], bet: hand.bet, status: splitAces ? 'stand' : 'playing', freePerk: isFree ? 'Free' : null, fromSplitAce: splitAces };
+        if (splitAces) { hand.status = 'stand'; hand.fromSplitAce = true; }
+        state.playerHands.splice(state.activeHandIdx + 1, 0, second);
+        hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx });
+        await sleep(100);
+        second.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx + 1 });
+        if (splitAces) { await sleep(350); await advanceHand(); }
+      } finally { state.isBusy = false; updateHUD(); }
+    }
     async function advanceHand() { const next = state.playerHands.findIndex((h, i) => i > state.activeHandIdx && h.status === 'playing'); if (next !== -1) { state.activeHandIdx = next; renderPlayer(); updateHUD(); } else await runDealer(); }
     async function runDealer() { state.phase = 'dealer'; updateHUD(); revealHoleCard(); await sleep(500); if (state.playerHands.some((h) => h.status === 'stand')) { while (true) { const { total, isSoft } = getHandValue(state.dealerHand); if (!(total < 17 || (total === 17 && isSoft && state.hitSoft17))) break; state.dealerHand.push(drawCard()); SoundFX.playSlide(); await renderDealer(true); await sleep(320); } } settleRound(); }
     function settleRound() {

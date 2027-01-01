@@ -63,7 +63,7 @@
     .splash-bottom-ui { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
     .splash-meter-wrap { width: 100%; padding: 3px; border-radius: 999px; background: linear-gradient(180deg, #7c560d, #ffe89e, #7c560d); }
     .splash-meter { width: 100%; height: 11px; border-radius: 999px; background: rgba(14, 5, 7, 0.92); overflow: hidden; }
-    .splash-meter-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9c6c12, #d4af37 45%, #fff0b8 85%); transition: width 8.5s linear; }
+    .splash-meter-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9c6c12, #d4af37 45%, #fff0b8 85%); transition: width 7.5s linear; }
     .splash-status, .splash-pct { color: #ffe89e; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95); }
     .splash-status { font-size: clamp(12px, 3vw, 15px); letter-spacing: 0.03em; }
 
@@ -726,7 +726,8 @@
       state.dealerHoleRevealed = true;
       if (!state.dealerHoleCounted && state.dealerHand[1]) { state.runningCount += getHiLoValue(state.dealerHand[1]); state.dealerHoleCounted = true; updateCountHUD(); }
       const hole = document.querySelector('#dealer-cards [data-card-idx="1"]');
-      if (hole?.classList.contains('flipped')) { hole.classList.remove('flipped'); SoundFX.playFlip(); updateDealerScore(); } else renderDealer(false);
+      if (hole) { hole.classList.remove('flipped'); SoundFX.playFlip(); }
+      updateDealerScore();
     }
 
     function applyDynamicHandScaling(wrap, activeSeatIds) {
@@ -942,8 +943,27 @@
       } finally { state.isBusy = false; updateHUD(); }
     }
     async function advanceHand() { const next = state.playerHands.findIndex((h, i) => i > state.activeHandIdx && h.status === 'playing'); if (next !== -1) { state.activeHandIdx = next; renderPlayer(); updateHUD(); } else await runDealer(); }
-    async function runDealer() { state.phase = 'dealer'; updateHUD(); revealHoleCard(); await sleep(500); if (state.playerHands.some((h) => h.status === 'stand')) { while (true) { const { total, isSoft } = getHandValue(state.dealerHand); if (!(total < 17 || (total === 17 && isSoft && state.hitSoft17))) break; state.dealerHand.push(drawCard()); SoundFX.playSlide(); await renderDealer(true); await sleep(320); } } settleRound(); }
+    async function runDealer() {
+      state.phase = 'dealer';
+      updateHUD();
+      revealHoleCard();
+      updateDealerScore();
+      await sleep(500);
+      if (state.playerHands.some((h) => h.status === 'stand')) {
+        while (true) {
+          const { total, isSoft } = getHandValue(state.dealerHand);
+          if (!(total < 17 || (total === 17 && isSoft && state.hitSoft17))) break;
+          state.dealerHand.push(drawCard());
+          SoundFX.playSlide();
+          await renderDealer(true);
+          await sleep(320);
+        }
+      }
+      settleRound();
+    }
     function settleRound() {
+      state.dealerHoleRevealed = true;
+      updateDealerScore();
       const dTotal = getHandValue(state.dealerHand).total, dBust = dTotal > 21; let net = 0;
       state.playerHands.forEach((h) => {
         if (h.status === 'blackjack') { net += Math.floor(h.bet * 1.5); return; }
@@ -1101,18 +1121,18 @@
     function runOpeningSequence() {
       const splash = document.getElementById('splash-screen'), fill = document.getElementById('splash-meter-fill'), status = document.getElementById('splash-status'), pctEl = document.getElementById('splash-pct');
       if (!splash) return;
-      const loadDuration = 8500, startTime = Date.now();
+      const loadDuration = 7500, startTime = Date.now();
       const lines = pickRandomSplashSayings(4);
       if (status && lines[0]) status.textContent = lines[0];
       requestAnimationFrame(() => requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; }));
       splashPctInterval = setInterval(() => { if (splashDismissed) return; const pct = Math.min(100, Math.round(((Date.now() - startTime) / loadDuration) * 100)); if (pctEl) pctEl.textContent = `— ${pct}% —`; if (pct >= 100) clearInterval(splashPctInterval); }, 80);
-      const cueTimes = [2100, 4400, 6600];
+      const cueTimes = [1850, 3900, 5850];
       lines.slice(1).forEach((text, idx) => {
-        const ms = cueTimes[idx] ?? (2100 + idx * 2100);
+        const ms = cueTimes[idx] ?? (1850 + idx * 1850);
         splashTimers.push(setTimeout(() => { if (status && !splashDismissed) status.textContent = text; }, ms));
       });
       splashTimers.push(setTimeout(dismissSplashNow, loadDuration + 250));
-      splashSafetyTimer = setTimeout(dismissSplashNow, 10500);
+      splashSafetyTimer = setTimeout(dismissSplashNow, 9500);
     }
 
     window.addEventListener('DOMContentLoaded', () => {

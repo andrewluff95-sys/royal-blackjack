@@ -282,13 +282,13 @@
       display: flex;
       align-items: stretch;
       justify-content: center;
-      padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      padding: 8px max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
       position: relative;
       z-index: 10;
     }
     @media (min-width: 640px) {
       .table-stage {
-        padding: 12px max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        padding: 12px max(20px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
       }
     }
     .table-frame {
@@ -301,8 +301,8 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      padding: 16px 14px 10px;
-      border-radius: 36px 36px 180px 180px / 28px 28px 110px 110px;
+      padding: 16px 14px 16px;
+      border-radius: 36px 36px 140px 140px / 28px 28px 76px 76px;
       border: 6px solid #3b2314;
       background: radial-gradient(circle at 50% 34%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
       box-shadow:
@@ -314,8 +314,8 @@
     }
     @media (min-width: 640px) {
       .table-frame {
-        padding: 20px 32px 14px;
-        border-radius: 48px 48px 260px 260px / 36px 36px 150px 150px;
+        padding: 20px 32px 22px;
+        border-radius: 48px 48px 210px 210px / 36px 36px 104px 104px;
         border-width: 9px;
       }
     }
@@ -362,8 +362,8 @@
 
     .insurance-panel { position: relative; z-index: 45; pointer-events: auto; background: rgba(6, 17, 13, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.72); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6); }
 
-    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 118px; width: 100%; max-width: 100%; overflow: hidden; }
-    @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 132px; } }
+    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 104px; margin-bottom: 6px; width: 100%; max-width: 100%; overflow: hidden; }
+    @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 124px; } }
 
     .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; position: relative; max-width: 100%; }
     .seat-close-btn { position: absolute; top: -6px; right: -6px; z-index: 5; width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.7); background: rgba(127, 29, 29, 0.9); color: #fecaca; font-size: 11px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
@@ -401,12 +401,12 @@
     .hand-badge.win, .hand-badge.blackjack { background: #d4af37; border-color: #fff3c4; color: #161004; }
     .hand-badge.push { background: #334155; border-color: #cbd5e1; color: #fff; }
 
-    /* CHIP & ACTION DOCK — CURVED TO FOLLOW THE BOTTOM TABLE RAIL */
-    .dock-wrap { flex-shrink: 0; position: relative; z-index: 35; pointer-events: auto; max-width: 720px; width: 100%; margin: 0 auto; }
-    .dock-card { background: var(--panel-bg); backdrop-filter: blur(10px); border: 1.5px solid var(--panel-border); border-radius: 22px 22px 160px 160px / 18px 18px 92px 92px; padding: 10px 22px 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.12); }
-    @media (min-width: 640px) { .dock-card { border-radius: 24px 24px 220px 220px / 20px 20px 120px 120px; padding: 10px 44px 16px; } }
+    /* CHIP & ACTION DOCK — LIFTED & CURVED TO STAY CLEAR OF THE BOTTOM RAIL */
+    .dock-wrap { flex-shrink: 0; position: relative; z-index: 35; pointer-events: auto; max-width: 720px; width: 100%; margin: 4px auto clamp(10px, 2vh, 22px); }
+    .dock-card { background: var(--panel-bg); backdrop-filter: blur(10px); border: 1.5px solid var(--panel-border); border-radius: 20px 20px 72px 72px / 16px 16px 42px 42px; padding: 8px 16px 12px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.12); }
+    @media (min-width: 640px) { .dock-card { border-radius: 24px 24px 110px 110px / 18px 18px 56px 56px; padding: 10px 32px 14px; } }
 
-    .chips-row { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
+    .chips-row { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
     .casino-chip { position: relative; z-index: 40; pointer-events: auto; touch-action: none; width: 42px; height: 42px; border-radius: 999px; border: 3px dashed rgba(255, 255, 255, 0.88); font-weight: 800; font-size: 11px; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
     @media (min-width: 640px) { .casino-chip { width: 48px; height: 48px; font-size: 12px; } }
     .casino-chip:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -426,12 +426,12 @@
     .flying-chip { position: fixed; z-index: 105; pointer-events: none; margin: 0; will-change: transform, opacity; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease; }
     .dragging-chip { position: fixed; z-index: 115; pointer-events: none; transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65); }
 
-    .btn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
-    .btn-gold { pointer-events: auto; cursor: pointer; border: none; border-radius: 11px; padding: 8px 13px; font-weight: 800; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #181103; background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #9f7514 100%); box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25); }
+    .btn-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 5px; }
+    .btn-gold { pointer-events: auto; cursor: pointer; border: none; border-radius: 10px; padding: 7px 10px; font-weight: 800; font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: #181103; background: linear-gradient(135deg, #fff0b8 0%, #d4af37 55%, #9f7514 100%); box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25); white-space: nowrap; }
     .btn-gold:disabled { opacity: 0.38; cursor: not-allowed; }
-    .btn-action { pointer-events: auto; cursor: pointer; border-radius: 11px; padding: 7px 11px; font-weight: 700; font-size: 11.5px; color: var(--text-main); background: rgba(15, 28, 22, 0.85); border: 1px solid rgba(212, 175, 55, 0.45); }
+    .btn-action { pointer-events: auto; cursor: pointer; border-radius: 10px; padding: 7px 9px; font-weight: 700; font-size: 11px; color: var(--text-main); background: rgba(15, 28, 22, 0.85); border: 1px solid rgba(212, 175, 55, 0.45); white-space: nowrap; }
     .btn-action:disabled { opacity: 0.35; cursor: not-allowed; }
-    .btn-free-perk { pointer-events: auto; cursor: pointer; border-radius: 11px; padding: 7px 11px; font-weight: 800; font-size: 11.5px; color: #161004; background: linear-gradient(135deg, #6ee7b7 0%, #34d399 55%, #059669 100%); border: 1px solid #d1fae5; }
+    .btn-free-perk { pointer-events: auto; cursor: pointer; border-radius: 10px; padding: 7px 9px; font-weight: 800; font-size: 10.5px; color: #161004; background: linear-gradient(135deg, #6ee7b7 0%, #34d399 55%, #059669 100%); border: 1px solid #d1fae5; white-space: nowrap; }
 
     .strategy-subrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; }
     @keyframes strategyPulse { 0%, 100% { box-shadow: 0 0 0 2px #fff0b8, 0 0 16px rgba(212, 175, 55, 0.65); } 50% { box-shadow: 0 0 0 4px rgba(255, 240, 184, 0.7), 0 0 26px rgba(255, 240, 184, 0.95); } }
@@ -1369,6 +1369,9 @@
       ccBtn.className = state.cardCounting ? 'btn-gold' : 'btn-action';
       updateCountHUD();
 
+      const chipsRow = document.querySelector('.chips-row');
+      if (chipsRow) chipsRow.classList.toggle('hidden', state.phase !== 'betting');
+
       document.querySelectorAll('.casino-chip').forEach((btn) => {
         const v = Number(btn.dataset.chip);
         if (v > 5) btn.classList.toggle('hidden', v > state.balance);
@@ -1395,7 +1398,7 @@
         document.getElementById('btn-stand').disabled = state.isBusy;
         const canDbl = hand && hand.cards.length === 2;
         dblBtn.disabled = state.isBusy || !canDbl;
-        dblBtn.textContent = canDbl && state.balance < hand.bet ? '🎁 Free Double' : 'Double';
+        dblBtn.textContent = canDbl && state.balance < hand.bet ? '🎁 Free 2×' : 'Double';
         dblBtn.className = canDbl && state.balance < hand.bet ? 'btn-free-perk' : 'btn-action';
 
         const seatHandCount = hand ? state.playerHands.filter((h) => h.seatId === hand.seatId).length : 0;
@@ -1555,7 +1558,7 @@
       if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'double', handIdx: state.activeHandIdx }); return; }
       state.isBusy = true; updateHUD();
       try {
-        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); HapticsFX.bet(); } else hand.freePerk = 'Free Double';
+        if (!isFree) { state.balance -= hand.bet; recordWager(hand.bet); HapticsFX.bet(); } else hand.freePerk = 'Free 2×';
         hand.bet *= 2; SoundFX.playChip();
         hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx });
         hand.status = getHandValue(hand.cards).total > 21 ? 'bust' : 'stand';

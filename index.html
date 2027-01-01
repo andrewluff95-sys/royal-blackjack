@@ -139,15 +139,17 @@
 
     .insurance-panel { position: relative; z-index: 45; background: rgba(6, 17, 13, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.72); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
-    /* Extra bottom padding so the glowing hand-box border is never clipped by the dock */
-    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 108px; padding: 4px 4px 10px; margin-bottom: 0; width: 100%; max-width: 100%; overflow: visible; }
-    @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 128px; padding: 4px 6px 12px; } }
+    /* Player zone & split hand layout */
+    .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 108px; padding: 6px 6px 12px; margin-bottom: 0; width: 100%; max-width: 100%; overflow: visible; }
+    .player-zone.split-mode { gap: 4px; padding: 6px 2px 12px; }
+    @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 128px; padding: 6px 8px 14px; } }
 
-    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 0 1 auto; position: relative; max-width: 100%; }
+    .seat-column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; flex: 1 1 0; position: relative; max-width: 100%; }
     .seat-close-btn { position: absolute; top: -6px; right: -6px; z-index: 5; width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.7); background: rgba(127, 29, 29, 0.9); color: #fecaca; font-size: 11px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: var(--hand-gap, 4px); flex-wrap: nowrap; min-width: 0; }
+    .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex-wrap: nowrap; min-width: 0; width: 100%; }
 
-    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 5px 6px; border-radius: 12px; min-width: 0; flex: 0 1 auto; transition: box-shadow 0.25s ease, background 0.25s ease; }
+    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 5px 4px; border-radius: 12px; min-width: 0; flex: 1 1 0; max-width: var(--hand-max-w, 100%); overflow: hidden; transition: box-shadow 0.25s ease, background 0.25s ease; }
+    .player-zone.split-mode .hand-box { padding: 4px 2px; border-radius: 10px; }
     .hand-box.active { background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 0 2px rgba(255, 240, 184, 0.92), 0 0 18px rgba(212, 175, 55, 0.38); }
 
     .bet-spot { width: 92px; height: 92px; border-radius: 999px; border: 2px dashed rgba(212, 175, 55, 0.54); background: rgba(0, 0, 0, 0.26); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; }
@@ -160,9 +162,10 @@
     .mini-stack { position: relative; width: 58px; height: 44px; margin-bottom: 2px; display: flex; align-items: flex-end; justify-content: center; }
     .mini-disc { position: absolute; left: 50%; width: 32px; height: 32px; border-radius: 999px; border: 2px dashed rgba(255, 255, 255, 0.9); transform: translateX(-50%); box-shadow: 0 3px 7px rgba(0, 0, 0, 0.6); display: inline-flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: 8.5px; font-weight: 900; }
 
-    .hand-meta { display: flex; align-items: center; gap: 3px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; }
-    .hand-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; }
-    .hand-badge.free-tag { background: rgba(6, 95, 70, 0.9); border-color: #6ee7b7; color: #d1fae5; font-size: 8.5px; }
+    .hand-meta { display: flex; align-items: center; gap: 2px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; overflow: hidden; }
+    .hand-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-zone.split-mode .hand-badge { font-size: 8px; padding: 1px 4px; }
+    .hand-badge.free-tag { background: rgba(6, 95, 70, 0.9); border-color: #6ee7b7; color: #d1fae5; font-size: 8px; }
     .hand-badge.bust, .hand-badge.lose { background: rgba(127, 29, 29, 0.92); border-color: #fca5a5; color: #fff; }
     .hand-badge.win, .hand-badge.blackjack { background: #d4af37; border-color: #fff3c4; color: #161004; }
     .hand-badge.push { background: #334155; border-color: #cbd5e1; color: #fff; }
@@ -614,14 +617,27 @@
     }
 
     function applyDynamicHandScaling(wrap, activeSeatIds) {
-      const totalHands = state.playerHands.length, seatCount = Math.max(1, activeSeatIds.length);
-      const totalCards = state.playerHands.reduce((sum, h) => sum + Math.max(1, h.cards.length), 0);
-      const frame = document.querySelector('.table-frame'), availW = Math.max(260, (frame ? frame.clientWidth : window.innerWidth) - 24);
+      const totalHands = Math.max(1, state.playerHands.length);
+      const seatCount = Math.max(1, activeSeatIds.length);
+      const frame = document.querySelector('.table-frame');
+      const availW = Math.max(240, (frame ? frame.clientWidth : window.innerWidth) - 20);
+
+      const gapAllowance = (seatCount - 1) * 6 + (totalHands - seatCount) * 4 + totalHands * 6;
+      const handBudgetW = Math.max(54, Math.floor((availW - gapAllowance) / totalHands));
+
+      const maxCardsInHand = Math.max(2, ...state.playerHands.map((h) => h.cards.length));
       const baseW = window.innerWidth >= 640 ? 70 : 54;
-      const cardW = Math.round(Math.max(totalHands >= 10 ? 18 : totalHands >= 7 ? 22 : 28, Math.min(baseW, (availW - (seatCount - 1) * 6 - totalHands * 8) / Math.max(totalHands, totalCards * 0.62))));
+      const overlapRatio = totalHands >= 4 ? 0.64 : totalHands >= 2 ? 0.56 : 0.44;
+
+      const footprintFactor = 1 + (maxCardsInHand - 1) * (1 - overlapRatio);
+      const rawCardW = (handBudgetW - 8) / footprintFactor;
+      const cardW = Math.round(Math.max(22, Math.min(baseW, rawCardW)));
+
+      wrap.classList.toggle('split-mode', totalHands > 1);
+      wrap.style.setProperty('--hand-max-w', `${handBudgetW}px`);
       wrap.style.setProperty('--card-w', `${cardW}px`);
       wrap.style.setProperty('--card-h', `${Math.round(cardW * (76 / 54))}px`);
-      wrap.style.setProperty('--card-overlap', `${-Math.round(cardW * (totalHands >= 7 ? 0.56 : 0.44))}px`);
+      wrap.style.setProperty('--card-overlap', `${-Math.round(cardW * overlapRatio)}px`);
       wrap.style.setProperty('--rank-fs', `${Math.max(7, Math.round(cardW * 0.19))}px`);
       wrap.style.setProperty('--suit-fs', `${Math.max(6, Math.round(cardW * 0.15))}px`);
       wrap.style.setProperty('--pip-fs', `${Math.max(10, Math.round(cardW * 0.42))}px`);
@@ -630,6 +646,8 @@
     function renderPlayer(animateInfo = null) {
       const gen = ++renderGeneration, wrap = document.getElementById('player-hands-container'); wrap.innerHTML = '';
       if (!state.playerHands.length) {
+        wrap.classList.remove('split-mode');
+        wrap.style.removeProperty('--hand-max-w');
         state.seats.forEach((seat) => {
           const col = document.createElement('div'); col.className = 'seat-column';
           if (seat.open) {
@@ -688,7 +706,6 @@
       const ccBtn = document.getElementById('toggle-card-count'); ccBtn.textContent = state.cardCounting ? 'On' : 'Off'; ccBtn.className = state.cardCounting ? 'btn-gold' : 'btn-action';
       updateCountHUD();
 
-      // Hide chip row completely during play OR when balance is $0 (all-in)
       const chipsRow = document.querySelector('.chips-row');
       const hideChips = state.phase !== 'betting' || state.balance <= 0;
       if (chipsRow) chipsRow.classList.toggle('hidden', hideChips);

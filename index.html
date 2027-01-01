@@ -476,7 +476,7 @@
       return { launch };
     })();
 
-    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-3940256099942544/5224354917';
+    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-9809233364287317/6564027312'; //
     const SUITS = [{ sym: '♠', color: 'black' }, { sym: '♥', color: 'red' }, { sym: '♦', color: 'red' }, { sym: '♣', color: 'black' }];
     const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
     const CHIP_DENOMS = [10000000, 5000000, 1000000, 500000, 100000, 25000, 5000, 1000, 500, 100, 25, 5];
@@ -893,12 +893,12 @@
       clearInterval(simAdInterval);
       simAdInterval = setInterval(() => { rem -= 1; fill.style.width = `${((5 - rem) / 5) * 100}%`; document.getElementById('ad-countdown').textContent = String(Math.max(0, rem)); if (rem <= 0) { clearInterval(simAdInterval); early.classList.add('hidden'); claim.classList.remove('hidden'); SoundFX.setEnabled(wasSoundEnabledBeforeAd); } }, 1000);
     }
-    async function initializeAdMob() { try { await window.Capacitor?.Plugins?.AdMob?.initialize?.({ initializeForTesting: true }); } catch (_) {} }
+    async function initializeAdMob() { try { await window.Capacitor?.Plugins?.AdMob?.initialize?.({ initializeForTesting: false }); } catch (_) {} }
     async function showRewardedAd(ctx = null) {
       if (state.adLoading) return; state.pendingAdContext = ctx; wasSoundEnabledBeforeAd = SoundFX.isEnabled(); SoundFX.setEnabled(false);
       try {
         const admob = window.Capacitor?.Plugins?.AdMob;
-        if (admob?.prepareRewardVideoAd && admob?.showRewardVideoAd) { state.adLoading = true; await admob.prepareRewardVideoAd({ adId: ADMOB_REWARDED_ID, isTesting: true }); const res = await admob.showRewardVideoAd(); state.adLoading = false; SoundFX.setEnabled(wasSoundEnabledBeforeAd); if (res?.rewarded !== false) applyAdReward(); return; }
+        if (admob?.prepareRewardVideoAd && admob?.showRewardVideoAd) { state.adLoading = true; await admob.prepareRewardVideoAd({ adId: ADMOB_REWARDED_ID, isTesting: false }); const res = await admob.showRewardVideoAd(); state.adLoading = false; SoundFX.setEnabled(wasSoundEnabledBeforeAd); if (res?.rewarded !== false) applyAdReward(); return; }
       } catch (_) { state.adLoading = false; }
       runSimulatedRewardedAd(ctx);
     }

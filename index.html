@@ -704,14 +704,20 @@
       setTimeout(() => flyer.remove(), 335);
     }
 
+    function updateDealerScore() {
+      const scoreEl = document.getElementById('dealer-score');
+      if (!state.dealerHand.length) { scoreEl.classList.add('hidden'); return; }
+      scoreEl.classList.remove('hidden');
+      const t = getHandValue(state.dealerHand).total;
+      scoreEl.textContent = state.dealerHoleRevealed ? (t > 21 ? `${t} BUST` : `${t}`) : `${getHandValue([state.dealerHand[0]]).total}`;
+    }
+
     function renderDealer(animateLast = false) {
       const gen = ++renderGeneration, row = document.getElementById('dealer-cards'), scoreEl = document.getElementById('dealer-score');
       row.innerHTML = ''; if (!state.dealerHand.length) { scoreEl.classList.add('hidden'); return Promise.resolve(); }
       let lastSlot = null;
       state.dealerHand.forEach((c, i) => { const slot = createCardSlot(c, i === 1 && !state.dealerHoleRevealed, i > 0); slot.dataset.cardIdx = String(i); row.appendChild(slot); if (i === state.dealerHand.length - 1) lastSlot = slot; });
-      scoreEl.classList.remove('hidden');
-      const t = getHandValue(state.dealerHand).total;
-      scoreEl.textContent = state.dealerHoleRevealed ? (t > 21 ? `${t} BUST` : `${t}`) : `${getHandValue([state.dealerHand[0]]).total}`;
+      updateDealerScore();
       if (animateLast && lastSlot) return animateCardFromShoe(state.dealerHand[state.dealerHand.length - 1], lastSlot, state.dealerHand.length === 2 && !state.dealerHoleRevealed, gen);
       return Promise.resolve();
     }
@@ -720,7 +726,7 @@
       state.dealerHoleRevealed = true;
       if (!state.dealerHoleCounted && state.dealerHand[1]) { state.runningCount += getHiLoValue(state.dealerHand[1]); state.dealerHoleCounted = true; updateCountHUD(); }
       const hole = document.querySelector('#dealer-cards [data-card-idx="1"]');
-      if (hole?.classList.contains('flipped')) { hole.classList.remove('flipped'); SoundFX.playFlip(); } else renderDealer(false);
+      if (hole?.classList.contains('flipped')) { hole.classList.remove('flipped'); SoundFX.playFlip(); updateDealerScore(); } else renderDealer(false);
     }
 
     function applyDynamicHandScaling(wrap, activeSeatIds) {

@@ -60,11 +60,12 @@
     .splash-screen { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: stretch; justify-content: center; background-color: #160508; background-image: url("splash-bg.jpg"); background-size: cover; background-position: center; opacity: 1; visibility: visible; transition: opacity 0.65s ease, visibility 0.65s ease; font-family: "Eagle Lake", Georgia, serif; }
     .splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-overlay { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 40px 110px; background: linear-gradient(to top, rgba(16, 4, 6, 0.92), transparent 65%); }
-    .splash-bottom-ui { width: 100%; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .splash-bottom-ui { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
     .splash-meter-wrap { width: 100%; padding: 3px; border-radius: 999px; background: linear-gradient(180deg, #7c560d, #ffe89e, #7c560d); }
     .splash-meter { width: 100%; height: 11px; border-radius: 999px; background: rgba(14, 5, 7, 0.92); overflow: hidden; }
     .splash-meter-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9c6c12, #d4af37 45%, #fff0b8 85%); transition: width 8.5s linear; }
     .splash-status, .splash-pct { color: #ffe89e; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95); }
+    .splash-status { font-size: clamp(12px, 3vw, 15px); letter-spacing: 0.03em; }
 
     .gold-text { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 52%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sans-ui { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -148,7 +149,7 @@
     .seat-close-btn { position: absolute; top: -6px; right: -6px; z-index: 5; width: 18px; height: 18px; border-radius: 999px; border: 1px solid rgba(252, 165, 165, 0.7); background: rgba(127, 29, 29, 0.9); color: #fecaca; font-size: 11px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
     .seat-hands-row { display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex-wrap: nowrap; min-width: 0; width: 100%; }
 
-    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 5px 4px; border-radius: 12px; min-width: 0; flex: 1 1 0; max-width: var(--hand-max-w, 100%); overflow: hidden; transition: box-shadow 0.25s ease, background 0.25s ease; }
+    .hand-box { display: flex; flex-direction: column; align-items: center; padding: 5px 4px; border-radius: 12px; min-width: 0; flex: 1 1 0; max-width: var(--hand-max-w, 100%); overflow: visible; transition: box-shadow 0.25s ease, background 0.25s ease; }
     .player-zone.split-mode .hand-box { padding: 4px 2px; border-radius: 10px; }
     .hand-box.active { background: rgba(212, 175, 55, 0.14); box-shadow: 0 0 0 2px rgba(255, 240, 184, 0.92), 0 0 18px rgba(212, 175, 55, 0.38); }
 
@@ -162,10 +163,11 @@
     .mini-stack { position: relative; width: 58px; height: 44px; margin-bottom: 2px; display: flex; align-items: flex-end; justify-content: center; }
     .mini-disc { position: absolute; left: 50%; width: 32px; height: 32px; border-radius: 999px; border: 2px dashed rgba(255, 255, 255, 0.9); transform: translateX(-50%); box-shadow: 0 3px 7px rgba(0, 0, 0, 0.6); display: inline-flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: 8.5px; font-weight: 900; }
 
-    .hand-meta { display: flex; align-items: center; gap: 2px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; overflow: hidden; }
-    .hand-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-zone.split-mode .hand-badge { font-size: 8px; padding: 1px 4px; }
-    .hand-badge.free-tag { background: rgba(6, 95, 70, 0.9); border-color: #6ee7b7; color: #d1fae5; font-size: 8px; }
+    .hand-meta { display: flex; align-items: center; gap: 2px; margin-top: 4px; flex-wrap: nowrap; justify-content: center; max-width: 100%; }
+    .player-zone.split-mode .hand-meta { flex-wrap: wrap; gap: 2px 3px; }
+    .hand-badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(6, 17, 13, 0.88); color: var(--gold-light); white-space: nowrap; flex-shrink: 0; }
+    .player-zone.split-mode .hand-badge { font-size: 8.5px; padding: 1px 4px; line-height: 1.15; }
+    .hand-badge.free-tag { background: rgba(6, 95, 70, 0.9); border-color: #6ee7b7; color: #d1fae5; font-size: 7.5px; }
     .hand-badge.bust, .hand-badge.lose { background: rgba(127, 29, 29, 0.92); border-color: #fca5a5; color: #fff; }
     .hand-badge.win, .hand-badge.blackjack { background: #d4af37; border-color: #fff3c4; color: #161004; }
     .hand-badge.push { background: #334155; border-color: #cbd5e1; color: #fff; }
@@ -418,6 +420,29 @@
   </div>
 
   <script>
+    const SPLASH_SAYINGS = [
+      'Polishing the brass rails...',
+      'Aces and tens—welcome to the felt.',
+      'Splitting eights never goes out of style.',
+      'Dealer stands on all 17s... usually.',
+      'Stacking clay chips by seat...',
+      'Counting down the shoe, one card at a time.',
+      'Natural 21 pays 3 to 2.',
+      'Double down when the odds whisper yes.',
+      'Never insure a good hand—unless the count says so.',
+      'Warming up the cut card...',
+      'Good cards travel in pairs.',
+      'Checking the hole card for a peek...',
+      'Respect the hard 16.',
+      'Soft 18 is a polite invitation.',
+      'Riffle, cut, slide, repeat.',
+      'Every shoe has a memory.',
+      'Keep your nerve when the dealer shows six.',
+      'Four hands, one table, zero hesitation.',
+      'Setting the velvet just right...',
+      'Your seat is waiting.'
+    ];
+
     const SoundFX = (() => {
       let ctx = null, enabled = true;
       function ensureCtx() { try { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); return ctx; } catch (_) { return null; } }
@@ -620,14 +645,14 @@
       const totalHands = Math.max(1, state.playerHands.length);
       const seatCount = Math.max(1, activeSeatIds.length);
       const frame = document.querySelector('.table-frame');
-      const availW = Math.max(240, (frame ? frame.clientWidth : window.innerWidth) - 20);
+      const availW = Math.max(240, (frame ? frame.clientWidth : window.innerWidth) - 16);
 
-      const gapAllowance = (seatCount - 1) * 6 + (totalHands - seatCount) * 4 + totalHands * 6;
-      const handBudgetW = Math.max(54, Math.floor((availW - gapAllowance) / totalHands));
+      const gapAllowance = (seatCount - 1) * 4 + (totalHands - seatCount) * 3 + totalHands * 4;
+      const handBudgetW = Math.max(64, Math.floor((availW - gapAllowance) / totalHands));
 
       const maxCardsInHand = Math.max(2, ...state.playerHands.map((h) => h.cards.length));
       const baseW = window.innerWidth >= 640 ? 70 : 54;
-      const overlapRatio = totalHands >= 4 ? 0.64 : totalHands >= 2 ? 0.56 : 0.44;
+      const overlapRatio = totalHands >= 4 ? 0.66 : totalHands >= 2 ? 0.58 : 0.44;
 
       const footprintFactor = 1 + (maxCardsInHand - 1) * (1 - overlapRatio);
       const rawCardW = (handBudgetW - 8) / footprintFactor;
@@ -807,7 +832,7 @@
     async function playerHit() { if (state.phase !== 'playing' || state.isBusy) return; state.isBusy = true; updateHUD(); try { const hand = state.playerHands[state.activeHandIdx]; hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); const t = getHandValue(hand.cards).total; if (t > 21) { hand.status = 'bust'; SoundFX.playRake(); renderPlayer(); await sleep(350); await advanceHand(); } else if (t === 21) { hand.status = 'stand'; await sleep(220); await advanceHand(); } } finally { state.isBusy = false; updateHUD(); } }
     async function playerStand() { if (state.phase !== 'playing' || state.isBusy) return; state.isBusy = true; updateHUD(); try { state.playerHands[state.activeHandIdx].status = 'stand'; await advanceHand(); } finally { state.isBusy = false; updateHUD(); } }
     async function playerDouble(isFree = false) { if (state.phase !== 'playing' || state.isBusy) return; const hand = state.playerHands[state.activeHandIdx]; if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'double', handIdx: state.activeHandIdx }); return; } state.isBusy = true; updateHUD(); try { if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); } else hand.freePerk = 'Free 2×'; hand.bet *= 2; SoundFX.playChip(); hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); hand.status = getHandValue(hand.cards).total > 21 ? 'bust' : 'stand'; await sleep(300); await advanceHand(); } finally { state.isBusy = false; updateHUD(); } }
-    async function playerSplit(isFree = false) { if (state.phase !== 'playing' || state.isBusy) return; const hand = state.playerHands[state.activeHandIdx]; if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'split', handIdx: state.activeHandIdx }); return; } state.isBusy = true; updateHUD(); try { if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); } SoundFX.playChip(); const splitAces = hand.cards[0].rank === 'A', moved = hand.cards.pop(), second = { seatId: hand.seatId, cards: [moved], bet: hand.bet, status: splitAces ? 'stand' : 'playing', freePerk: isFree ? 'Free Split' : null }; if (splitAces) hand.status = 'stand'; state.playerHands.splice(state.activeHandIdx + 1, 0, second); hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); await sleep(100); second.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx + 1 }); if (splitAces) { await sleep(350); await advanceHand(); } } finally { state.isBusy = false; updateHUD(); } }
+    async function playerSplit(isFree = false) { if (state.phase !== 'playing' || state.isBusy) return; const hand = state.playerHands[state.activeHandIdx]; if (!isFree && state.balance < hand.bet) { showRewardedAd({ type: 'split', handIdx: state.activeHandIdx }); return; } state.isBusy = true; updateHUD(); try { if (!isFree) { state.balance -= hand.bet; state.stats.wagered += hand.bet; HapticsFX.bet(); } SoundFX.playChip(); const splitAces = hand.cards[0].rank === 'A', moved = hand.cards.pop(), second = { seatId: hand.seatId, cards: [moved], bet: hand.bet, status: splitAces ? 'stand' : 'playing', freePerk: isFree ? 'Free' : null }; if (splitAces) hand.status = 'stand'; state.playerHands.splice(state.activeHandIdx + 1, 0, second); hand.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx }); await sleep(100); second.cards.push(drawCard()); SoundFX.playSlide(); await renderPlayer({ handIdx: state.activeHandIdx + 1 }); if (splitAces) { await sleep(350); await advanceHand(); } } finally { state.isBusy = false; updateHUD(); } }
     async function advanceHand() { const next = state.playerHands.findIndex((h, i) => i > state.activeHandIdx && h.status === 'playing'); if (next !== -1) { state.activeHandIdx = next; renderPlayer(); updateHUD(); } else await runDealer(); }
     async function runDealer() { state.phase = 'dealer'; updateHUD(); revealHoleCard(); await sleep(500); if (state.playerHands.some((h) => h.status === 'stand')) { while (true) { const { total, isSoft } = getHandValue(state.dealerHand); if (!(total < 17 || (total === 17 && isSoft && state.hitSoft17))) break; state.dealerHand.push(drawCard()); SoundFX.playSlide(); await renderDealer(true); await sleep(320); } } settleRound(); }
     function settleRound() {
@@ -933,6 +958,15 @@
       document.querySelectorAll('.modal-close').forEach((btn) => btn.addEventListener('click', () => { document.getElementById('modal-settings').classList.add('hidden'); document.getElementById('modal-strategy').classList.add('hidden'); }));
     }
 
+    function pickRandomSplashSayings(count = 4) {
+      const pool = SPLASH_SAYINGS.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, Math.min(count, pool.length));
+    }
+
     function dismissSplashNow() {
       if (splashDismissed) return; splashDismissed = true;
       splashTimers.forEach(clearTimeout); clearTimeout(splashSafetyTimer); clearInterval(splashPctInterval);
@@ -944,9 +978,15 @@
       const splash = document.getElementById('splash-screen'), fill = document.getElementById('splash-meter-fill'), status = document.getElementById('splash-status'), pctEl = document.getElementById('splash-pct');
       if (!splash) return;
       const loadDuration = 8500, startTime = Date.now();
+      const lines = pickRandomSplashSayings(4);
+      if (status && lines[0]) status.textContent = lines[0];
       requestAnimationFrame(() => requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; }));
       splashPctInterval = setInterval(() => { if (splashDismissed) return; const pct = Math.min(100, Math.round(((Date.now() - startTime) / loadDuration) * 100)); if (pctEl) pctEl.textContent = `— ${pct}% —`; if (pct >= 100) clearInterval(splashPctInterval); }, 80);
-      [[2000, 'Stacking clay chips by seat...'], [4300, 'Shuffling the Six-Deck Royal Shoe...'], [6600, 'Preparing your seat at the table...']].forEach(([ms, text]) => splashTimers.push(setTimeout(() => { if (status && !splashDismissed) status.textContent = text; }, ms)));
+      const cueTimes = [2100, 4400, 6600];
+      lines.slice(1).forEach((text, idx) => {
+        const ms = cueTimes[idx] ?? (2100 + idx * 2100);
+        splashTimers.push(setTimeout(() => { if (status && !splashDismissed) status.textContent = text; }, ms));
+      });
       splashTimers.push(setTimeout(dismissSplashNow, loadDuration + 250));
       splashSafetyTimer = setTimeout(dismissSplashNow, 10500);
     }

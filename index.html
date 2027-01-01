@@ -140,7 +140,6 @@
 
     .insurance-panel { position: relative; z-index: 45; background: rgba(6, 17, 13, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.72); border-radius: 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
-    /* Player zone & split hand layout */
     .player-zone { display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: 8px; min-height: 108px; padding: 6px 6px 12px; margin-bottom: 0; width: 100%; max-width: 100%; overflow: visible; }
     .player-zone.split-mode { gap: 4px; padding: 6px 2px 12px; }
     @media (min-width: 640px) { .player-zone { gap: 14px; min-height: 128px; padding: 6px 8px 14px; } }
@@ -209,7 +208,7 @@
     .strategy-popover { margin-top: 6px; background: rgba(4, 13, 10, 0.94); border: 1px solid rgba(212, 175, 55, 0.65); border-radius: 12px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .strategy-tag { background: #d4af37; color: #161004; font-size: 10px; font-weight: 900; padding: 1px 7px; border-radius: 5px; text-transform: uppercase; }
 
-    .fireworks-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 70; pointer-events: none; }
+    .fireworks-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 70; pointer-events: none; }
     .outcome-banner { position: fixed; top: 48%; left: 50%; transform: translate(-50%, -50%); z-index: 75; pointer-events: none; background: rgba(4, 13, 9, 0.94); border: 2px solid var(--gold-light); border-radius: 18px; padding: 14px 26px; text-align: center; min-width: 220px; }
     .outcome-title { font-size: 24px; font-weight: 700; } .outcome-sub { margin-top: 3px; font-size: 14px; font-weight: 700; color: #6ee7b7; }
     .shuffle-toast { position: fixed; top: max(56px, calc(env(safe-area-inset-top) + 48px)); left: 50%; transform: translateX(-50%); z-index: 80; background: rgba(4, 13, 9, 0.94); border: 1px solid var(--gold-main); color: var(--gold-light); padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; }
@@ -462,21 +461,98 @@
     })();
 
     const FireworksFX = (() => {
-      const PALETTE = ['#fff0b8', '#d4af37', '#34d399', '#ef4444', '#fde68a'];
+      const PALETTE = ['#fff0b8', '#d4af37', '#34d399', '#ef4444', '#fde68a', '#38bdf8'];
       let rafId = null, particles = [], timers = [];
-      function spawnBurst(x, y) { for (let i = 0; i < 36; i++) { const a = (Math.PI * 2 * i) / 36, s = 1.8 + Math.random() * 4.5; particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, color: PALETTE[i % PALETTE.length], alpha: 1, decay: 0.018, size: 2.2 }); } }
+
+      function stop() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        timers.forEach(clearTimeout);
+        timers = [];
+        particles = [];
+        const canvas = document.getElementById('fireworks-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
+          canvas.classList.add('hidden');
+        }
+      }
+
+      function spawnBurst(x, y, dpr) {
+        for (let i = 0; i < 44; i++) {
+          const a = (Math.PI * 2 * i) / 44 + (Math.random() - 0.5) * 0.14;
+          const s = 2.2 + Math.random() * 5.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * s * dpr,
+            vy: (Math.sin(a) * s - 1.2) * dpr,
+            color: PALETTE[i % PALETTE.length],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.008,
+            size: (3 + Math.random() * 2.2) * dpr
+          });
+        }
+      }
+
       function launch() {
-        const canvas = document.getElementById('fireworks-canvas'); if (!canvas) return;
-        if (rafId) cancelAnimationFrame(rafId); timers.forEach(clearTimeout); timers = [];
-        canvas.width = window.innerWidth; canvas.height = window.innerHeight; canvas.classList.remove('hidden'); particles = [];
-        [0.3, 0.5, 0.7].forEach((rx, idx) => timers.push(setTimeout(() => spawnBurst(canvas.width * rx, canvas.height * 0.32), idx * 220)));
-        const step = () => { const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.alpha -= p.decay; if (p.alpha <= 0) { particles.splice(i, 1); continue; } ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); } if (particles.length > 0) rafId = requestAnimationFrame(step); else { canvas.classList.add('hidden'); rafId = null; } };
+        const canvas = document.getElementById('fireworks-canvas');
+        if (!canvas) return;
+        stop();
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        canvas.classList.remove('hidden');
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        [0.25, 0.5, 0.75].forEach((rx, idx) => {
+          spawnBurst(w * rx * dpr, h * (0.28 + (idx % 2) * 0.07) * dpr, dpr);
+          if (idx > 0) {
+            timers.push(setTimeout(() => {
+              spawnBurst(w * (1 - rx) * dpr, h * 0.24 * dpr, dpr);
+            }, idx * 240));
+          }
+        });
+
+        const step = () => {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.09 * dpr;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.globalAlpha = 1;
+          if (particles.length > 0 || timers.length > 0) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            stop();
+          }
+        };
+
         rafId = requestAnimationFrame(step);
       }
-      return { launch };
+
+      return { launch, stop };
     })();
 
-    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-9809233364287317/6564027312'; //
+    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-9809233364287317/6564027312';
     const SUITS = [{ sym: '♠', color: 'black' }, { sym: '♥', color: 'red' }, { sym: '♦', color: 'red' }, { sym: '♣', color: 'black' }];
     const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
     const CHIP_DENOMS = [10000000, 5000000, 1000000, 500000, 100000, 25000, 5000, 1000, 500, 100, 25, 5];
@@ -495,7 +571,7 @@
       playerHands: [], activeHandIdx: 0, phase: 'betting', isBusy: false, adLoading: false, pendingAdContext: null
     };
 
-    let bannerTimer = null, simAdInterval = null, toastTimer = null, wasSoundEnabledBeforeAd = true, renderGeneration = 0;
+    let bannerTimer = null, roundResetTimer = null, simAdInterval = null, toastTimer = null, wasSoundEnabledBeforeAd = true, renderGeneration = 0;
     let activeChipDrag = null, hoverSeatId = null, suppressNextChipClick = false, splashDismissed = false;
     let splashTimers = [], splashPctInterval = null, splashSafetyTimer = null;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -792,6 +868,8 @@
     async function dealRound() {
       const fundedSeats = state.seats.filter((s) => s.open && s.bet > 0);
       if (state.phase !== 'betting' || state.isBusy || !fundedSeats.length) return;
+      clearTimeout(roundResetTimer);
+      FireworksFX.stop();
       state.isBusy = true; state.hintVisible = false;
       try {
         await ensureShoe();
@@ -873,7 +951,22 @@
       if (net > 0) { SoundFX.playWin(false); HapticsFX.win(); showBanner('YOU WIN!', `+${fmt(net)}`); } else if (net < 0) { SoundFX.playRake(); showBanner('DEALER WINS', `-${fmt(Math.abs(net))}`); } else { SoundFX.playPush(); showBanner('PUSH', 'Bet Returned'); }
       finishRound();
     }
-    function finishRound() { saveGame(); state.phase = 'resolved'; updateHUD(); setTimeout(() => { state.phase = 'betting'; state.playerHands = []; state.dealerHand = []; state.dealerHoleRevealed = false; state.hintVisible = false; renderDealer(); renderPlayer(); updateHUD(); }, 2000); }
+    function finishRound() {
+      saveGame();
+      state.phase = 'resolved';
+      updateHUD();
+      clearTimeout(roundResetTimer);
+      roundResetTimer = setTimeout(() => {
+        state.phase = 'betting';
+        state.playerHands = [];
+        state.dealerHand = [];
+        state.dealerHoleRevealed = false;
+        state.hintVisible = false;
+        renderDealer();
+        renderPlayer();
+        updateHUD();
+      }, 2000);
+    }
 
     function updateAdModalCopy(ctx = null) {
       const titleEl = document.getElementById('ad-status-title'), descEl = document.getElementById('ad-reward-desc');
@@ -934,7 +1027,8 @@
       };
       window.addEventListener('pointerup', (e) => finishDrag(e, false));
       window.addEventListener('pointercancel', (e) => finishDrag(e, true));
-      window.addEventListener('blur', clearActiveChipDrag);
+      window.addEventListener('blur', () => { clearActiveChipDrag(); FireworksFX.stop(); });
+      window.addEventListener('pagehide', FireworksFX.stop);
     }
 
     function bindEvents() {

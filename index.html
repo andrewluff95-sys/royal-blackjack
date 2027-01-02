@@ -30,6 +30,17 @@
       --card-back-accent: rgba(212, 175, 55, 0.72);
       --card-back-pattern: rgba(212, 175, 55, 0.18);
       --card-back-emblem: rgba(255, 232, 158, 0.88);
+      --suit-spade: #0f172a;
+      --suit-heart: #c81e1e;
+      --suit-diamond: #c81e1e;
+      --suit-club: #0f172a;
+    }
+
+    body[data-face-deck="four-color"] {
+      --suit-spade: #0f172a;
+      --suit-heart: #dc2626;
+      --suit-diamond: #2563eb;
+      --suit-club: #15803d;
     }
 
     /* 20 Felt Themes */
@@ -164,7 +175,10 @@
     .card-slot.flipped .card-inner { transform: rotateY(180deg); }
     .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; overflow: hidden; }
     .card-front { background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid #cbd5e1; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-front.red { color: #c81e1e; } .card-front.black { color: #0f172a; }
+    .card-front.suit-♠ { color: var(--suit-spade); }
+    .card-front.suit-♥ { color: var(--suit-heart); }
+    .card-front.suit-♦ { color: var(--suit-diamond); }
+    .card-front.suit-♣ { color: var(--suit-club); }
     .card-corner { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; font-weight: 800; }
     .card-corner.bottom { align-items: flex-end; transform: rotate(180deg); }
     .card-rank { font-size: var(--rank-fs, 11px); } .card-suit-sm { font-size: var(--suit-fs, 9px); } .card-pip { text-align: center; font-size: var(--pip-fs, 24px); line-height: 1; }
@@ -260,7 +274,7 @@
     .shuffle-toast { position: fixed; top: max(56px, calc(env(safe-area-inset-top) + 48px)); left: 50%; transform: translateX(-50%); z-index: 80; background: rgba(4, 13, 9, 0.94); border: 1px solid var(--gold-main); color: var(--gold-light); padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal-card { width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--panel-border); border-radius: 22px; padding: 18px 20px; }
+    .modal-card { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--panel-border); border-radius: 22px; padding: 18px 20px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .modal-title { margin: 0; font-size: 20px; }
     .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
@@ -271,7 +285,17 @@
     .glossary-table th { color: var(--gold-light); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
     .glossary-term { color: #ffe89e; font-weight: 800; white-space: nowrap; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+    .setting-block { display: block; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+    .setting-block-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .setting-name { font-size: 13px; font-weight: 700; } .setting-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 196px; overflow-y: auto; padding-right: 2px; }
+    @media (min-width: 480px) { .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .swatch-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 5px 8px; color: var(--text-main); font-size: 11.5px; font-weight: 700; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .swatch-item:hover { border-color: rgba(255, 240, 184, 0.55); background: rgba(255, 255, 255, 0.07); }
+    .swatch-item.selected { border-color: var(--gold-light); background: rgba(212, 175, 55, 0.18); box-shadow: 0 0 0 1px rgba(255, 240, 184, 0.45); }
+    .swatch-sample { width: 26px; height: 20px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.45); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; line-height: 1; }
+    .swatch-pips { display: inline-flex; align-items: center; gap: 2px; background: #f8fafc; border-radius: 6px; padding: 3px 6px; border: 1px solid rgba(15, 23, 42, 0.25); font-size: 12px; font-weight: 900; line-height: 1; }
+    .face-deck-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
     .ledger-cell { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(212, 175, 55, 0.24); border-radius: 10px; padding: 8px 6px; text-align: center; }
     .ledger-label { font-size: 9px; text-transform: uppercase; color: var(--text-muted); }
@@ -283,7 +307,7 @@
     .hidden { display: none !important; }
   </style>
 </head>
-<body data-theme="emerald" data-bg="velvet" data-card-theme="crimson">
+<body data-theme="emerald" data-bg="velvet" data-card-theme="crimson" data-face-deck="classic">
   <div id="splash-screen" class="splash-screen">
     <div class="splash-overlay">
       <div class="splash-bottom-ui">
@@ -473,81 +497,39 @@
       <div class="setting-row"><div><div class="setting-name">Dealer Soft 17 Rule</div></div><button id="toggle-h17" type="button" class="btn-action">S17</button></div>
       <div class="setting-row"><div><div class="setting-name">Live Strategy Hint</div><div class="setting-desc">Independent play-phase move recommendations</div></div><button id="toggle-live-hint-modal" type="button" class="btn-action">Off</button></div>
       <div class="setting-row"><div><div class="setting-name">Hi-Lo Card Counter</div><div class="setting-desc">Independent RC/TC badges &amp; 1% bankroll spread</div></div><button id="toggle-card-count" type="button" class="btn-action">Off</button></div>
-      <div class="setting-row">
-        <label for="select-bg" class="setting-name">Room Backdrop (20)</label>
-        <select id="select-bg" class="setting-select">
-          <option value="velvet">Velvet</option>
-          <option value="vegas">Vegas</option>
-          <option value="artdeco">Art Deco</option>
-          <option value="mahogany">Mahogany</option>
-          <option value="carpet">Carpet</option>
-          <option value="marble">Marble</option>
-          <option value="montecarlo">Monte Carlo</option>
-          <option value="macau">Macau</option>
-          <option value="penthouse">Penthouse</option>
-          <option value="rooftop">Rooftop</option>
-          <option value="speakeasy">Speakeasy</option>
-          <option value="glacier">Glacier</option>
-          <option value="sunset">Sunset</option>
-          <option value="cyberpunk">Cyberpunk</option>
-          <option value="emerald-lounge">Emerald Lounge</option>
-          <option value="obsidian-gold">Obsidian Gold</option>
-          <option value="walnut">Walnut</option>
-          <option value="slate-loft">Slate Loft</option>
-          <option value="aurora">Aurora</option>
-          <option value="sandstone">Sandstone</option>
-        </select>
+
+      <div class="setting-block">
+        <div class="setting-block-head">
+          <div class="setting-name">Card Faces (Poker Style)</div>
+          <span id="face-deck-label" style="font-size:11px;color:#ffe89e;font-weight:700;">Classic</span>
+        </div>
+        <div class="face-deck-options">
+          <button id="btn-face-classic" type="button" class="swatch-item selected" data-face-deck="classic">
+            <span class="swatch-pips"><span style="color:#0f172a;">♠</span><span style="color:#c81e1e;">♥</span><span style="color:#c81e1e;">♦</span><span style="color:#0f172a;">♣</span></span>
+            <span>Classic (2-Color)</span>
+          </button>
+          <button id="btn-face-four-color" type="button" class="swatch-item" data-face-deck="four-color">
+            <span class="swatch-pips"><span style="color:#0f172a;">♠</span><span style="color:#dc2626;">♥</span><span style="color:#2563eb;">♦</span><span style="color:#15803d;">♣</span></span>
+            <span>4-Color Deck</span>
+          </button>
+        </div>
       </div>
-      <div class="setting-row">
-        <label for="select-theme" class="setting-name">Felt Color (20)</label>
-        <select id="select-theme" class="setting-select">
-          <option value="emerald">Emerald</option>
-          <option value="crimson">Crimson</option>
-          <option value="navy">Navy</option>
-          <option value="teal">Teal</option>
-          <option value="purple">Royal Purple</option>
-          <option value="obsidian">Obsidian</option>
-          <option value="sapphire">Sapphire</option>
-          <option value="jade">Jade</option>
-          <option value="burgundy">Burgundy</option>
-          <option value="forest">Forest</option>
-          <option value="espresso">Espresso</option>
-          <option value="slate">Slate</option>
-          <option value="cobalt">Cobalt</option>
-          <option value="plum">Plum</option>
-          <option value="olive">Olive</option>
-          <option value="copper">Copper</option>
-          <option value="midnight-blue">Midnight Blue</option>
-          <option value="rose">Rose</option>
-          <option value="charcoal">Charcoal</option>
-          <option value="amethyst">Amethyst</option>
-        </select>
+
+      <div class="setting-block">
+        <div class="setting-block-head"><div class="setting-name">Room Backdrop (20)</div><span id="bg-selected-name" style="font-size:11px;color:#ffe89e;font-weight:700;">Velvet</span></div>
+        <div id="swatch-grid-bg" class="swatch-grid"></div>
       </div>
-      <div class="setting-row">
-        <label for="select-card-theme" class="setting-name">Card Backs (20)</label>
-        <select id="select-card-theme" class="setting-select">
-          <option value="crimson">Crimson</option>
-          <option value="navy">Navy</option>
-          <option value="midnight">Midnight</option>
-          <option value="emerald">Emerald</option>
-          <option value="obsidian">Obsidian</option>
-          <option value="ivory">Ivory</option>
-          <option value="royal-purple">Royal Purple</option>
-          <option value="gold-foil">Gold Foil</option>
-          <option value="silver">Silver</option>
-          <option value="cobalt">Cobalt</option>
-          <option value="teal">Teal</option>
-          <option value="coral">Coral</option>
-          <option value="bronze">Bronze</option>
-          <option value="forest">Forest</option>
-          <option value="burgundy">Burgundy</option>
-          <option value="slate">Slate</option>
-          <option value="champagne">Champagne</option>
-          <option value="magenta">Magenta</option>
-          <option value="ice">Ice</option>
-          <option value="onyx">Onyx</option>
-        </select>
+
+      <div class="setting-block">
+        <div class="setting-block-head"><div class="setting-name">Felt Color (20)</div><span id="theme-selected-name" style="font-size:11px;color:#ffe89e;font-weight:700;">Emerald</span></div>
+        <div id="swatch-grid-theme" class="swatch-grid"></div>
       </div>
+
+      <div class="setting-block">
+        <div class="setting-block-head"><div class="setting-name">Card Backs (20)</div><span id="card-theme-selected-name" style="font-size:11px;color:#ffe89e;font-weight:700;">Crimson</span></div>
+        <div id="swatch-grid-card-theme" class="swatch-grid"></div>
+      </div>
+
       <div class="setting-row"><label for="select-decks" class="setting-name">Shoe Decks</label><select id="select-decks" class="setting-select"><option value="1">1 Deck</option><option value="2">2 Decks</option><option value="4">4 Decks</option><option value="6" selected>6 Decks</option></select></div>
       <div class="setting-row" style="display:block;">
         <div style="display:flex;justify-content:space-between;"><span class="setting-name">Session Ledger</span><span id="ledger-record-summary" style="font-size:11px;color:#ffe89e;">W:0 L:0 P:0</span></div>
@@ -598,6 +580,75 @@
       'Four hands, one table, zero hesitation.',
       'Setting the velvet just right...',
       'Your seat is waiting.'
+    ];
+
+    const BG_OPTIONS = [
+      { value: 'velvet', label: 'Velvet', sample: 'linear-gradient(135deg, #8f1433, #360411)' },
+      { value: 'vegas', label: 'Vegas', sample: 'linear-gradient(135deg, #ff00aa, #0d0629 55%, #00eeff)' },
+      { value: 'artdeco', label: 'Art Deco', sample: 'linear-gradient(135deg, #16332d, #d4af37)' },
+      { value: 'mahogany', label: 'Mahogany', sample: 'linear-gradient(135deg, #6e3116, #331307)' },
+      { value: 'carpet', label: 'Carpet', sample: 'linear-gradient(135deg, #8a1026, #520816)' },
+      { value: 'marble', label: 'Marble', sample: 'linear-gradient(135deg, #273245, #141a24)' },
+      { value: 'montecarlo', label: 'Monte Carlo', sample: 'linear-gradient(135deg, #132f4d, #050d17)' },
+      { value: 'macau', label: 'Macau', sample: 'linear-gradient(135deg, #5c0e0e, #ffc400)' },
+      { value: 'penthouse', label: 'Penthouse', sample: 'linear-gradient(135deg, #38bdf8, #0f172a)' },
+      { value: 'rooftop', label: 'Rooftop', sample: 'linear-gradient(135deg, #3b1d5e, #090714)' },
+      { value: 'speakeasy', label: 'Speakeasy', sample: 'linear-gradient(135deg, #a87946, #17120c)' },
+      { value: 'glacier', label: 'Glacier', sample: 'linear-gradient(135deg, #bae6fd, #082f49)' },
+      { value: 'sunset', label: 'Sunset', sample: 'linear-gradient(135deg, #9a3412, #831843 55%, #1e1b4b)' },
+      { value: 'cyberpunk', label: 'Cyberpunk', sample: 'linear-gradient(135deg, #00ffff, #17042e 55%, #ff00aa)' },
+      { value: 'emerald-lounge', label: 'Emerald Lounge', sample: 'linear-gradient(135deg, #34d399, #022c22)' },
+      { value: 'obsidian-gold', label: 'Obsidian Gold', sample: 'linear-gradient(135deg, #26221b, #d4af37)' },
+      { value: 'walnut', label: 'Walnut', sample: 'linear-gradient(135deg, #78482a, #21120c)' },
+      { value: 'slate-loft', label: 'Slate Loft', sample: 'linear-gradient(135deg, #334155, #0f172a)' },
+      { value: 'aurora', label: 'Aurora', sample: 'linear-gradient(135deg, #10b981, #8b5cf6)' },
+      { value: 'sandstone', label: 'Sandstone', sample: 'linear-gradient(135deg, #f5deb3, #33261b)' }
+    ];
+
+    const THEME_OPTIONS = [
+      { value: 'emerald', label: 'Emerald', sample: 'radial-gradient(circle, #166343, #051c12)' },
+      { value: 'crimson', label: 'Crimson', sample: 'radial-gradient(circle, #7a1b2b, #24050a)' },
+      { value: 'navy', label: 'Navy', sample: 'radial-gradient(circle, #163d6e, #050f1e)' },
+      { value: 'teal', label: 'Teal', sample: 'radial-gradient(circle, #115e63, #03191b)' },
+      { value: 'purple', label: 'Royal Purple', sample: 'radial-gradient(circle, #4e2269, #15061f)' },
+      { value: 'obsidian', label: 'Obsidian', sample: 'radial-gradient(circle, #2b2f36, #08090b)' },
+      { value: 'sapphire', label: 'Sapphire', sample: 'radial-gradient(circle, #144d8f, #041226)' },
+      { value: 'jade', label: 'Jade', sample: 'radial-gradient(circle, #1b6b50, #051c14)' },
+      { value: 'burgundy', label: 'Burgundy', sample: 'radial-gradient(circle, #5e172c, #1a040a)' },
+      { value: 'forest', label: 'Forest', sample: 'radial-gradient(circle, #1e4d2b, #061209)' },
+      { value: 'espresso', label: 'Espresso', sample: 'radial-gradient(circle, #4a3022, #120a06)' },
+      { value: 'slate', label: 'Slate', sample: 'radial-gradient(circle, #3b4b5c, #10161c)' },
+      { value: 'cobalt', label: 'Cobalt', sample: 'radial-gradient(circle, #1e3a8a, #060d26)' },
+      { value: 'plum', label: 'Plum', sample: 'radial-gradient(circle, #581c4f, #170514)' },
+      { value: 'olive', label: 'Olive', sample: 'radial-gradient(circle, #424f24, #121708)' },
+      { value: 'copper', label: 'Copper', sample: 'radial-gradient(circle, #6e351a, #1c0b04)' },
+      { value: 'midnight-blue', label: 'Midnight Blue', sample: 'radial-gradient(circle, #162447, #050812)' },
+      { value: 'rose', label: 'Rose', sample: 'radial-gradient(circle, #782742, #210710)' },
+      { value: 'charcoal', label: 'Charcoal', sample: 'radial-gradient(circle, #37373a, #0d0d0f)' },
+      { value: 'amethyst', label: 'Amethyst', sample: 'radial-gradient(circle, #3b1d7a, #0e0524)' }
+    ];
+
+    const CARD_THEME_OPTIONS = [
+      { value: 'crimson', label: 'Crimson', sample: 'linear-gradient(135deg, #8a1c1c, #450909)', fg: '#ffe89e' },
+      { value: 'navy', label: 'Navy', sample: 'linear-gradient(135deg, #1d3c78, #0b1836)', fg: '#f7eac0' },
+      { value: 'midnight', label: 'Midnight', sample: 'linear-gradient(135deg, #1f242c, #07080a)', fg: '#fff3c4' },
+      { value: 'emerald', label: 'Emerald', sample: 'linear-gradient(135deg, #0f5438, #042116)', fg: '#fff0b8' },
+      { value: 'obsidian', label: 'Obsidian', sample: 'linear-gradient(135deg, #2d2629, #110d0f)', fg: '#f5d2c5' },
+      { value: 'ivory', label: 'Ivory', sample: 'linear-gradient(135deg, #fbf4e4, #e8d8b7)', fg: '#7a1c24' },
+      { value: 'royal-purple', label: 'Royal Purple', sample: 'linear-gradient(135deg, #581c87, #2e1065)', fg: '#fef08a' },
+      { value: 'gold-foil', label: 'Gold Foil', sample: 'linear-gradient(135deg, #fde047, #a16207)', fg: '#18181b' },
+      { value: 'silver', label: 'Silver', sample: 'linear-gradient(135deg, #e2e8f0, #64748b)', fg: '#0f172a' },
+      { value: 'cobalt', label: 'Cobalt', sample: 'linear-gradient(135deg, #2563eb, #1e3a8a)', fg: '#ffffff' },
+      { value: 'teal', label: 'Teal', sample: 'linear-gradient(135deg, #0d9488, #115e59)', fg: '#fef3c7' },
+      { value: 'coral', label: 'Coral', sample: 'linear-gradient(135deg, #fb7185, #be123c)', fg: '#fff1f2' },
+      { value: 'bronze', label: 'Bronze', sample: 'linear-gradient(135deg, #b45309, #451a03)', fg: '#fde68a' },
+      { value: 'forest', label: 'Forest', sample: 'linear-gradient(135deg, #166534, #052e16)', fg: '#dcfce7' },
+      { value: 'burgundy', label: 'Burgundy', sample: 'linear-gradient(135deg, #9f1239, #4c0519)', fg: '#fecdd3' },
+      { value: 'slate', label: 'Slate', sample: 'linear-gradient(135deg, #475569, #1e293b)', fg: '#f1f5f9' },
+      { value: 'champagne', label: 'Champagne', sample: 'linear-gradient(135deg, #f3e5ab, #c8a962)', fg: '#422006' },
+      { value: 'magenta', label: 'Magenta', sample: 'linear-gradient(135deg, #c026d3, #701a75)', fg: '#fae8ff' },
+      { value: 'ice', label: 'Ice', sample: 'linear-gradient(135deg, #e0f2fe, #7dd3fc)', fg: '#0c4a6e' },
+      { value: 'onyx', label: 'Onyx', sample: 'linear-gradient(135deg, #27272a, #09090b)', fg: '#f4f4f5' }
     ];
 
     const SoundFX = (() => {
@@ -710,7 +761,7 @@
       return { launch, stop };
     })();
 
-    const STORAGE_KEY = 'royal_blackjack_fullscreen_v7', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-9809233364287317/6564027312';
+    const STORAGE_KEY = 'royal_blackjack_fullscreen_v8', REWARD_AMOUNT = 1000, ADMOB_REWARDED_ID = 'ca-app-pub-9809233364287317/6564027312';
     const SUITS = [{ sym: '♠', color: 'black' }, { sym: '♥', color: 'red' }, { sym: '♦', color: 'red' }, { sym: '♣', color: 'black' }];
     const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
     const CHIP_DENOMS = [10000000, 5000000, 1000000, 500000, 100000, 25000, 5000, 1000, 500, 100, 25, 5];
@@ -719,7 +770,7 @@
     const state = {
       balance: 1000, stats: { wins: 0, losses: 0, pushes: 0, wagered: 0, won: 0, lost: 0 },
       hitSoft17: false, autoLiveHint: false, hintVisible: false, cardCounting: false, runningCount: 0,
-      theme: 'emerald', bg: 'velvet', cardTheme: 'crimson', numDecks: 6,
+      theme: 'emerald', bg: 'velvet', cardTheme: 'crimson', faceDeck: 'classic', numDecks: 6,
       seats: [
         { id: 0, label: 'Left', open: false, bet: 0, betChips: [], lastBet: 0 },
         { id: 1, label: 'Center', open: true, bet: 0, betChips: [], lastBet: 0 },
@@ -753,18 +804,62 @@
         if (typeof d.theme === 'string') state.theme = d.theme;
         if (typeof d.bg === 'string') state.bg = d.bg;
         if (typeof d.cardTheme === 'string') state.cardTheme = d.cardTheme;
+        if (d.faceDeck === 'classic' || d.faceDeck === 'four-color') state.faceDeck = d.faceDeck;
         if (typeof d.numDecks === 'number') { state.numDecks = d.numDecks; NUM_DECKS = d.numDecks; TOTAL_CARDS = NUM_DECKS * 52; RESHUFFLE_AT = Math.floor(TOTAL_CARDS * 0.25); }
         if (Array.isArray(d.openSeats) && d.openSeats.length === 3) state.seats.forEach((s, i) => { s.open = i === 1 ? true : Boolean(d.openSeats[i]); });
         if (typeof d.sound === 'boolean') SoundFX.setEnabled(d.sound);
         if (typeof d.vibration === 'boolean') HapticsFX.setEnabled(d.vibration);
       } catch (_) {}
     }
-    function saveGame() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ balance: state.balance, stats: state.stats, hitSoft17: state.hitSoft17, autoLiveHint: state.autoLiveHint, cardCounting: state.cardCounting, theme: state.theme, bg: state.bg, cardTheme: state.cardTheme, numDecks: state.numDecks, openSeats: state.seats.map((s) => s.open), sound: SoundFX.isEnabled(), vibration: HapticsFX.isEnabled() })); } catch (_) {} }
+    function saveGame() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ balance: state.balance, stats: state.stats, hitSoft17: state.hitSoft17, autoLiveHint: state.autoLiveHint, cardCounting: state.cardCounting, theme: state.theme, bg: state.bg, cardTheme: state.cardTheme, faceDeck: state.faceDeck, numDecks: state.numDecks, openSeats: state.seats.map((s) => s.open), sound: SoundFX.isEnabled(), vibration: HapticsFX.isEnabled() })); } catch (_) {} }
+
+    function renderSwatchGrids() {
+      const bgGrid = document.getElementById('swatch-grid-bg');
+      const themeGrid = document.getElementById('swatch-grid-theme');
+      const cardGrid = document.getElementById('swatch-grid-card-theme');
+
+      bgGrid.innerHTML = BG_OPTIONS.map((opt) => `
+        <button type="button" class="swatch-item${state.bg === opt.value ? ' selected' : ''}" data-pick-bg="${opt.value}">
+          <span class="swatch-sample" style="background:${opt.sample};"></span>
+          <span>${opt.label}</span>
+        </button>
+      `).join('');
+
+      themeGrid.innerHTML = THEME_OPTIONS.map((opt) => `
+        <button type="button" class="swatch-item${state.theme === opt.value ? ' selected' : ''}" data-pick-theme="${opt.value}">
+          <span class="swatch-sample" style="background:${opt.sample};"></span>
+          <span>${opt.label}</span>
+        </button>
+      `).join('');
+
+      cardGrid.innerHTML = CARD_THEME_OPTIONS.map((opt) => `
+        <button type="button" class="swatch-item${state.cardTheme === opt.value ? ' selected' : ''}" data-pick-card-theme="${opt.value}">
+          <span class="swatch-sample" style="background:${opt.sample};color:${opt.fg};">♠</span>
+          <span>${opt.label}</span>
+        </button>
+      `).join('');
+
+      const bgLabel = BG_OPTIONS.find((o) => o.value === state.bg)?.label || state.bg;
+      const themeLabel = THEME_OPTIONS.find((o) => o.value === state.theme)?.label || state.theme;
+      const cardLabel = CARD_THEME_OPTIONS.find((o) => o.value === state.cardTheme)?.label || state.cardTheme;
+      document.getElementById('bg-selected-name').textContent = bgLabel;
+      document.getElementById('theme-selected-name').textContent = themeLabel;
+      document.getElementById('card-theme-selected-name').textContent = cardLabel;
+
+      const isFourColor = state.faceDeck === 'four-color';
+      document.getElementById('face-deck-label').textContent = isFourColor ? '4-Color' : 'Classic';
+      document.getElementById('btn-face-classic').classList.toggle('selected', !isFourColor);
+      document.getElementById('btn-face-four-color').classList.toggle('selected', isFourColor);
+    }
+
     function applyThemes() {
-      document.body.setAttribute('data-theme', state.theme); document.body.setAttribute('data-bg', state.bg); document.body.setAttribute('data-card-theme', state.cardTheme);
+      document.body.setAttribute('data-theme', state.theme);
+      document.body.setAttribute('data-bg', state.bg);
+      document.body.setAttribute('data-card-theme', state.cardTheme);
+      document.body.setAttribute('data-face-deck', state.faceDeck);
       document.body.classList.toggle('show-card-count', state.cardCounting);
-      document.getElementById('select-bg').value = state.bg; document.getElementById('select-theme').value = state.theme;
-      document.getElementById('select-card-theme').value = state.cardTheme; document.getElementById('select-decks').value = String(state.numDecks);
+      document.getElementById('select-decks').value = String(state.numDecks);
+      renderSwatchGrids();
     }
 
     function getHiLoValue(card) { if (!card) return 0; if (['2', '3', '4', '5', '6'].includes(card.rank)) return 1; if (['7', '8', '9'].includes(card.rank)) return 0; return -1; }
@@ -832,7 +927,6 @@
       const matchBtn = document.getElementById('btn-match-bet');
       document.querySelectorAll('#play-controls button').forEach((b) => b.classList.remove('strategy-recommended'));
 
-      // Independent Card Counting bet-spread popover during betting phase
       if (state.phase === 'betting') {
         matchBtn.classList.add('hidden');
         if (!state.cardCounting) { pop.classList.add('hidden'); return; }
@@ -849,7 +943,6 @@
         return;
       }
 
-      // Independent Live Hint (or manual Hint button) during play phase
       matchBtn.classList.add('hidden');
       if (state.phase !== 'playing' || !state.playerHands[state.activeHandIdx]) { pop.classList.add('hidden'); return; }
       const rec = getStrategyRecommendation(state.playerHands[state.activeHandIdx]);
@@ -887,7 +980,7 @@
       const slot = document.createElement('div');
       slot.className = `card-slot${hidden ? ' flipped' : ''}${overlap ? ' overlap' : ''}`;
       const hiLo = getHiLoValue(card), hiLoClass = hiLo > 0 ? 'pos' : hiLo < 0 ? 'neg' : 'zero';
-      slot.innerHTML = `<div class="card-inner"><div class="card-face card-front ${card.color}"><span class="card-count-badge ${hiLoClass}">${hiLo > 0 ? '+1' : hiLo}</span><div class="card-corner"><span class="card-rank">${card.rank}</span><span class="card-suit-sm">${card.suit}</span></div><div class="card-pip">${card.suit}</div><div class="card-corner bottom"><span class="card-rank">${card.rank}</span><span class="card-suit-sm">${card.suit}</span></div></div><div class="card-face card-back"><div class="card-back-inner">♠</div></div></div>`;
+      slot.innerHTML = `<div class="card-inner"><div class="card-face card-front suit-${card.suit}"><span class="card-count-badge ${hiLoClass}">${hiLo > 0 ? '+1' : hiLo}</span><div class="card-corner"><span class="card-rank">${card.rank}</span><span class="card-suit-sm">${card.suit}</span></div><div class="card-pip">${card.suit}</div><div class="card-corner bottom"><span class="card-rank">${card.rank}</span><span class="card-suit-sm">${card.suit}</span></div></div><div class="card-face card-back"><div class="card-back-inner">♠</div></div></div>`;
       return slot;
     }
 
@@ -1319,12 +1412,22 @@
       document.getElementById('toggle-sound-modal').addEventListener('click', () => { SoundFX.setEnabled(!SoundFX.isEnabled()); saveGame(); updateHUD(); });
       document.getElementById('toggle-vibration-modal').addEventListener('click', () => { HapticsFX.setEnabled(!HapticsFX.isEnabled()); saveGame(); updateHUD(); });
       document.getElementById('toggle-h17').addEventListener('click', () => { state.hitSoft17 = !state.hitSoft17; saveGame(); updateHUD(); });
-      document.getElementById('select-bg').addEventListener('change', (e) => { state.bg = e.target.value; applyThemes(); saveGame(); });
-      document.getElementById('select-theme').addEventListener('change', (e) => { state.theme = e.target.value; applyThemes(); saveGame(); });
-      document.getElementById('select-card-theme').addEventListener('change', (e) => { state.cardTheme = e.target.value; applyThemes(); saveGame(); });
+
+      const modalSettings = document.getElementById('modal-settings');
+      modalSettings.addEventListener('click', (e) => {
+        const bgBtn = e.target.closest('[data-pick-bg]');
+        if (bgBtn) { state.bg = bgBtn.dataset.pickBg; applyThemes(); saveGame(); return; }
+        const themeBtn = e.target.closest('[data-pick-theme]');
+        if (themeBtn) { state.theme = themeBtn.dataset.pickTheme; applyThemes(); saveGame(); return; }
+        const cardBtn = e.target.closest('[data-pick-card-theme]');
+        if (cardBtn) { state.cardTheme = cardBtn.dataset.pickCardTheme; applyThemes(); saveGame(); return; }
+        const faceBtn = e.target.closest('[data-face-deck]');
+        if (faceBtn) { state.faceDeck = faceBtn.dataset.faceDeck; applyThemes(); saveGame(); return; }
+      });
+
       document.getElementById('select-decks').addEventListener('change', (e) => { state.numDecks = Number(e.target.value) || 6; NUM_DECKS = state.numDecks; buildShoe(); saveGame(); });
       document.getElementById('btn-settings-reset').addEventListener('click', () => { state.stats = { wins: 0, losses: 0, pushes: 0, wagered: 0, won: 0, lost: 0 }; saveGame(); updateHUD(); document.getElementById('modal-settings').classList.add('hidden'); });
-      document.getElementById('btn-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('hidden'));
+      document.getElementById('btn-settings').addEventListener('click', () => { renderSwatchGrids(); document.getElementById('modal-settings').classList.remove('hidden'); });
       document.getElementById('btn-strategy').addEventListener('click', () => { setStrategyTab('rules'); document.getElementById('modal-strategy').classList.remove('hidden'); });
       document.getElementById('tab-rules').addEventListener('click', () => setStrategyTab('rules'));
       document.getElementById('tab-glossary').addEventListener('click', () => setStrategyTab('glossary'));
